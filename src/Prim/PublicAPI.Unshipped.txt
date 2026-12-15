@@ -1,1 +1,8 @@
 #nullable enable
+Prim.Buffers.NativeBuffer
+Prim.Buffers.PaddedLong
+Prim.Buffers.PaddedLong.PaddedLong() -> void
+Prim.Buffers.PaddedLong.Value -> long
+static Prim.Buffers.NativeBuffer.AllocZeroedAligned(nuint bytes, nuint alignment = 64) -> void*
+static Prim.Buffers.NativeBuffer.BytesOutstanding -> long
+static Prim.Buffers.NativeBuffer.FreeAligned(void* p, nuint bytes) -> void
