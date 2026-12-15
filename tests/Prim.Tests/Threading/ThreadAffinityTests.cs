@@ -1,5 +1,8 @@
 using System;
 using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Numerics;
 using System.Threading;
 using FluentAssertions;
 using Prim.Threading;
@@ -39,16 +42,7 @@ public sealed class ThreadAffinityTests
     [Fact]
     public void ThreadAffinity_CpuOutsideProcessAffinity_ReturnsInvalidCpu()
     {
-        if (!OperatingSystem.IsWindows() && !OperatingSystem.IsLinux())
-            return;
-
-        var mask = (ulong)(nint)Process.GetCurrentProcess().ProcessorAffinity;
-        var limit = Math.Min(64, IntPtr.Size * 8);
-        var cpu = -1;
-        for (var i = 0; i < limit; i++)
-        {
-            if ((mask & (1UL << i)) == 0) { cpu = i; break; }
-        }
+        var cpu = FindRejectedCpu();
         if (cpu < 0)
             return;
 
@@ -56,15 +50,62 @@ public sealed class ThreadAffinityTests
     }
 
     [Fact]
-    public void ThreadAffinity_Cpu0_ReturnsOkOnWindowsAndLinux()
+    public void ThreadAffinity_FirstAllowedCpu_ReturnsOk()
     {
         var expected = OperatingSystem.IsWindows() || OperatingSystem.IsLinux()
             ? AffinityResult.Ok
             : AffinityResult.Unsupported;
 
-        PinOnDedicatedThread(0).Should().Be(expected);
+        PinOnDedicatedThread(FirstAllowedCpu()).Should().Be(expected);
     }
 
+    // Lowest CPU in the process affinity; 0 when the mask is unavailable (e.g. Windows hosts with more than 64 CPUs).
+    private static int FirstAllowedCpu()
+    {
+        var mask = (ulong)(nint)Process.GetCurrentProcess().ProcessorAffinity;
+        return mask == 0 ? 0 : BitOperations.TrailingZeroCount(mask);
+    }
+
+    // A CPU index the OS must reject, or -1 when none can be derived on this host.
+    private static int FindRejectedCpu()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            // Windows: an index outside the process mask fails with Win32 error 87.
+            var mask = (ulong)(nint)Process.GetCurrentProcess().ProcessorAffinity;
+            if (mask == 0)
+                return -1;
+            var limit = Math.Min(64, IntPtr.Size * 8);
+            for (var i = 0; i < limit; i++)
+            {
+                if ((mask & (1UL << i)) == 0)
+                    return i;
+            }
+            return -1;
+        }
+
+        if (OperatingSystem.IsLinux())
+        {
+            // Linux: a clear bit in the process mask is not invalid (the thread may widen within its cpuset).
+            // The first index past the possible CPUs is always EINVAL.
+            try
+            {
+                var text = File.ReadAllText("/sys/devices/system/cpu/possible").Trim();
+                var cut = text.LastIndexOfAny(['-', ',']);
+                var highest = int.Parse(cut < 0 ? text : text[(cut + 1)..], CultureInfo.InvariantCulture);
+                var probe = highest + 1;
+                return probe < 64 ? probe : -1;
+            }
+            catch (Exception)
+            {
+                return -1;
+            }
+        }
+
+        return -1;
+    }
+
+    // Smoke test only: asserts no throw and a defined result, not a specific outcome.
     [Theory]
     [InlineData(int.MinValue)]
     [InlineData(-1)]

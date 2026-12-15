@@ -15,6 +15,7 @@ public static partial class ThreadAffinity
     /// <summary>
     /// Pins the calling OS thread to <paramref name="cpu"/>. Indexes 0-63 only (processor groups are deferred).
     /// The OS validates the index against the process affinity; <c>Environment.ProcessorCount</c> is not used.
+    /// On Windows the index is relative to the calling thread's current processor group (groups are deferred).
     /// </summary>
     /// <param name="cpu">Zero-based CPU index.</param>
     /// <returns>The outcome; <see cref="AffinityResult.Ok"/> when pinned.</returns>
