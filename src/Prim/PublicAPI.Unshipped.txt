@@ -1,1 +1,14 @@
 #nullable enable
+Prim.Time.HfClock
+Prim.Time.IClock
+Prim.Time.IClock.NowTicks.get -> long
+Prim.Time.IClock.UtcNanos.get -> long
+Prim.Time.ManualClock
+Prim.Time.ManualClock.Advance(long ticks) -> void
+Prim.Time.ManualClock.ManualClock() -> void
+Prim.Time.ManualClock.NowTicks.get -> long
+Prim.Time.ManualClock.SetUtcNanos(long ns) -> void
+Prim.Time.ManualClock.UtcNanos.get -> long
+static Prim.Time.HfClock.Frequency.get -> long
+static Prim.Time.HfClock.NowTicks.get -> long
+static Prim.Time.HfClock.TicksToNanos(long ticks) -> long
