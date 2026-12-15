@@ -67,7 +67,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 10,
+    "progress": 9,
     "docs": [],
     "children": [
       {
@@ -218,7 +218,7 @@
       {
         "id": "S1.6",
         "type": "spec",
-        "name": "Prim 0.1.0 release and local feed publish",
+        "name": "Prim 0.1.0 release preparation",
         "start": "2026-12-15",
         "end": "2026-12-17",
         "status": "todo",
@@ -235,7 +235,33 @@
             "title": "2026-12-15-libs-framework-v1-design.md)"
           }
         ],
-        "reason": "first Prim package on the feed; the publish waits for Libs wave 0 (C3)",
+        "reason": "docs, API snapshot and gates ready before the version bump and tag",
+        "is_branch": false,
+        "start_synthetic": false,
+        "end_synthetic": false,
+        "version": "Unreleased"
+      },
+      {
+        "id": "S1.7",
+        "type": "spec",
+        "name": "Prim 0.1.0 local feed publish",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "todo",
+        "statusLabel": "Registered",
+        "tags": [
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [
+          {
+            "name": "2026-12-15-libs-framework-v1-design.md)",
+            "type": "spec",
+            "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+            "title": "2026-12-15-libs-framework-v1-design.md)"
+          }
+        ],
+        "reason": "first Prim package on the feed; the tag and the push wait for Libs wave 0 (C3)",
         "is_branch": false,
         "start_synthetic": false,
         "end_synthetic": false,
