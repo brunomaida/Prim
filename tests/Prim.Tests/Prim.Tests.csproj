@@ -10,6 +10,9 @@
     <PackageReference Include="FluentAssertions" />
   </ItemGroup>
   <ItemGroup>
+    <AssemblyMetadata Include="PrimRepoRoot" Value="$(MSBuildThisFileDirectory)..\.." />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Prim\Prim.csproj" />
   </ItemGroup>
 </Project>
