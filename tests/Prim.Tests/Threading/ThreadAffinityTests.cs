@@ -62,6 +62,9 @@ public sealed class ThreadAffinityTests
     // Lowest CPU in the process affinity; 0 when the mask is unavailable (e.g. Windows hosts with more than 64 CPUs).
     private static int FirstAllowedCpu()
     {
+        if (!OperatingSystem.IsWindows() && !OperatingSystem.IsLinux())
+            return 0;
+
         var mask = (ulong)(nint)Process.GetCurrentProcess().ProcessorAffinity;
         return mask == 0 ? 0 : BitOperations.TrailingZeroCount(mask);
     }
