@@ -58,6 +58,7 @@ internal static class UtcAnchor
     /// <summary>
     /// Seqlock read of the anchor; the timestamp sits inside the validated window. A reader retries only while a publish
     /// is in flight: one timer read plus <see cref="Reanchor"/> arithmetic (tens of ns, JIT-warmed), once per resync.
+    /// Worst case: if the resync thread is preempted inside the odd window, every reader spins (<c>SpinWait(1)</c>) for up to a scheduler quantum (milliseconds).
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static long ReadUtcNanos()
