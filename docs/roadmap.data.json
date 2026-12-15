@@ -67,7 +67,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 51,
+    "progress": 57,
     "docs": [],
     "children": [
       {
@@ -165,13 +165,13 @@
         "name": "Time: IClock, HfClock seqlock anchor with resync, SystemClock, ManualClock",
         "start": "2026-12-15",
         "end": "2026-12-17",
-        "status": "wip",
-        "statusLabel": "In Progress",
+        "status": "done",
+        "statusLabel": "Completed",
         "tags": [
           "hot-path",
           "scaffold"
         ],
-        "progress": 60,
+        "progress": 100,
         "docs": [
           {
             "name": "2026-12-15-libs-framework-v1-design.md)",
@@ -184,6 +184,12 @@
             "type": "spec",
             "path": "/[](superpowers/plans/2026-12-15-s1-1-prim-0-1-plan.md)",
             "title": "2026-12-15-s1-1-prim-0-1-plan.md)"
+          },
+          {
+            "name": "feature-261215-0-s1-3-time-clock.md)",
+            "type": "report",
+            "path": "/[](../changelog.d/feature-261215-0-s1-3-time-clock.md)",
+            "title": "feature-261215-0-s1-3-time-clock.md)"
           }
         ],
         "reason": "8 divergent clock copies (spec § 1); one anchor and one resync thread per process",
