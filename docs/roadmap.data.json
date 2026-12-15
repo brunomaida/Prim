@@ -54,25 +54,187 @@
     ]
   },
   {
-    "id": "PRJ",
+    "id": "S1",
     "type": "phase",
-    "name": "Project & Cross-cutting Docs",
+    "name": "Prim 0.1: clock, affinity, SPSC/MPSC rings, padding, native buffers",
     "start": "2026-12-15",
     "end": "2026-12-17",
-    "statusLabel": "Reference",
+    "status": "wip",
+    "statusLabel": "In Progress",
     "tags": [
-      "bdn",
-      "scaffold"
+      "analysis",
+      "hot-path",
+      "scaffold",
+      "tests"
     ],
-    "progress": 0,
-    "docs": [
+    "progress": 10,
+    "docs": [],
+    "children": [
       {
-        "name": "bench-history.md",
-        "type": "report",
-        "path": "/docs/reports/bench-history/bench-history.md",
-        "title": "Benchmark History — Prim"
+        "id": "S1.1",
+        "type": "spec",
+        "name": "Prim 0.1 implementation plan",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "wip",
+        "statusLabel": "In Progress",
+        "tags": [
+          "scaffold"
+        ],
+        "progress": 60,
+        "docs": [
+          {
+            "name": "2026-12-15-libs-framework-v1-design.md)",
+            "type": "spec",
+            "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+            "title": "2026-12-15-libs-framework-v1-design.md)"
+          }
+        ],
+        "reason": "Libs meta Task 10: one reviewed plan for the 0.1 lines of work before code",
+        "is_branch": false,
+        "start_synthetic": false,
+        "end_synthetic": false,
+        "version": "Unreleased"
+      },
+      {
+        "id": "S1.2",
+        "type": "spec",
+        "name": "Architecture invariant tests A2-A7 and A11 with positive controls",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "todo",
+        "statusLabel": "Registered",
+        "tags": [
+          "scaffold",
+          "tests"
+        ],
+        "progress": 0,
+        "docs": [
+          {
+            "name": "2026-12-15-libs-framework-v1-design.md)",
+            "type": "spec",
+            "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+            "title": "2026-12-15-libs-framework-v1-design.md)"
+          }
+        ],
+        "reason": "spec § 5.4: invariant gates land first and guard the parallel lines",
+        "is_branch": false,
+        "start_synthetic": false,
+        "end_synthetic": false,
+        "version": "Unreleased"
+      },
+      {
+        "id": "S1.3",
+        "type": "spec",
+        "name": "Time: IClock, HfClock seqlock anchor with resync, SystemClock, ManualClock",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "todo",
+        "statusLabel": "Registered",
+        "tags": [
+          "hot-path",
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [
+          {
+            "name": "2026-12-15-libs-framework-v1-design.md)",
+            "type": "spec",
+            "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+            "title": "2026-12-15-libs-framework-v1-design.md)"
+          },
+          {
+            "name": "bench-history.md",
+            "type": "report",
+            "path": "/docs/reports/bench-history/bench-history.md",
+            "title": "Benchmark History — Prim"
+          }
+        ],
+        "reason": "8 divergent clock copies (spec § 1); one anchor and one resync thread per process",
+        "is_branch": false,
+        "start_synthetic": false,
+        "end_synthetic": false,
+        "version": "Unreleased"
+      },
+      {
+        "id": "S1.4",
+        "type": "spec",
+        "name": "Threading: ThreadAffinity with enum result and per-caller SpinWaiter",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "todo",
+        "statusLabel": "Registered",
+        "tags": [
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [
+          {
+            "name": "2026-12-15-libs-framework-v1-design.md)",
+            "type": "spec",
+            "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+            "title": "2026-12-15-libs-framework-v1-design.md)"
+          }
+        ],
+        "reason": "Relay refuses cpu >= 64, Wave pins CPU 0 on core 64; Wave spins on a shared counter",
+        "is_branch": false,
+        "start_synthetic": false,
+        "end_synthetic": false,
+        "version": "Unreleased"
+      },
+      {
+        "id": "S1.5",
+        "type": "spec",
+        "name": "Buffers: NativeBuffer, PaddedLong, SPSC and MPSC rings at Relay parity",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "todo",
+        "statusLabel": "Registered",
+        "tags": [
+          "analysis",
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [
+          {
+            "name": "2026-12-15-libs-framework-v1-design.md)",
+            "type": "spec",
+            "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+            "title": "2026-12-15-libs-framework-v1-design.md)"
+          }
+        ],
+        "reason": "ring copies diverge (spec § 1); R7 batch-fence removal gated by a disasm proof",
+        "is_branch": false,
+        "start_synthetic": false,
+        "end_synthetic": false,
+        "version": "Unreleased"
+      },
+      {
+        "id": "S1.6",
+        "type": "spec",
+        "name": "Prim 0.1.0 release and local feed publish",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "todo",
+        "statusLabel": "Registered",
+        "tags": [
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [
+          {
+            "name": "2026-12-15-libs-framework-v1-design.md)",
+            "type": "spec",
+            "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+            "title": "2026-12-15-libs-framework-v1-design.md)"
+          }
+        ],
+        "reason": "first Prim package on the feed; the publish waits for Libs wave 0 (C3)",
+        "is_branch": false,
+        "start_synthetic": false,
+        "end_synthetic": false,
+        "version": "Unreleased"
       }
-    ],
-    "children": []
+    ]
   }
 ]
