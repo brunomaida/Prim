@@ -1,0 +1,7 @@
+{
+  "title": "Prim — Roadmap",
+  "source": { "type": "manifest", "path": "docs/roadmap.md" },
+  "tree": [
+    { "id": "S0", "name": "Repository setup", "members": ["S0.1"] }
+  ]
+}
