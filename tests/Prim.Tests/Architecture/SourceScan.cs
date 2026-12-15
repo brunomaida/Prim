@@ -10,6 +10,7 @@ namespace Prim.Tests.Architecture;
 /// <summary>Regex scans over repo source files, used by the architecture invariant tests.</summary>
 internal static class SourceScan
 {
+    // Known gap: a "//" inside a string literal is stripped too (e.g. "http://x"), which can hide a violation after it.
     private static readonly Regex LineComment = new("//.*$", RegexOptions.Compiled);
 
     /// <summary>Repository root, taken from the <c>PrimRepoRoot</c> assembly metadata.</summary>
@@ -33,9 +34,13 @@ internal static class SourceScan
     /// Lists repo-relative <c>*.cs</c> files under <paramref name="relativeDir"/> (skipping bin and obj) that match a pattern.
     /// Throws unless the directory exists and holds a <c>*.csproj</c>, so a wrong path cannot pass vacuously.
     /// </summary>
-    public static IReadOnlyList<string> FilesWithViolations(string relativeDir, string[] exemptRelativePaths, params Regex[] patterns)
+    public static IReadOnlyList<string> FilesWithViolations(string relativeDir, string[] exemptRelativePaths, params Regex[] patterns) =>
+        FilesWithViolations(RepoRoot, relativeDir, exemptRelativePaths, patterns);
+
+    /// <summary>Same as the repo-root overload, with an explicit root so the walk itself can be tested on a temp tree.</summary>
+    public static IReadOnlyList<string> FilesWithViolations(string root, string relativeDir, string[] exemptRelativePaths, params Regex[] patterns)
     {
-        var dir = Path.Combine(RepoRoot, relativeDir);
+        var dir = Path.Combine(root, relativeDir);
         if (!Directory.Exists(dir) || !Directory.EnumerateFiles(dir, "*.csproj", SearchOption.AllDirectories).Any())
             throw new InvalidOperationException($"Scan root '{relativeDir}' is missing or holds no *.csproj: {dir}");
 
@@ -47,7 +52,7 @@ internal static class SourceScan
             if (IsBuildOutput(rel) || exempt.Contains(rel))
                 continue;
             if (FindViolations(File.ReadAllText(file), patterns).Count > 0)
-                result.Add(Normalize(Path.GetRelativePath(RepoRoot, file)));
+                result.Add(Normalize(Path.GetRelativePath(root, file)));
         }
         return result;
     }

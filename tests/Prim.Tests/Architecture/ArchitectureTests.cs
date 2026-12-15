@@ -11,12 +11,13 @@ using Xunit;
 
 namespace Prim.Tests.Architecture;
 
-/// <summary>Architecture invariants A2-A7, A10 and A11 (spec 5.2). Source scans carry positive controls.</summary>
+/// <summary>Architecture invariants A2-A7, A10 and A11 (spec 5.4). Source scans carry positive controls.</summary>
 public sealed class ArchitectureTests
 {
     private static readonly string[] BannedInstrumentNames =
         ["Meter", "Counter", "Histogram", "UpDownCounter", "Instrument", "Measurement", "Gauge", "ObservableGauge"];
 
+    // Brief-mandated: Assembly.Load("Prim") and the hard-coded scan dirs cannot fail on a rename here; the A11 csproj checks cover that.
     private static Assembly PrimAssembly => Assembly.Load("Prim");
 
     private static string[] ReferencedNames() =>
@@ -68,7 +69,10 @@ public sealed class ArchitectureTests
             proc.ErrorDataReceived += (_, e) => { lock (log) log.AppendLine(e.Data); };
             proc.BeginOutputReadLine();
             proc.BeginErrorReadLine();
-            proc.WaitForExit(TimeSpan.FromMinutes(3)).Should().BeTrue("dotnet pack must finish");
+            var finished = proc.WaitForExit(TimeSpan.FromMinutes(3));
+            if (!finished)
+                proc.Kill(entireProcessTree: true);
+            finished.Should().BeTrue("dotnet pack must finish");
             proc.WaitForExit();
             proc.ExitCode.Should().Be(0, log.ToString());
 
@@ -82,7 +86,36 @@ public sealed class ArchitectureTests
         }
         finally
         {
-            try { Directory.Delete(tmp, recursive: true); } catch (IOException) { }
+            try { Directory.Delete(tmp, recursive: true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
+    [Fact, Trait("Category", "Architecture")]
+    public void FilesWithViolations_TempTree_HonoursExemptionsAndBinObj()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "prim-scan-" + Guid.NewGuid().ToString("N"));
+        var violation = "var t = " + "DateTime." + "Now;";
+        var pattern = new Regex(@"\bDateTime\.Now\b");
+
+        try
+        {
+            var src = Path.Combine(root, "src");
+            Directory.CreateDirectory(Path.Combine(src, "bin"));
+            Directory.CreateDirectory(Path.Combine(src, "obj"));
+            Directory.CreateDirectory(Path.Combine(src, "Sub"));
+            File.WriteAllText(Path.Combine(src, "X.csproj"), "<Project />");
+            File.WriteAllText(Path.Combine(src, "Sub", "Bad.cs"), violation);
+            File.WriteAllText(Path.Combine(src, "bin", "Ignored.cs"), violation);
+            File.WriteAllText(Path.Combine(src, "obj", "Ignored.cs"), violation);
+
+            SourceScan.FilesWithViolations(root, "src", [], pattern).Should().Equal("src/Sub/Bad.cs");
+            SourceScan.FilesWithViolations(root, "src", ["Sub/Bad.cs"], pattern).Should().BeEmpty();
+            FluentActions.Invoking(() => SourceScan.FilesWithViolations(root, "missing", [], pattern))
+                .Should().Throw<InvalidOperationException>();
+        }
+        finally
+        {
+            try { Directory.Delete(root, recursive: true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         }
     }
 
