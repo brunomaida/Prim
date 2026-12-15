@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using FluentAssertions;
 using Prim.Buffers;
@@ -251,19 +252,72 @@ public sealed unsafe class MpscRingTests
     }
 
     [Fact]
-    public void MpscRing_Footprint_IsCapacityTimesStride()
+    public void MpscRing_TryPublishBatch_FastPathOnEmptyRing_PublishesAll()
     {
-        AssertFootprint<byte>(64);
-        AssertFootprint<long>(64);
-        AssertFootprint<Entry64>(64);
+        using var ring = new MpscRing<long>(8);
+
+        ReadOnlySpan<long> batch = [1, 2, 3, 4, 5, 6, 7, 8];
+        ring.TryPublishBatch(batch).Should().Be(8);
+        ring.IsFull.Should().BeTrue();
+
+        Span<long> dest = stackalloc long[8];
+        ring.TryConsumeBatch(dest).Should().Be(8);
+        for (int i = 0; i < 8; i++)
+            dest[i].Should().Be(i + 1);
     }
 
-    private static void AssertFootprint<T>(int capacity) where T : unmanaged
+    [Fact]
+    public void MpscRing_TryPublishBatch_LargerThanCapacity_ClaimsCapacity()
+    {
+        using var ring = new MpscRing<long>(4);
+
+        ReadOnlySpan<long> batch = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        ring.TryPublishBatch(batch).Should().Be(4);
+        ring.Count.Should().Be(4);
+
+        Span<long> dest = stackalloc long[10];
+        ring.TryConsumeBatch(dest).Should().Be(4);
+        for (int i = 0; i < 4; i++)
+            dest[i].Should().Be(i);
+    }
+
+    [Fact]
+    public void MpscRing_Footprint_IsCapacityTimesStride()
+    {
+        AssertFootprint<byte>(64, 68);
+        AssertFootprint<Odd3>(64, 68);
+        AssertFootprint<long>(64, 72);
+        AssertFootprint<Entry64>(64, 128);
+    }
+
+    [Fact]
+    public void MpscRing_ByteRing_EveryFlagIs4Aligned()
+    {
+        const int capacity = 64;
+        using var ring = new MpscRing<byte>(capacity);
+        var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        nuint basePtr = (nuint)Pointer.Unbox(typeof(MpscRing<byte>).GetField("_basePtr", flags)!.GetValue(ring)!);
+        int stride = (int)typeof(MpscRing<byte>).GetField("_stride", flags)!.GetValue(ring)!;
+
+        stride.Should().Be(68);
+        for (int i = 0; i < capacity; i++)
+            ((basePtr + (nuint)(i * stride)) % 4).Should().Be(0u, "slot {0} flag must be 4-byte aligned", i);
+    }
+
+    [StructLayout(LayoutKind.Sequential, Pack = 1, Size = 3)]
+    private struct Odd3
+    {
+        public byte A;
+        public byte B;
+        public byte C;
+    }
+
+    private static void AssertFootprint<T>(int capacity, int stride) where T : unmanaged
     {
         long before = NativeBuffer.BytesOutstanding;
 
         using (new MpscRing<T>(capacity))
-            (NativeBuffer.BytesOutstanding - before).Should().Be((long)capacity * (64 + sizeof(T)));
+            (NativeBuffer.BytesOutstanding - before).Should().Be((long)capacity * stride);
 
         (NativeBuffer.BytesOutstanding - before).Should().Be(0);
     }

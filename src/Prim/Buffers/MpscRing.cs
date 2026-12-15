@@ -11,21 +11,22 @@ namespace Prim.Buffers;
 /// </summary>
 /// <remarks>
 /// <para>Layout: <c>_claimedTail</c>, <c>_headCache</c> and <c>_head</c> each sit on their own 128-byte
-/// <see cref="PaddedLong"/>. Slot stride is <c>64 + sizeof(T)</c>: an <c>int</c> flag at offset 0 and <c>T</c> at
-/// offset 64. Slots are 64-byte aligned (flag and payload on separate cache lines) only when <c>sizeof(T)</c> is a
-/// multiple of 64. Producers read <c>_head</c> only when the cached head says the ring looks full.</para>
+/// <see cref="PaddedLong"/>. Slot stride is <c>64 + sizeof(T)</c> rounded up to a multiple of 4: an <c>int</c> flag
+/// at offset 0 (always 4-byte aligned, as ARM64 <c>ldar</c>/<c>stlr</c> require) and <c>T</c> at offset 64. Slots are
+/// 64-byte aligned (flag and payload on separate cache lines) only when <c>sizeof(T)</c> is a multiple of 64.
+/// Producers read <c>_head</c> only when the cached head says the ring looks full.</para>
 /// <para>Contract: any number of producer threads, one consumer thread.</para>
 /// </remarks>
 /// <typeparam name="T">Unmanaged element type.</typeparam>
 public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
 {
     private byte* _basePtr;              // null after Dispose: a use after Dispose faults at a null-page address
-    private readonly int _stride;        // = 64 + sizeof(T)
+    private readonly int _stride;        // = 64 + sizeof(T) rounded up to 4, so every flag is 4-byte aligned
     private readonly nuint _bytesAllocated;
     private int _mask;                   // 0 after Dispose: every position maps to null + 0 (flag) or null + 64 (value)
 
     private PaddedLong _claimedTail;
-    private PaddedLong _headCache;
+    private PaddedLong _headCache;       // multi-writer; always Volatile so a 32-bit process cannot tear it (plain mov on x64)
     private PaddedLong _head;
 
     private bool _disposed;
@@ -62,7 +63,7 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
 
     /// <param name="capacity">Must be a positive power of two.</param>
     /// <exception cref="ArgumentException"><paramref name="capacity"/> is not a positive power of two.</exception>
-    /// <exception cref="OverflowException"><c>capacity * (64 + sizeof(T))</c> overflows <see cref="nuint"/> (32-bit process only).</exception>
+    /// <exception cref="OverflowException"><c>capacity * stride</c> overflows <see cref="nuint"/> (32-bit process only).</exception>
     public MpscRing(int capacity)
     {
         if (capacity <= 0 || (capacity & (capacity - 1)) != 0)
@@ -70,7 +71,7 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
 
         Capacity        = capacity;
         _mask           = capacity - 1;
-        _stride         = 64 + sizeof(T);
+        _stride         = 64 + ((sizeof(T) + 3) & ~3);
         _bytesAllocated = checked((nuint)capacity * (nuint)_stride);
         _basePtr        = (byte*)NativeBuffer.AllocZeroedAligned(_bytesAllocated);
     }
@@ -97,13 +98,13 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
         {
             long claimed   = Volatile.Read(ref _claimedTail.Value);
             long wrapPoint = claimed - Capacity;
-            long hc        = _headCache.Value;
+            long hc        = Volatile.Read(ref _headCache.Value);
 
             if (hc <= wrapPoint)
             {
                 // Ring looks full: refresh from the real head.
                 hc = Volatile.Read(ref _head.Value);
-                _headCache.Value = hc;
+                Volatile.Write(ref _headCache.Value, hc);
                 if (hc <= wrapPoint)
                     return false;
             }
@@ -122,6 +123,8 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
     /// Claims the free range of up to <paramref name="items"/>.Length positions with one CAS, then writes each slot
     /// and sets its flag with a <see cref="Volatile.Write(ref int, int)"/> (release per slot; no full fence).
     /// Returns the count published (0 when full or empty). Any producer thread.
+    /// Head-of-line stall: a producer descheduled between its CAS and its flag writes blocks delivery for all
+    /// producers until it resumes (same for <see cref="TryPublish"/>); 0.1 has no abandonment path.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int TryPublishBatch(ReadOnlySpan<T> items)
@@ -130,11 +133,12 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
         while (true)
         {
             long claimed = Volatile.Read(ref _claimedTail.Value);
-            long free = Capacity - (claimed - _headCache.Value);        // a stale cache only under-counts
+            // An old cache under-counts; one newer than claimed over-counts, but then _claimedTail moved and the CAS fails.
+            long free = Capacity - (claimed - Volatile.Read(ref _headCache.Value));
             if (free < items.Length)
             {
                 long hc = Volatile.Read(ref _head.Value);
-                _headCache.Value = hc;
+                Volatile.Write(ref _headCache.Value, hc);
                 free = Capacity - (claimed - hc);
                 if (free <= 0) return 0;
             }
@@ -198,14 +202,16 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
     public void Reset()
     {
         _claimedTail.Value = 0;
-        _headCache.Value   = 0;
+        Volatile.Write(ref _headCache.Value, 0);
         _head.Value        = 0;
         NativeBuffer.Clear(_basePtr, _bytesAllocated);
     }
 
     /// <summary>
-    /// Frees the native ring, nulls its pointer and zeroes the mask, so any later use faults at null + 0 or null + 64
-    /// (<see cref="NullReferenceException"/>) for every ring size. Idempotent; no finalizer.
+    /// Frees the native ring, nulls its pointer and zeroes the mask, so a later slot access faults at null + 0 or
+    /// null + 64 (<see cref="NullReferenceException"/>) for every ring size. Exceptions: on a ring that was full,
+    /// <see cref="TryPublish"/> and <see cref="TryPublishBatch"/> return false/0 without touching memory, and
+    /// <see cref="Capacity"/>, <see cref="Count"/> and <see cref="IsFull"/> read counters only. Idempotent; no finalizer.
     /// Call only when producer and consumer are stopped; not thread-safe.
     /// </summary>
     public void Dispose()
