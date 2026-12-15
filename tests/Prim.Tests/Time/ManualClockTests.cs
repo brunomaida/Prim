@@ -32,17 +32,22 @@ public sealed class ManualClockTests
     public void ManualClock_Advance_Overflow_ThrowsAndNeverWraps()
     {
         var clock = new ManualClock();
+        const long Step = long.MaxValue / 50;
+        int advanced = 0;
 
         // 10 MHz host: the first call overflows the nanosecond conversion; any host: the 51st overflows the sum.
         var act = () =>
         {
             for (int i = 0; i < 51; i++)
-                clock.Advance(long.MaxValue / 50);
+            {
+                clock.Advance(Step);
+                advanced++;
+            }
         };
 
         act.Should().Throw<OverflowException>();
-        clock.UtcNanos.Should().BeGreaterThanOrEqualTo(0);
-        clock.NowTicks.Should().BeGreaterThanOrEqualTo(0);
+        clock.NowTicks.Should().Be(advanced * Step);
+        clock.UtcNanos.Should().Be(HfClock.TicksToNanos(clock.NowTicks));
     }
 
     [Fact]

@@ -27,6 +27,7 @@ public sealed class HfClockTicksTests
     [InlineData(3L, 10_000_000L, 300L)]
     [InlineData(-3L, 10_000_000L, -300L)]
     [InlineData(5L, 1_000_000_000L, 5L)]
+    [InlineData(long.MaxValue, 1_000_000_000L, long.MaxValue)]
     [InlineData(24_000_000L, 24_000_000L, 1_000_000_000L)]
     [InlineData(1L, 24_000_000L, 41L)]
     [InlineData(-1L, 24_000_000L, -41L)]

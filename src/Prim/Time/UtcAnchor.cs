@@ -8,7 +8,9 @@ namespace Prim.Time;
 /// <summary>
 /// Process UTC anchor behind <see cref="HfClock.UtcNanos"/>: a seqlock-published (tick, UTC ns) origin, projected at the tick rate.
 /// The only <c>DateTime.UtcNow</c> site in Prim (A3). The static ctor seals the policy, publishes the first sample and,
-/// when periodic, starts the resync thread.
+/// when periodic, starts the resync thread. That runs on the first <see cref="HfClock.UtcNanos"/> read (five UTC samples,
+/// a thread start), so a composition root reads it once right after <see cref="HfClock.TryConfigure"/>.
+/// Assumes the reader's and the writer's timer reads skew by less than the 1 µs margin (an out-of-order window).
 /// </summary>
 internal static class UtcAnchor
 {
@@ -23,6 +25,7 @@ internal static class UtcAnchor
     private static long s_swOrigin;
     private static long s_utcOriginNs;
     private static int s_version;
+    private static bool s_anchored;   // guarded by s_writeLock; false only before the first publish
 
     static UtcAnchor()
     {
@@ -30,6 +33,8 @@ internal static class UtcAnchor
         s_intervalMs = policy.IntervalMs;
         s_maxHoldNs = policy.Mode == ResyncMode.Periodic ? policy.IntervalMs * 1_000_000L : 0;
         s_marginTicks = HfClock.NanosToTicks(MarginNs, HfClock.Frequency);
+        // Warm-up: JIT Reanchor (both paths) and its callees here, not later inside a Publish odd window where readers spin.
+        _ = Reanchor(0, 0, 0, 0, 0, s_marginTicks, s_maxHoldNs);
         Resync();
         if (policy.Mode == ResyncMode.Periodic)
         {
@@ -50,21 +55,24 @@ internal static class UtcAnchor
         }
     }
 
-    /// <summary>Seqlock read of the anchor; the timestamp sits inside the validated window.</summary>
+    /// <summary>
+    /// Seqlock read of the anchor; the timestamp sits inside the validated window. A reader retries only while a publish
+    /// is in flight: one timer read plus <see cref="Reanchor"/> arithmetic (tens of ns, JIT-warmed), once per resync.
+    /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static long ReadUtcNanos()
     {
-        int v1, v2;
-        long sw0, utc0, now;
-        do
+        while (true)
         {   // all loads acquire; the timestamp sits inside the window, so a validated read used the anchor in force at `now`
-            v1 = Volatile.Read(ref s_version);
-            sw0 = Volatile.Read(ref s_swOrigin);
-            utc0 = Volatile.Read(ref s_utcOriginNs);
-            now = Stopwatch.GetTimestamp();
-            v2 = Volatile.Read(ref s_version);
-        } while (v1 != v2 || (v1 & 1) != 0);
-        return Project(sw0, utc0, now);
+            int v1 = Volatile.Read(ref s_version);
+            long sw0 = Volatile.Read(ref s_swOrigin);
+            long utc0 = Volatile.Read(ref s_utcOriginNs);
+            long now = Stopwatch.GetTimestamp();
+            int v2 = Volatile.Read(ref s_version);
+            if (v1 == v2 && (v1 & 1) == 0)
+                return Project(sw0, utc0, now);
+            Thread.SpinWait(1);
+        }
     }
 
     /// <summary>UTC ns at tick <paramref name="now"/>; flat at <paramref name="utc0"/> while the origin is in the future (a hold).</summary>
@@ -134,10 +142,11 @@ internal static class UtcAnchor
             int v = s_version;
             Volatile.Write(ref s_version, v + 1);   // odd: write in progress
             Thread.MemoryBarrier();                 // odd marker visible before tPub and the pair stores
-            if (v != 0)                             // first publish: no prior anchor and no reader yet
+            if (s_anchored)                         // first publish: no prior anchor and no reader yet
                 (sw, utcNs) = Reanchor(s_swOrigin, s_utcOriginNs, sw, utcNs, Stopwatch.GetTimestamp(), s_marginTicks, s_maxHoldNs);
             s_swOrigin = sw;
             s_utcOriginNs = utcNs;
+            s_anchored = true;
             Volatile.Write(ref s_version, v + 2);   // even: stable (release)
         }
     }

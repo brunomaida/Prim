@@ -80,6 +80,45 @@ public sealed class UtcAnchorTests
         utc0.Should().BeGreaterThanOrEqualTo(3_000_000_000);
     }
 
+    // d = sample's lead over the old projection at tPub, in margins; sampleAge = ticks between the sample and tPub.
+    [Theory]
+    [InlineData(false, 100.0, 0L, Cap)]         // far ahead
+    [InlineData(false, 2.0, 0L, Cap)]           // ahead at the 2m boundary
+    [InlineData(false, 1.5, 0L, Cap)]           // d in [m, 2m): hold 0
+    [InlineData(false, 1.0, 0L, Cap)]
+    [InlineData(false, 0.5, 0L, Cap)]           // d in [0, m): short hold
+    [InlineData(false, 0.0, 0L, Cap)]           // exact line
+    [InlineData(false, -0.5, 0L, Cap)]          // behind
+    [InlineData(false, -10_000.0, 0L, Cap)]     // behind 10 ms at m = 1 µs
+    [InlineData(false, -1e9, 0L, Cap)]          // behind beyond the cap
+    [InlineData(false, 1.5, 0L, 0L)]            // maxHoldNs = 0
+    [InlineData(false, -0.5, 0L, 0L)]
+    [InlineData(false, -10_000.0, 0L, 0L)]
+    [InlineData(false, 1.5, 3L, Cap)]           // sample taken shortly before tPub
+    [InlineData(false, -0.5, 3L, Cap)]
+    [InlineData(true, 1.5, 0L, Cap)]            // active hold on the old anchor
+    [InlineData(true, 3.0, 0L, Cap)]
+    [InlineData(true, -0.5, 0L, Cap)]
+    [InlineData(true, -10_000.0, 0L, 0L)]
+    public void UtcAnchor_Reanchor_NewReadsFromTPubMinusMargin_NeverBelowOldReadsToTPubPlusMargin(
+        bool oldHold, double dMargins, long sampleAgeMargins, long maxHoldNs)
+    {
+        long m = Math.Max(1, HfClock.NanosToTicks(1_000, F));
+        long mNs = HfClock.TicksToNanos(m);
+        long tPub = 10 * F;
+        (long prevSw0, long prevUtc0) = oldHold ? (tPub + F / 100, 5_000_000_000L) : (0L, 1_000_000_000L);
+        long sw = tPub - sampleAgeMargins * m;
+        long oldAtTPub = UtcAnchor.Project(prevSw0, prevUtc0, tPub);
+        long utcNs = oldAtTPub + (long)(dMargins * mNs) - HfClock.TicksToNanos(tPub - sw);
+
+        var (sw0, utc0) = UtcAnchor.Reanchor(prevSw0, prevUtc0, sw, utcNs, tPub, m, maxHoldNs);
+
+        // Both lines are nondecreasing in `now`, so the extremes decide every pair of reads.
+        long maxOld = UtcAnchor.Project(prevSw0, prevUtc0, tPub + m);
+        long minNew = UtcAnchor.Project(sw0, utc0, tPub - m);
+        minNew.Should().BeGreaterThanOrEqualTo(maxOld);
+    }
+
     [Fact]
     public void UtcAnchor_Reanchor_ExactSampleWithMargin_KeepsTheSameLine()
     {

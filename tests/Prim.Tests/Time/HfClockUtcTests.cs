@@ -38,7 +38,9 @@ public sealed class HfClockUtcTests
     public void HfClock_UtcNanos_NeverDecreases()
     {
         const int Readers = 4;
-        const int Publishes = 50;
+        const int Publishes = 2_000;
+        // Leads around the live line (ns): behind, exact and ahead, so the clock keeps moving across old/new boundaries.
+        long[] deltas = [-5_000, -2_500, -1_500, -1_000, -500, 0, 500, 1_000, 1_500, 2_500, 5_000];
         const long ReadMs = 200;
         int decreases = 0;
         var threads = new Thread[Readers];
@@ -71,7 +73,8 @@ public sealed class HfClockUtcTests
                 long due = t0 + i * step;
                 while (Stopwatch.GetTimestamp() < due)
                     Thread.Yield();
-                UtcAnchor.PublishForTest(Stopwatch.GetTimestamp(), HfClock.UtcNanos - 10_000_000);
+                long utc = HfClock.UtcNanos;
+                UtcAnchor.PublishForTest(Stopwatch.GetTimestamp(), utc + deltas[i % deltas.Length]);
             }
 
             foreach (var t in threads)
@@ -114,6 +117,7 @@ public sealed class HfClockUtcTests
     [InlineData(1_000_000_000L, 24_000_000L, 24_000_000L)]
     [InlineData(-1_000_000_001L, 24_000_000L, -24_000_000L)]
     [InlineData(10_000_000L, 1_000_000_000L, 10_000_000L)]
+    [InlineData(-7L, 1_000_000_000L, -7L)]
     [InlineData(1_000_000_000_000L, 3_000_000_000L, 3_000_000_000_000L)]
     public void HfClock_NanosToTicks_ConvertsPerFrequency(long ns, long frequency, long expected)
     {
