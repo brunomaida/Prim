@@ -15,6 +15,7 @@ namespace Prim.Benchmarks.Buffers;
 public class SpscRingBench
 {
     private const int BatchSize = 32;
+    private const int SubNsOps = 1024; // sub-ns ops loop per invoke so the timer resolves them
 
     private RelaySpscRingBuffer<Entry64> _relayRing = null!;
     private RelaySpscRingBuffer<Entry64> _relayRingFull = null!;
@@ -58,13 +59,27 @@ public class SpscRingBench
         _primRingFull.Dispose();
     }
 
-    /// <summary>Failed consume on an empty ring: Volatile.Read(tail) + early exit.</summary>
-    [Benchmark(Baseline = true), BenchmarkCategory("TryConsume_Empty")]
-    public bool Relay_TryConsume_Empty() => _relayRing.TryConsume(out _);
+    /// <summary>Failed consume on an empty ring: Volatile.Read(tail) + early exit. Looped: sub-ns per op.</summary>
+    [Benchmark(Baseline = true, OperationsPerInvoke = SubNsOps), BenchmarkCategory("TryConsume_Empty")]
+    public int Relay_TryConsume_Empty()
+    {
+        var ring = _relayRing;
+        int hits = 0;
+        for (int i = 0; i < SubNsOps; i++)
+            if (ring.TryConsume(out _)) hits++;
+        return hits;
+    }
 
-    /// <summary>Failed consume on an empty ring: Volatile.Read(tail) + early exit.</summary>
-    [Benchmark, BenchmarkCategory("TryConsume_Empty")]
-    public bool Prim_TryConsume_Empty() => _primRing.TryConsume(out _);
+    /// <summary>Failed consume on an empty ring: Volatile.Read(tail) + early exit. Looped: sub-ns per op.</summary>
+    [Benchmark(OperationsPerInvoke = SubNsOps), BenchmarkCategory("TryConsume_Empty")]
+    public int Prim_TryConsume_Empty()
+    {
+        var ring = _primRing;
+        int hits = 0;
+        for (int i = 0; i < SubNsOps; i++)
+            if (ring.TryConsume(out _)) hits++;
+        return hits;
+    }
 
     /// <summary>Publish then consume on the same thread; the ring never accumulates.</summary>
     [Benchmark(Baseline = true), BenchmarkCategory("RoundTrip")]
@@ -82,13 +97,27 @@ public class SpscRingBench
         return _primRing.TryConsume(out _);
     }
 
-    /// <summary>Failed publish on a full ring: Volatile.Read(head) + early exit.</summary>
-    [Benchmark(Baseline = true), BenchmarkCategory("TryPublish_Full")]
-    public bool Relay_TryPublish_Full() => _relayRingFull.TryPublish(in _item);
+    /// <summary>Failed publish on a full ring: Volatile.Read(head) + early exit. Looped: sub-ns per op.</summary>
+    [Benchmark(Baseline = true, OperationsPerInvoke = SubNsOps), BenchmarkCategory("TryPublish_Full")]
+    public int Relay_TryPublish_Full()
+    {
+        var ring = _relayRingFull;
+        int hits = 0;
+        for (int i = 0; i < SubNsOps; i++)
+            if (ring.TryPublish(in _item)) hits++;
+        return hits;
+    }
 
-    /// <summary>Failed publish on a full ring: Volatile.Read(head) + early exit.</summary>
-    [Benchmark, BenchmarkCategory("TryPublish_Full")]
-    public bool Prim_TryPublish_Full() => _primRingFull.TryPublish(in _item);
+    /// <summary>Failed publish on a full ring: Volatile.Read(head) + early exit. Looped: sub-ns per op.</summary>
+    [Benchmark(OperationsPerInvoke = SubNsOps), BenchmarkCategory("TryPublish_Full")]
+    public int Prim_TryPublish_Full()
+    {
+        var ring = _primRingFull;
+        int hits = 0;
+        for (int i = 0; i < SubNsOps; i++)
+            if (ring.TryPublish(in _item)) hits++;
+        return hits;
+    }
 
     /// <summary>Publish a batch of 32, then consume a batch of 32.</summary>
     [Benchmark(Baseline = true), BenchmarkCategory("RoundTrip_Batch32")]
