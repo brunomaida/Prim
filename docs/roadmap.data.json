@@ -67,7 +67,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 9,
+    "progress": 14,
     "docs": [],
     "children": [
       {
@@ -76,12 +76,12 @@
         "name": "Prim 0.1 implementation plan",
         "start": "2026-12-15",
         "end": "2026-12-17",
-        "status": "wip",
-        "statusLabel": "In Progress",
+        "status": "done",
+        "statusLabel": "Completed",
         "tags": [
           "scaffold"
         ],
-        "progress": 60,
+        "progress": 100,
         "docs": [
           {
             "name": "2026-12-15-libs-framework-v1-design.md)",
@@ -94,6 +94,18 @@
             "type": "spec",
             "path": "/[](superpowers/plans/2026-12-15-s1-1-prim-0-1-plan.md)",
             "title": "2026-12-15-s1-1-prim-0-1-plan.md)"
+          },
+          {
+            "name": "docs-261215-0-s1-1-prim-0-1-plan.md)",
+            "type": "report",
+            "path": "/[](../changelog.d/docs-261215-0-s1-1-prim-0-1-plan.md)",
+            "title": "docs-261215-0-s1-1-prim-0-1-plan.md)"
+          },
+          {
+            "name": "2026-12-15-s1-1-prim-0-1-plan.md",
+            "type": "report",
+            "path": "/docs/superpowers/reports/2026-12-15-s1-1-prim-0-1-plan.md",
+            "title": "Implementation Report — s1-1-prim-0-1-plan"
           }
         ],
         "reason": "Libs meta Task 10: one reviewed plan for the 0.1 lines of work before code",
