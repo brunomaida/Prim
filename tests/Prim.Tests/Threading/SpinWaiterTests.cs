@@ -39,8 +39,11 @@ public sealed class SpinWaiterTests
         for (var i = 0; i < 1024; i++)
             waiter.Wait();
 
+        ReadCount(waiter).Should().Be(1024);
+
         waiter.Reset();
-        waiter.Wait();
+
+        ReadCount(waiter).Should().Be(0);
     }
 
     [Fact]
@@ -50,5 +53,13 @@ public sealed class SpinWaiterTests
 
         for (var i = 0; i < 1024; i++)
             waiter.Wait();
+
+        ReadCount(waiter).Should().Be(0);
     }
+
+    private static int ReadCount(SpinWaiter waiter) =>
+        (int)CountField.GetValue(waiter)!;
+
+    private static readonly FieldInfo CountField =
+        typeof(SpinWaiter).GetField("_count", BindingFlags.Instance | BindingFlags.NonPublic)!;
 }
