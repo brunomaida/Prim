@@ -56,17 +56,25 @@ public sealed class ThreadAffinityTests
             ? AffinityResult.Ok
             : AffinityResult.Unsupported;
 
-        PinOnDedicatedThread(FirstAllowedCpu()).Should().Be(expected);
+        var cpu = FirstAllowedCpu();
+        if (cpu < 0)
+            return;
+
+        PinOnDedicatedThread(cpu).Should().Be(expected);
     }
 
-    // Lowest CPU in the process affinity; 0 when the mask is unavailable (e.g. Windows hosts with more than 64 CPUs).
+    // Lowest CPU in the process affinity. 0 when the mask is unavailable on Windows (more than 64 CPUs);
+    // -1 on Linux when the mask is empty (cpuset only at CPUs >= 64): no CPU in 0-63 can be pinned.
     private static int FirstAllowedCpu()
     {
         if (!OperatingSystem.IsWindows() && !OperatingSystem.IsLinux())
             return 0;
 
         var mask = (ulong)(nint)Process.GetCurrentProcess().ProcessorAffinity;
-        return mask == 0 ? 0 : BitOperations.TrailingZeroCount(mask);
+        if (mask == 0)
+            return OperatingSystem.IsLinux() ? -1 : 0;
+
+        return BitOperations.TrailingZeroCount(mask);
     }
 
     // A CPU index the OS must reject, or -1 when none can be derived on this host.

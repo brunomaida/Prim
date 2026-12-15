@@ -57,6 +57,22 @@ public sealed class SpinWaiterTests
         ReadCount(waiter).Should().Be(0);
     }
 
+    [Theory]
+    [InlineData(SpinPolicy.BusySpin)]
+    [InlineData(SpinPolicy.SpinThenYield)]
+    public void SpinWaiter_Wait_AllocatesNothing(SpinPolicy policy)
+    {
+        var waiter = new SpinWaiter(policy);
+        waiter.Wait();
+
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        for (var i = 0; i < 1024; i++)
+            waiter.Wait();
+        var after = GC.GetAllocatedBytesForCurrentThread();
+
+        (after - before).Should().Be(0);
+    }
+
     private static int ReadCount(SpinWaiter waiter) =>
         (int)CountField.GetValue(waiter)!;
 

@@ -9,4 +9,4 @@ adr: none
 - `SpinWaiter` per-caller wait struct with `SpinPolicy`.
 
 #### Perf
-Perf: none — no benchmark in this leaf; SpinWaiter is a per-caller struct, no shared state
+Perf: estimated — SpinWaiter is an allocation-free per-caller struct (asserted 0 B by test); no benchmark in this leaf
