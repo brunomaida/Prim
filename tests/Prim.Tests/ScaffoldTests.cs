@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Reflection;
 using FluentAssertions;
 using Xunit;
@@ -7,11 +8,10 @@ namespace Prim.Tests;
 public sealed class ScaffoldTests
 {
     [Fact]
-    [Trait("Category", "Unit")]
-    public void PrimAssembly_Loads_NamedPrim()
+    public void PrimAssembly_ReferencedAssemblies_AreBclOnly()
     {
-        var name = Assembly.Load("Prim").GetName().Name;
+        var refs = Assembly.Load("Prim").GetReferencedAssemblies().Select(a => a.Name);
 
-        name.Should().Be("Prim");
+        refs.Should().OnlyContain(n => n == "netstandard" || n == "mscorlib" || n!.StartsWith("System."));
     }
 }

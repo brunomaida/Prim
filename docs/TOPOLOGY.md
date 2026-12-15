@@ -31,4 +31,4 @@ Prim is the hot base of the Libs framework. It depends on the BCL only and is re
   tests/Prim.Tests   benchmarks/Prim.Benchmarks
 ```
 
-Arrows point only downward (A1). Prim references no other framework assembly.
+Consumer arrows point toward Prim; Prim references no framework assembly.

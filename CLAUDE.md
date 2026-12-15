@@ -6,6 +6,9 @@ tier: ultra-low-latency
 
 Doc archetype: inferred `lib-hotpath` (root under `Libs/`), no override line.
 
+doc-scopes:
+  docs/TOPOLOGY.md: *.sln, **/*.csproj, Directory.Build.props, Directory.Packages.props
+
 ## Purpose
 Hot base of the Libs framework: clock, CPU affinity, SPSC/MPSC rings, padding, native buffers, SeqLock, FixedString16/32, Unid, FixedPoint, wait strategy. BCL only. Spec: [framework design](../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.2. Roadmap: [docs/roadmap.md](docs/roadmap.md). Layers: [docs/TOPOLOGY.md](docs/TOPOLOGY.md).
 
