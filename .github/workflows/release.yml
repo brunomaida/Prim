@@ -1,0 +1,21 @@
+name: Release
+# Pack only. No push to any feed or mirror until O1 (spec C2); the owner packs and pushes to the local feed by hand.
+on:
+  push:
+    tags: ['v*']
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            9.x
+            10.x
+      - run: dotnet restore Prim.sln --locked-mode
+      - run: dotnet build Prim.sln -c Release --no-restore
+      - run: dotnet test Prim.sln -c Release --no-build --filter "Category!=Endurance&Category!=Stress&Category!=Perf"
+      - run: dotnet pack src/Prim/Prim.csproj -c Release --no-build -o ./artifacts
