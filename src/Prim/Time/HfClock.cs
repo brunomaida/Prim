@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
@@ -22,6 +23,33 @@ public static class HfClock
         get => Stopwatch.GetTimestamp();
     }
 
+    /// <summary>
+    /// UTC nanoseconds since the Unix epoch, projected from a process anchor at the tick rate. Never decreases.
+    /// A backward resync holds the value flat (at most one resync interval) until the system line catches up.
+    /// Measure intervals with <see cref="NowTicks"/>, not with this value. The first read seals <see cref="TryConfigure"/>.
+    /// </summary>
+    public static long UtcNanos
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => UtcAnchor.ReadUtcNanos();
+    }
+
+    /// <summary>Gate for the resync policy; sealed by the first <see cref="UtcNanos"/> read.</summary>
+    internal static PolicyGate Gate { get; } = new();
+
+    /// <summary>Sets the resync policy. Returns <see langword="false"/> once the first <see cref="UtcNanos"/> read sealed it.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// <paramref name="policy"/> has an undefined mode, or is <see cref="ResyncMode.Periodic"/> with an interval below 1 ms.
+    /// </exception>
+    public static bool TryConfigure(in ResyncPolicy policy)
+    {
+        if (policy.Mode is not (ResyncMode.Periodic or ResyncMode.Never))
+            throw new ArgumentOutOfRangeException(nameof(policy), policy.Mode, "Undefined resync mode.");
+        if (policy.Mode == ResyncMode.Periodic && policy.IntervalMs < 1)
+            throw new ArgumentOutOfRangeException(nameof(policy), policy.IntervalMs, "Periodic resync needs an interval of at least 1 ms.");
+        return Gate.TryConfigure(policy);
+    }
+
     /// <summary>Converts ticks to nanoseconds at the host <see cref="Frequency"/>.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static long TicksToNanos(long ticks)
@@ -33,4 +61,10 @@ public static class HfClock
         => frequency == Frequency100Ns
             ? ticks * 100
             : (ticks / frequency) * NanosPerSecond + (ticks % frequency) * NanosPerSecond / frequency;
+
+    /// <summary>Converts nanoseconds to ticks at <paramref name="frequency"/>, truncating toward zero; same split as <see cref="TicksToNanos(long, long)"/>.</summary>
+    internal static long NanosToTicks(long ns, long frequency)
+        => frequency == Frequency100Ns
+            ? ns / 100
+            : (ns / NanosPerSecond) * frequency + (ns % NanosPerSecond) * frequency / NanosPerSecond;
 }
