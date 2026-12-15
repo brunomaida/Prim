@@ -3,6 +3,22 @@ Prim.Buffers.NativeBuffer
 Prim.Buffers.PaddedLong
 Prim.Buffers.PaddedLong.PaddedLong() -> void
 Prim.Buffers.PaddedLong.Value -> long
+Prim.Buffers.SpscRing<T>
+Prim.Buffers.SpscRing<T>.Capacity.get -> int
+Prim.Buffers.SpscRing<T>.CommitTail(long tail) -> void
+Prim.Buffers.SpscRing<T>.Count.get -> int
+Prim.Buffers.SpscRing<T>.Dispose() -> void
+Prim.Buffers.SpscRing<T>.IsEmpty.get -> bool
+Prim.Buffers.SpscRing<T>.IsFull.get -> bool
+Prim.Buffers.SpscRing<T>.PreFaultAndLock() -> void
+Prim.Buffers.SpscRing<T>.Reset() -> void
+Prim.Buffers.SpscRing<T>.SpscRing(int capacity) -> void
+Prim.Buffers.SpscRing<T>.TryConsume(out T item) -> bool
+Prim.Buffers.SpscRing<T>.TryConsumeBatch(System.Span<T> dest) -> int
+Prim.Buffers.SpscRing<T>.TryPublish(in T item) -> bool
+Prim.Buffers.SpscRing<T>.TryPublishBatch(System.ReadOnlySpan<T> items) -> int
+Prim.Buffers.SpscRing<T>.TryReserveTail(out long tail) -> bool
+Prim.Buffers.SpscRing<T>.WriteSlot(long tail, in T item) -> void
 static Prim.Buffers.NativeBuffer.AllocZeroedAligned(nuint bytes, nuint alignment = 64) -> void*
 static Prim.Buffers.NativeBuffer.BytesOutstanding -> long
 static Prim.Buffers.NativeBuffer.FreeAligned(void* p, nuint bytes) -> void
