@@ -151,8 +151,8 @@ public sealed unsafe class SpscRingTests
     public void SpscRing_PreFaultAndLock_RingStillUsable()
     {
         long before = NativeBuffer.BytesOutstanding;
-        // 3 * 4096 + 64 * 64 bytes: not a page multiple, so the last-byte touch runs.
-        using (var ring = new SpscRing<Entry64>(256))
+        // 32 * 64 = 2048 B: below one page, so the last-byte touch hits a byte the page loop skipped.
+        using (var ring = new SpscRing<Entry64>(32))
         {
             ring.PreFaultAndLock();
 
@@ -160,7 +160,7 @@ public sealed unsafe class SpscRingTests
             ring.TryConsume(out Entry64 e).Should().BeTrue();
             e.A.Should().Be(1);
             e.B.Should().Be(2);
-            (NativeBuffer.BytesOutstanding - before).Should().Be(256 * 64);
+            (NativeBuffer.BytesOutstanding - before).Should().Be(32 * 64);
         }
 
         (NativeBuffer.BytesOutstanding - before).Should().Be(0);
