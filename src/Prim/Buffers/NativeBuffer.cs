@@ -10,6 +10,10 @@ namespace Prim.Buffers;
 /// The only <see cref="NativeMemory"/> call site in Prim (A4). Every allocation takes a single byte count,
 /// so the <c>(elementCount, elementSize)</c> overload cannot be hit by a swapped argument.
 /// </summary>
+/// <remarks>
+/// Known limitation (same as Relay 1.2.0): the <c>VirtualLock</c> taken by <c>PreFaultAndLock</c> is never
+/// unlocked on <see cref="FreeAligned"/>. Unlock-on-free is deferred to 0.2.
+/// </remarks>
 public static unsafe partial class NativeBuffer
 {
     private const nuint MaxAlignment = 4096;
@@ -33,9 +37,11 @@ public static unsafe partial class NativeBuffer
         return p;
     }
 
-    /// <summary>Frees a block from <see cref="AllocZeroedAligned"/>. <paramref name="bytes"/> must equal the allocated size.</summary>
+    /// <summary>Frees a block from <see cref="AllocZeroedAligned"/>. <paramref name="bytes"/> must equal the allocated size. A null <paramref name="p"/> is a no-op.</summary>
     public static void FreeAligned(void* p, nuint bytes)
     {
+        if (p == null) return;
+
         NativeMemory.AlignedFree(p);
         BytesOutstanding -= (long)bytes;
     }

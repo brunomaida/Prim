@@ -46,4 +46,50 @@ public sealed unsafe class NativeBufferTests
 
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
+
+    [Fact]
+    public void NativeBuffer_FreeAlignedNull_LeavesBytesOutstandingUnchanged()
+    {
+        long before = NativeBuffer.BytesOutstanding;
+
+        NativeBuffer.FreeAligned(null, 100);
+
+        NativeBuffer.BytesOutstanding.Should().Be(before);
+    }
+
+    [Fact]
+    public void NativeBuffer_AllocZeroedAligned_AfterDirtyFree_ReturnsZeroedBlock()
+    {
+        const int size = 4096;
+        byte* dirty = (byte*)NativeBuffer.AllocZeroedAligned(size);
+        new Span<byte>(dirty, size).Fill(0xFF);
+        NativeBuffer.FreeAligned(dirty, size);
+
+        byte* p = (byte*)NativeBuffer.AllocZeroedAligned(size);
+        try
+        {
+            for (int i = 0; i < size; i++)
+                p[i].Should().Be(0);
+        }
+        finally
+        {
+            NativeBuffer.FreeAligned(p, size);
+        }
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(4096)]
+    public void NativeBuffer_AllocZeroedAligned_BoundaryAlignment_ReturnsAlignedBlock(int alignment)
+    {
+        void* p = NativeBuffer.AllocZeroedAligned(64, (nuint)alignment);
+        try
+        {
+            ((nuint)p % (nuint)alignment).Should().Be(0);
+        }
+        finally
+        {
+            NativeBuffer.FreeAligned(p, 64);
+        }
+    }
 }
