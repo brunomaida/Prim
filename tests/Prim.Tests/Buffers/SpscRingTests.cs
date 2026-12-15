@@ -189,6 +189,74 @@ public sealed unsafe class SpscRingTests
     }
 
     [Fact]
+    public void SpscRing_UseAfterDisposeOfLargeRing_ThrowsNullReferenceException()
+    {
+        // 65536 * 64 B = 4 MiB; indices 2000 and 1500 sit 128000 B and 96000 B past the base, outside the null guard area.
+        var ring = new SpscRing<Entry64>(65536);
+        for (int i = 0; i < 2000; i++)
+            ring.TryPublish(default).Should().BeTrue();
+        for (int i = 0; i < 1500; i++)
+            ring.TryConsume(out _).Should().BeTrue();
+        ring.Dispose();
+
+        Action publish = () => ring.TryPublish(default);
+        Action consume = () => ring.TryConsume(out _);
+
+        publish.Should().Throw<NullReferenceException>();
+        consume.Should().Throw<NullReferenceException>();
+    }
+
+    [Fact]
+    public void SpscRing_TryReserveTail_WhenFull_ReturnsFalse()
+    {
+        using var ring = new SpscRing<long>(4);
+        for (long i = 0; i < 4; i++)
+            ring.TryPublish(i).Should().BeTrue();
+
+        ring.TryReserveTail(out _).Should().BeFalse();
+        ring.Count.Should().Be(4);
+    }
+
+    [Fact]
+    public void SpscRing_TryPublishBatch_WhenFull_ReturnsZero()
+    {
+        using var ring = new SpscRing<long>(4);
+        for (long i = 0; i < 4; i++)
+            ring.TryPublish(i).Should().BeTrue();
+
+        ReadOnlySpan<long> batch = [9, 9];
+        ring.TryPublishBatch(batch).Should().Be(0);
+        ring.Count.Should().Be(4);
+    }
+
+    [Fact]
+    public void SpscRing_TryPublishBatch_EmptySpan_ReturnsZero()
+    {
+        using var ring = new SpscRing<long>(4);
+
+        ring.TryPublishBatch(ReadOnlySpan<long>.Empty).Should().Be(0);
+        ring.Count.Should().Be(0);
+    }
+
+    [Fact]
+    public void SpscRing_TryConsumeBatch_ShortDest_DrainsPartially()
+    {
+        using var ring = new SpscRing<long>(8);
+        for (long i = 0; i < 5; i++)
+            ring.TryPublish(i).Should().BeTrue();
+
+        Span<long> dest = stackalloc long[3];
+        ring.TryConsumeBatch(dest).Should().Be(3);
+        dest[0].Should().Be(0);
+        dest[1].Should().Be(1);
+        dest[2].Should().Be(2);
+        ring.Count.Should().Be(2);
+
+        ring.TryConsume(out long next).Should().BeTrue();
+        next.Should().Be(3);
+    }
+
+    [Fact]
     public void NativeBuffer_BytesOutstanding_ZeroAfterDispose()
     {
         long before = NativeBuffer.BytesOutstanding;

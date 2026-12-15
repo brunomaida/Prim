@@ -14,7 +14,7 @@ namespace Prim.Buffers;
 public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
 {
     private T*  _basePtr;                // null after Dispose: a use after Dispose faults at a null-page address
-    private readonly int _mask;
+    private int _mask;                   // 0 after Dispose: every slot index maps to null + 0
     private readonly nuint _bytesAllocated;
 
     private PaddedLong _head;        // consumer-owned
@@ -27,7 +27,10 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
     /// <summary>Number of slots in the ring.</summary>
     public int Capacity { get; }
 
-    /// <summary>Current number of items (approximate, non-atomic). Any thread.</summary>
+    /// <summary>
+    /// Current number of items (approximate, non-atomic). Any thread. May be transiently negative or stale
+    /// when called off the producer/consumer threads.
+    /// </summary>
     public int Count
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -50,7 +53,7 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
 
     /// <param name="capacity">Must be a positive power of two.</param>
     /// <exception cref="ArgumentException"><paramref name="capacity"/> is not a positive power of two.</exception>
-    /// <exception cref="OverflowException"><c>capacity * sizeof(T)</c> overflows <see cref="nuint"/>.</exception>
+    /// <exception cref="OverflowException"><c>capacity * sizeof(T)</c> overflows <see cref="nuint"/> (32-bit process only).</exception>
     public SpscRing(int capacity)
     {
         if (capacity <= 0 || (capacity & (capacity - 1)) != 0)
@@ -181,12 +184,17 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
     /// <summary>Resets head and tail to zero. Not thread-safe: call only when producer and consumer are idle.</summary>
     public void Reset() { _head.Value = 0; _tail.Value = 0; _cachedHead.Value = 0; _cachedTail.Value = 0; }
 
-    /// <summary>Frees the native ring and nulls its pointer. Idempotent; no finalizer.</summary>
+    /// <summary>
+    /// Frees the native ring, nulls its pointer and zeroes the mask, so any later use faults at null + 0
+    /// (<see cref="NullReferenceException"/>) for every ring size. Idempotent; no finalizer.
+    /// Call only when producer and consumer are stopped; not thread-safe.
+    /// </summary>
     public void Dispose()
     {
         if (_disposed) return;
         _disposed = true;
         NativeBuffer.FreeAligned(_basePtr, _bytesAllocated);
         _basePtr = null;
+        _mask = 0;
     }
 }
