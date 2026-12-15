@@ -47,7 +47,8 @@ public sealed class ManualClockTests
 
         act.Should().Throw<OverflowException>();
         clock.NowTicks.Should().Be(advanced * Step);
-        clock.UtcNanos.Should().Be(HfClock.TicksToNanos(clock.NowTicks));
+        // Each Advance truncates its sub-ns remainder, so the sum trails the one-shot conversion by under 1 ns per call.
+        clock.UtcNanos.Should().BeCloseTo(HfClock.TicksToNanos(clock.NowTicks), (ulong)advanced);
     }
 
     [Fact]

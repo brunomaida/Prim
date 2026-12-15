@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using FluentAssertions;
 using Prim.Time;
 using Xunit;
@@ -96,7 +97,9 @@ public sealed class UtcAnchorTests
     [InlineData(false, -10_000.0, 0L, 0L)]
     [InlineData(false, 1.5, 3L, Cap)]           // sample taken shortly before tPub
     [InlineData(false, -0.5, 3L, Cap)]
-    [InlineData(true, 1.5, 0L, Cap)]            // active hold on the old anchor
+    [InlineData(false, 1.0, 3L, Cap)]
+    [InlineData(false, 1.9, 3L, Cap)]
+    [InlineData(true, 1.5, 0L, Cap)]           // active hold on the old anchor
     [InlineData(true, 3.0, 0L, Cap)]
     [InlineData(true, -0.5, 0L, Cap)]
     [InlineData(true, -10_000.0, 0L, 0L)]
@@ -117,6 +120,16 @@ public sealed class UtcAnchorTests
         long maxOld = UtcAnchor.Project(prevSw0, prevUtc0, tPub + m);
         long minNew = UtcAnchor.Project(sw0, utc0, tPub - m);
         minNew.Should().BeGreaterThanOrEqualTo(maxOld);
+    }
+
+    [Fact]
+    public void UtcAnchor_MarginTicks_IsOneMicrosecondAtHostFrequency()
+    {
+        // Reflection: the margin is a private static; reading it runs the static ctor, as any UtcAnchor call does.
+        var field = typeof(UtcAnchor).GetField("s_marginTicks", BindingFlags.NonPublic | BindingFlags.Static);
+
+        field.Should().NotBeNull();
+        ((long)field!.GetValue(null)!).Should().Be(HfClock.NanosToTicks(1_000, HfClock.Frequency));
     }
 
     [Fact]
