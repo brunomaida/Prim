@@ -1,0 +1,270 @@
+using System;
+using System.Runtime.InteropServices;
+using FluentAssertions;
+using Prim.Buffers;
+using Xunit;
+
+namespace Prim.Tests.Buffers;
+
+public sealed unsafe class MpscRingTests
+{
+    [StructLayout(LayoutKind.Sequential, Size = 64)]
+    private struct Entry64
+    {
+        public long A;
+        public long B;
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-4)]
+    [InlineData(3)]
+    [InlineData(1000)]
+    public void MpscRing_CapacityNotPowerOfTwo_Throws(int capacity)
+    {
+        Action act = () => new MpscRing<long>(capacity).Dispose();
+
+        act.Should().Throw<ArgumentException>();
+    }
+
+    [Fact]
+    public void MpscRing_PublishConsume_PreservesFifo()
+    {
+        using var ring = new MpscRing<long>(8);
+        long next = 0;
+
+        for (long i = 0; i < 20; i++)
+        {
+            ring.TryPublish(i).Should().BeTrue();
+            if (i % 3 == 2)
+            {
+                while (ring.TryConsume(out long v))
+                    v.Should().Be(next++);
+            }
+        }
+
+        while (ring.TryConsume(out long v))
+            v.Should().Be(next++);
+
+        next.Should().Be(20);
+    }
+
+    [Fact]
+    public void MpscRing_TryPublish_WhenFull_ReturnsFalse()
+    {
+        using var ring = new MpscRing<long>(4);
+        for (long i = 0; i < 4; i++)
+            ring.TryPublish(i).Should().BeTrue();
+
+        ring.IsFull.Should().BeTrue();
+        ring.TryPublish(99).Should().BeFalse();
+        ring.Count.Should().Be(4);
+    }
+
+    [Fact]
+    public void MpscRing_TryConsume_WhenEmpty_ReturnsFalse()
+    {
+        using var ring = new MpscRing<long>(4);
+
+        ring.IsEmpty.Should().BeTrue();
+        ring.TryConsume(out _).Should().BeFalse();
+    }
+
+    [Fact]
+    public void MpscRing_TryPublishBatch_AcrossWrap_PreservesOrder()
+    {
+        using var ring = new MpscRing<long>(8);
+        for (long i = 0; i < 6; i++)
+            ring.TryPublish(i).Should().BeTrue();
+        for (int i = 0; i < 6; i++)
+            ring.TryConsume(out _).Should().BeTrue();
+
+        ReadOnlySpan<long> batch = [1, 2, 3, 4, 5, 6, 7, 8];
+        ring.TryPublishBatch(batch).Should().Be(8);
+
+        Span<long> dest = stackalloc long[8];
+        ring.TryConsumeBatch(dest).Should().Be(8);
+        for (int i = 0; i < 8; i++)
+            dest[i].Should().Be(i + 1);
+    }
+
+    [Fact]
+    public void MpscRing_TryPublishBatch_NearlyFull_ClaimsOnlyFreeSlots()
+    {
+        using var ring = new MpscRing<long>(8);
+        for (long i = 0; i < 5; i++)
+            ring.TryPublish(i).Should().BeTrue();
+
+        ReadOnlySpan<long> batch = [5, 6, 7, 8, 9, 10];
+        ring.TryPublishBatch(batch).Should().Be(3);
+        ring.IsFull.Should().BeTrue();
+        ring.Count.Should().Be(8);
+
+        Span<long> dest = stackalloc long[8];
+        ring.TryConsumeBatch(dest).Should().Be(8);
+        for (int i = 0; i < 8; i++)
+            dest[i].Should().Be(i);
+    }
+
+    [Fact]
+    public void MpscRing_TryPublishBatch_WhenFull_ReturnsZero()
+    {
+        using var ring = new MpscRing<long>(4);
+        for (long i = 0; i < 4; i++)
+            ring.TryPublish(i).Should().BeTrue();
+
+        ReadOnlySpan<long> batch = [9, 9];
+        ring.TryPublishBatch(batch).Should().Be(0);
+        ring.Count.Should().Be(4);
+    }
+
+    [Fact]
+    public void MpscRing_TryPublishBatch_EmptySpan_ReturnsZero()
+    {
+        using var ring = new MpscRing<long>(4);
+
+        ring.TryPublishBatch(ReadOnlySpan<long>.Empty).Should().Be(0);
+        ring.Count.Should().Be(0);
+    }
+
+    [Fact]
+    public void MpscRing_TryConsumeBatch_ShortDest_DrainsPartially()
+    {
+        using var ring = new MpscRing<long>(8);
+        for (long i = 0; i < 5; i++)
+            ring.TryPublish(i).Should().BeTrue();
+
+        Span<long> dest = stackalloc long[3];
+        ring.TryConsumeBatch(dest).Should().Be(3);
+        dest[0].Should().Be(0);
+        dest[1].Should().Be(1);
+        dest[2].Should().Be(2);
+        ring.Count.Should().Be(2);
+
+        ring.TryConsume(out long next).Should().BeTrue();
+        next.Should().Be(3);
+    }
+
+    [Fact]
+    public void MpscRing_TryConsumeBatch_EmptyDest_ReturnsZero()
+    {
+        using var ring = new MpscRing<long>(4);
+        ring.TryPublish(1).Should().BeTrue();
+
+        ring.TryConsumeBatch(Span<long>.Empty).Should().Be(0);
+        ring.Count.Should().Be(1);
+    }
+
+    [Fact]
+    public void MpscRing_TryConsume_ZeroesSlotForReuse()
+    {
+        using var ring = new MpscRing<long>(2);
+
+        for (long round = 0; round < 10; round++)
+        {
+            ring.TryPublish(round * 2).Should().BeTrue();
+            ring.TryPublish(round * 2 + 1).Should().BeTrue();
+            ring.TryConsume(out long a).Should().BeTrue();
+            ring.TryConsume(out long b).Should().BeTrue();
+            a.Should().Be(round * 2);
+            b.Should().Be(round * 2 + 1);
+            ring.IsEmpty.Should().BeTrue();
+        }
+    }
+
+    [Fact]
+    public void MpscRing_Reset_ClearsFlagsAndEmptiesRing()
+    {
+        using var ring = new MpscRing<long>(4);
+        for (long i = 0; i < 4; i++)
+            ring.TryPublish(i).Should().BeTrue();
+
+        ring.Reset();
+
+        ring.Count.Should().Be(0);
+        ring.IsEmpty.Should().BeTrue();
+        ring.IsFull.Should().BeFalse();
+        ring.TryConsume(out _).Should().BeFalse();
+        ring.TryPublish(7).Should().BeTrue();
+        ring.TryConsume(out long v).Should().BeTrue();
+        v.Should().Be(7);
+        ring.TryConsume(out _).Should().BeFalse();
+    }
+
+    [Fact]
+    public void MpscRing_PreFaultAndLock_RingStillUsable()
+    {
+        long before = NativeBuffer.BytesOutstanding;
+        // 16 * 128 = 2048 B: below one page, so the last-byte touch hits a byte the page loop skipped.
+        using (var ring = new MpscRing<Entry64>(16))
+        {
+            ring.PreFaultAndLock();
+
+            ring.TryPublish(new Entry64 { A = 1, B = 2 }).Should().BeTrue();
+            ring.TryConsume(out Entry64 e).Should().BeTrue();
+            e.A.Should().Be(1);
+            e.B.Should().Be(2);
+            (NativeBuffer.BytesOutstanding - before).Should().Be(16 * 128);
+        }
+
+        (NativeBuffer.BytesOutstanding - before).Should().Be(0);
+    }
+
+    [Fact]
+    public void MpscRing_DisposeTwice_DoesNotThrow()
+    {
+        var ring = new MpscRing<long>(4);
+        ring.Dispose();
+
+        Action act = ring.Dispose;
+
+        act.Should().NotThrow();
+    }
+
+    [Fact]
+    public void MpscRing_TryPublishAfterDispose_ThrowsNullReferenceException()
+    {
+        var ring = new MpscRing<long>(4);
+        ring.Dispose();
+
+        Action act = () => ring.TryPublish(1);
+
+        act.Should().Throw<NullReferenceException>();
+    }
+
+    [Fact]
+    public void MpscRing_UseAfterDisposeOfLargeRing_ThrowsNullReferenceException()
+    {
+        // 65536 * 128 B stride = 8 MiB; positions 2000 and 1500 sit far past the null guard area unless the mask is zeroed.
+        var ring = new MpscRing<Entry64>(65536);
+        for (int i = 0; i < 2000; i++)
+            ring.TryPublish(default).Should().BeTrue();
+        for (int i = 0; i < 1500; i++)
+            ring.TryConsume(out _).Should().BeTrue();
+        ring.Dispose();
+
+        Action publish = () => ring.TryPublish(default);
+        Action consume = () => ring.TryConsume(out _);
+
+        publish.Should().Throw<NullReferenceException>();
+        consume.Should().Throw<NullReferenceException>();
+    }
+
+    [Fact]
+    public void MpscRing_Footprint_IsCapacityTimesStride()
+    {
+        AssertFootprint<byte>(64);
+        AssertFootprint<long>(64);
+        AssertFootprint<Entry64>(64);
+    }
+
+    private static void AssertFootprint<T>(int capacity) where T : unmanaged
+    {
+        long before = NativeBuffer.BytesOutstanding;
+
+        using (new MpscRing<T>(capacity))
+            (NativeBuffer.BytesOutstanding - before).Should().Be((long)capacity * (64 + sizeof(T)));
+
+        (NativeBuffer.BytesOutstanding - before).Should().Be(0);
+    }
+}

@@ -1,4 +1,17 @@
 #nullable enable
+Prim.Buffers.MpscRing<T>
+Prim.Buffers.MpscRing<T>.Capacity.get -> int
+Prim.Buffers.MpscRing<T>.Count.get -> int
+Prim.Buffers.MpscRing<T>.Dispose() -> void
+Prim.Buffers.MpscRing<T>.IsEmpty.get -> bool
+Prim.Buffers.MpscRing<T>.IsFull.get -> bool
+Prim.Buffers.MpscRing<T>.MpscRing(int capacity) -> void
+Prim.Buffers.MpscRing<T>.PreFaultAndLock() -> void
+Prim.Buffers.MpscRing<T>.Reset() -> void
+Prim.Buffers.MpscRing<T>.TryConsume(out T item) -> bool
+Prim.Buffers.MpscRing<T>.TryConsumeBatch(System.Span<T> dest) -> int
+Prim.Buffers.MpscRing<T>.TryPublish(in T item) -> bool
+Prim.Buffers.MpscRing<T>.TryPublishBatch(System.ReadOnlySpan<T> items) -> int
 Prim.Buffers.NativeBuffer
 Prim.Buffers.PaddedLong
 Prim.Buffers.PaddedLong.PaddedLong() -> void
