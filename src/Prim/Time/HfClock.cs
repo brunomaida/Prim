@@ -28,6 +28,7 @@ public static class HfClock
         => s_is100Ns ? ticks * 100 : TicksToNanos(ticks, s_frequency);
 
     /// <summary>Converts ticks to nanoseconds at <paramref name="frequency"/>; the split keeps the remainder product in range.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static long TicksToNanos(long ticks, long frequency)
         => frequency == Frequency100Ns
             ? ticks * 100

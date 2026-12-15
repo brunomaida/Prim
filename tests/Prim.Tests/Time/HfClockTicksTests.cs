@@ -20,7 +20,7 @@ public sealed class HfClockTicksTests
         var n = HfClock.NowTicks;
         var b = Stopwatch.GetTimestamp();
 
-        (a <= n && n <= b).Should().BeTrue();
+        n.Should().BeInRange(a, b);
     }
 
     [Theory]
@@ -29,6 +29,7 @@ public sealed class HfClockTicksTests
     [InlineData(5L, 1_000_000_000L, 5L)]
     [InlineData(24_000_000L, 24_000_000L, 1_000_000_000L)]
     [InlineData(1L, 24_000_000L, 41L)]
+    [InlineData(-1L, 24_000_000L, -41L)]
     [InlineData(3_000_000_000_000L, 3_000_000_000L, 1_000_000_000_000L)]
     public void HfClock_TicksToNanos_ConvertsPerFrequency(long ticks, long frequency, long expected)
     {
