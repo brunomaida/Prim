@@ -67,7 +67,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 14,
+    "progress": 23,
     "docs": [],
     "children": [
       {
@@ -180,18 +180,24 @@
         "name": "Threading: ThreadAffinity with enum result and per-caller SpinWaiter",
         "start": "2026-12-15",
         "end": "2026-12-17",
-        "status": "todo",
-        "statusLabel": "Registered",
+        "status": "wip",
+        "statusLabel": "In Progress",
         "tags": [
           "scaffold"
         ],
-        "progress": 0,
+        "progress": 60,
         "docs": [
           {
             "name": "2026-12-15-libs-framework-v1-design.md)",
             "type": "spec",
             "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
             "title": "2026-12-15-libs-framework-v1-design.md)"
+          },
+          {
+            "name": "2026-12-15-s1-1-prim-0-1-plan.md)",
+            "type": "spec",
+            "path": "/[](superpowers/plans/2026-12-15-s1-1-prim-0-1-plan.md)",
+            "title": "2026-12-15-s1-1-prim-0-1-plan.md)"
           }
         ],
         "reason": "Relay refuses cpu >= 64, Wave pins CPU 0 on core 64; Wave spins on a shared counter",
