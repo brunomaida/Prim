@@ -1,1 +1,9 @@
 #nullable enable
+Prim.Threading.AffinityResult
+Prim.Threading.AffinityResult.ApiError = 4 -> Prim.Threading.AffinityResult
+Prim.Threading.AffinityResult.Denied = 3 -> Prim.Threading.AffinityResult
+Prim.Threading.AffinityResult.InvalidCpu = 1 -> Prim.Threading.AffinityResult
+Prim.Threading.AffinityResult.Ok = 0 -> Prim.Threading.AffinityResult
+Prim.Threading.AffinityResult.Unsupported = 2 -> Prim.Threading.AffinityResult
+Prim.Threading.ThreadAffinity
+static Prim.Threading.ThreadAffinity.TryPin(int cpu) -> Prim.Threading.AffinityResult
