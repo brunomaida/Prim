@@ -5,12 +5,12 @@
     "name": "Repository setup",
     "start": "2026-12-15",
     "end": "2026-12-17",
-    "status": "wip",
-    "statusLabel": "In Progress",
+    "status": "done",
+    "statusLabel": "Completed",
     "tags": [
       "scaffold"
     ],
-    "progress": 60,
+    "progress": 100,
     "docs": [],
     "children": [
       {
@@ -19,12 +19,12 @@
         "name": "Repo scaffold",
         "start": "2026-12-15",
         "end": "2026-12-17",
-        "status": "wip",
-        "statusLabel": "In Progress",
+        "status": "done",
+        "statusLabel": "Completed",
         "tags": [
           "scaffold"
         ],
-        "progress": 60,
+        "progress": 100,
         "docs": [
           {
             "name": "2026-12-15-libs-s0-s1-foundation-plan.md)",
@@ -33,10 +33,16 @@
             "title": "2026-12-15-libs-s0-s1-foundation-plan.md)"
           },
           {
-            "name": "chore-261215-0-s0-1-repo-scaffold.md",
+            "name": "chore-261215-0-s0-1-repo-scaffold.md)",
             "type": "report",
-            "path": "/changelog.d/chore-261215-0-s0-1-repo-scaffold.md",
-            "title": "chore/261215-0-s0-1-repo-scaffold — 2026-12-15"
+            "path": "/[](../changelog.d/chore-261215-0-s0-1-repo-scaffold.md)",
+            "title": "chore-261215-0-s0-1-repo-scaffold.md)"
+          },
+          {
+            "name": "2026-12-15-s0-1-repo-scaffold.md",
+            "type": "report",
+            "path": "/docs/superpowers/reports/2026-12-15-s0-1-repo-scaffold.md",
+            "title": "Implementation Report — s0-1-repo-scaffold"
           }
         ],
         "reason": "spec § 5.7 scaffold; W1-W4 wiring by hand until Phase W lands",
