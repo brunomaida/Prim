@@ -36,3 +36,19 @@ static Prim.Time.ResyncPolicy.operator ==(Prim.Time.ResyncPolicy left, Prim.Time
 static readonly Prim.Time.SystemClock.Instance -> Prim.Time.SystemClock!
 ~override Prim.Time.ResyncPolicy.Equals(object obj) -> bool
 ~override Prim.Time.ResyncPolicy.ToString() -> string
+Prim.Threading.AffinityResult
+Prim.Threading.AffinityResult.ApiError = 4 -> Prim.Threading.AffinityResult
+Prim.Threading.AffinityResult.Denied = 3 -> Prim.Threading.AffinityResult
+Prim.Threading.AffinityResult.InvalidCpu = 1 -> Prim.Threading.AffinityResult
+Prim.Threading.AffinityResult.Ok = 0 -> Prim.Threading.AffinityResult
+Prim.Threading.AffinityResult.Unsupported = 2 -> Prim.Threading.AffinityResult
+Prim.Threading.ThreadAffinity
+static Prim.Threading.ThreadAffinity.TryPin(int cpu) -> Prim.Threading.AffinityResult
+Prim.Threading.SpinPolicy
+Prim.Threading.SpinPolicy.BusySpin = 0 -> Prim.Threading.SpinPolicy
+Prim.Threading.SpinPolicy.SpinThenYield = 1 -> Prim.Threading.SpinPolicy
+Prim.Threading.SpinWaiter
+Prim.Threading.SpinWaiter.Reset() -> void
+Prim.Threading.SpinWaiter.SpinWaiter() -> void
+Prim.Threading.SpinWaiter.SpinWaiter(Prim.Threading.SpinPolicy policy) -> void
+Prim.Threading.SpinWaiter.Wait() -> void
