@@ -1,5 +1,5 @@
 ---
-adr: none
+adr: updated
 ---
 
 ### chore/261215-0-s0-1-repo-scaffold — 2026-12-15

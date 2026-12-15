@@ -11,11 +11,11 @@ Prim is the hot base of the Libs framework. It depends on the BCL only and is re
 
 ## Assembly Roles
 
-| Project | Role | Tier | Allocation |
+| Assembly | Role | Latency tier | Key types |
 |---|---|---|---|
-| `Prim` | `src/Prim`: package with clock, affinity, rings, padding, native buffers, SeqLock, value types. No types yet (scaffold) | hot (ultra-low-latency) | zero-alloc on hot paths |
-| `Prim.Tests` | `tests/Prim.Tests`: xUnit + FluentAssertions; Architecture tests A2-A11 land with S1.3 | cold | managed |
-| `Prim.Benchmarks` | `benchmarks/Prim.Benchmarks`: BenchmarkDotNet entry point; no suites yet | cold | managed |
+| `Prim` | Hot base package: clock, affinity, rings, padding, native buffers, SeqLock, value types. BCL only. No types yet (scaffold) | hot (ultra-low-latency), zero-alloc on hot paths | none yet |
+
+`tests/Prim.Tests` (xUnit, FluentAssertions) and `benchmarks/Prim.Benchmarks` (BenchmarkDotNet entry point) are cold and not listed as assemblies.
 
 ## Dependency Direction Graph
 
