@@ -1,6 +1,14 @@
+---
+title: "Roadmap — Prim"
+type: report
+solution: Prim
+status: draft
+created: 2026-12-15
+---
+
 # Roadmap — Prim
 
-Hot-path foundation library for the Libs framework (BCL only, `net9.0;net10.0`). Rows follow the 10-column manifest grammar.
+Hot-path foundation library for the Libs framework (BCL only, `net9.0;net10.0`). Rows use the 10-column manifest grammar.
 
 | id | level | parent | title | reason | spec | plan | report | issue | status |
 |----|----|----|----|----|----|----|----|----|----|

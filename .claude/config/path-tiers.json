@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "hot": ["src/Prim/"],
+  "warm": [],
+  "bannedEverywhere": ["DateTime.Now"],
+  "hotOptOut": "// [cold-path]",
+  "warmOptOut": "// [warm-ok]"
+}
