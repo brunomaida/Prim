@@ -105,7 +105,7 @@
       {
         "id": "S1.2",
         "type": "spec",
-        "name": "Architecture invariant tests A2-A7 and A11 with positive controls",
+        "name": "Architecture invariant tests A2-A7, A10 and A11 with positive controls",
         "start": "2026-12-15",
         "end": "2026-12-17",
         "status": "todo",
