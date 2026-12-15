@@ -1,4 +1,41 @@
 #nullable enable
+Prim.Time.HfClock
+Prim.Time.IClock
+Prim.Time.IClock.NowTicks.get -> long
+Prim.Time.IClock.UtcNanos.get -> long
+Prim.Time.ManualClock
+Prim.Time.ManualClock.Advance(long ticks) -> void
+Prim.Time.ManualClock.ManualClock() -> void
+Prim.Time.ManualClock.NowTicks.get -> long
+Prim.Time.ManualClock.SetUtcNanos(long ns) -> void
+Prim.Time.ManualClock.UtcNanos.get -> long
+Prim.Time.ResyncMode
+Prim.Time.ResyncMode.Never = 1 -> Prim.Time.ResyncMode
+Prim.Time.ResyncMode.Periodic = 0 -> Prim.Time.ResyncMode
+Prim.Time.ResyncPolicy
+Prim.Time.ResyncPolicy.Deconstruct(out Prim.Time.ResyncMode Mode, out int IntervalMs) -> void
+Prim.Time.ResyncPolicy.Equals(Prim.Time.ResyncPolicy other) -> bool
+Prim.Time.ResyncPolicy.IntervalMs.get -> int
+Prim.Time.ResyncPolicy.IntervalMs.init -> void
+Prim.Time.ResyncPolicy.Mode.get -> Prim.Time.ResyncMode
+Prim.Time.ResyncPolicy.Mode.init -> void
+Prim.Time.ResyncPolicy.ResyncPolicy() -> void
+Prim.Time.ResyncPolicy.ResyncPolicy(Prim.Time.ResyncMode Mode, int IntervalMs) -> void
+Prim.Time.SystemClock
+Prim.Time.SystemClock.NowTicks.get -> long
+Prim.Time.SystemClock.UtcNanos.get -> long
+override Prim.Time.ResyncPolicy.GetHashCode() -> int
+static Prim.Time.HfClock.Frequency.get -> long
+static Prim.Time.HfClock.NowTicks.get -> long
+static Prim.Time.HfClock.TicksToNanos(long ticks) -> long
+static Prim.Time.HfClock.TryConfigure(in Prim.Time.ResyncPolicy policy) -> bool
+static Prim.Time.HfClock.UtcNanos.get -> long
+static Prim.Time.ResyncPolicy.Default.get -> Prim.Time.ResyncPolicy
+static Prim.Time.ResyncPolicy.operator !=(Prim.Time.ResyncPolicy left, Prim.Time.ResyncPolicy right) -> bool
+static Prim.Time.ResyncPolicy.operator ==(Prim.Time.ResyncPolicy left, Prim.Time.ResyncPolicy right) -> bool
+static readonly Prim.Time.SystemClock.Instance -> Prim.Time.SystemClock!
+~override Prim.Time.ResyncPolicy.Equals(object obj) -> bool
+~override Prim.Time.ResyncPolicy.ToString() -> string
 Prim.Threading.AffinityResult
 Prim.Threading.AffinityResult.ApiError = 4 -> Prim.Threading.AffinityResult
 Prim.Threading.AffinityResult.Denied = 3 -> Prim.Threading.AffinityResult
