@@ -22,7 +22,7 @@ Hot base of the Libs framework: clock, CPU affinity, SPSC/MPSC rings, padding, n
 `src/Prim/` is hot. Tests and benchmarks are cold. Source: `.claude/config/path-tiers.json`. Opt-out markers: `// [cold-path]`, `// [warm-ok]`.
 
 ## Architecture invariants
-Declared `Architecture | Commit gate | included`. Tests land with Prim 0.1 (S1.3); until then the rows are planned.
+Declared `Architecture | Commit gate | included`. Enforced in `tests/Prim.Tests/Architecture/ArchitectureTests.cs` (A2-A7, A10, A11; source-scan helper `SourceScan.cs`), `tests/Prim.Tests/Buffers/LayoutTests.cs` (A8, `PaddedLong` only until `SeqLock` and the string types land) and `tests/Prim.Tests/Buffers/RingConstraintTests.cs` (A9).
 
 | Id | Invariant |
 |---|---|
@@ -74,5 +74,5 @@ Commit gate, both TFMs: `dotnet test Prim.sln -c Release --filter "Category!=End
 ## Changelog and Artifacts
 - `changelog.d/<slug>.md` per branch, with a `### Perf` block or `Perf: none — <reason>`.
 - `docs/TOPOLOGY.md` on any assembly or dependency-edge change. ADRs in `docs/architecture-decisions.md`, definition only.
-- `docs/bench-methodology.md` and `bench-history.*` are stubs until the first BDN run (Phase 5 skipped at birth).
+- `docs/bench-methodology.md` holds the gate method; `bench-history.*` hold the S1.3 and S1.5 baselines and are written by `bench-history-cli` only.
 - README at release only, via `create-readme`.

@@ -42,7 +42,7 @@ internal static class UtcAnchor
             {
                 while (true)
                 {
-                    Thread.Sleep(s_intervalMs);
+                    Thread.Sleep(s_intervalMs); // [cold-path]
                     Resync();
                 }
             })
@@ -128,7 +128,7 @@ internal static class UtcAnchor
         for (int i = 0; i < samples.Length; i++)
         {
             long sw1 = Stopwatch.GetTimestamp();
-            long utc = DateTime.UtcNow.Ticks;
+            long utc = DateTime.UtcNow.Ticks; // [cold-path]
             long sw2 = Stopwatch.GetTimestamp();
             samples[i] = (sw1, utc, sw2);
         }

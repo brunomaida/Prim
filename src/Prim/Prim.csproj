@@ -3,7 +3,8 @@
     <PackageId>Prim</PackageId>
     <AssemblyName>Prim</AssemblyName>
     <RootNamespace>Prim</RootNamespace>
-    <Description>Hot-path primitives: clock, affinity, rings, value types. BCL only.</Description>
+    <Description>Hot-path primitives: clock, CPU affinity, SPSC/MPSC rings, padding and native buffers. BCL only, zero dependencies.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
@@ -13,6 +14,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
     <InternalsVisibleTo Include="Prim.Tests" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
     <AdditionalFiles Include="PublicAPI.Shipped.txt" />
     <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
   </ItemGroup>
