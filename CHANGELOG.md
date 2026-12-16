@@ -27,6 +27,8 @@ All notable changes to Prim are documented here. Format: [Keep a Changelog](http
 - `CLAUDE.md` invariants and bench lines are now accurate. ([chore-261215-0-s1-6-release-0-1-0](changelog.d/archived/0.1.0/chore-261215-0-s1-6-release-0-1-0.md))
 - Package metadata: accurate `Description`, `README.md` packed into the nupkg, `PackageLicenseExpression` MIT. ([chore-261215-0-s1-6-release-0-1-0](changelog.d/archived/0.1.0/chore-261215-0-s1-6-release-0-1-0.md))
 - `UtcAnchor.cs`: two trailing `// [cold-path]` markers (resync `Thread.Sleep` and `DateTime.UtcNow` in `Sample`); comment-only, no code change. ([chore-261215-0-s1-6-release-0-1-0](changelog.d/archived/0.1.0/chore-261215-0-s1-6-release-0-1-0.md))
+- Hot-path audit: PASS, block 0, warn 3, info 40. The three warns are the SPSC batch loops reloading `_basePtr` and `_mask` each iteration (`SpscRing.cs:178`), the net9 per-iteration bounds check in the same loops, and `MpscRing._stride` read at run time (`MpscRing.cs:84`). ([chore-261215-0-s1-6-release-0-1-0](changelog.d/archived/0.1.0/chore-261215-0-s1-6-release-0-1-0.md))
+- Resource cost map: findings ranked by model cycles saved per Batch32 round trip, led by the `MpscRing` slot-address recompute. These are static estimates, not measurements. The optimisation candidates are deferred to 0.2 and each needs a BenchmarkDotNet A/B before any gain is claimed. ([chore-261215-0-s1-6-release-0-1-0](changelog.d/archived/0.1.0/chore-261215-0-s1-6-release-0-1-0.md))
 
 ### Fixed
 

@@ -21,9 +21,9 @@
 | 3a | Build succeeds (zero warnings) | PASS | `dotnet build Prim.sln -c Release -warnaserror --no-incremental`: 0 warnings, 0 errors. `Prim.dll` FileVersion 0.1.0.0. |
 | 3b | No banned patterns | PASS | Invariants A3-A6 are enforced by the Architecture tests (148/148 pass). Manual grep: no `DateTime.Now/Today/UtcNow` in `src/` outside `UtcAnchor.cs`. |
 | 4 | Tests pass | PASS | 148/148 passed, 0 failed, 0 skipped on net9.0 and on net10.0 (filter `Category!=Endurance&Category!=Stress&Category!=Perf`). |
-| 4a | Security test coverage | NEEDS ACTION (owner decision) | No `security-surface:` in CLAUDE.md and no Security-category test. Not confirmed interactively. Owner must confirm "no auth/PII/financial/public-internet surface" (-> N/A) or declare it. Prim is a BCL-only in-process library. |
+| 4a | Security test coverage | N/A | Owner decision (2026-12-16, recorded in this session): Prim has no auth/PII/financial/public-internet surface. BCL-only in-process library; no `security-surface:` added to CLAUDE.md. |
 | 4b | Web surface | N/A | No `web-surface:` declaration. |
-| 5.0 | changelog.d fragments consolidated | PASS | 7 fragments folded into `[0.1.0] - 2026-12-16`, archived to `changelog.d/archived/0.1.0/` (commit 55f90fc). `changelog_fold` dropped 2 bullets under the non-standard heading "Audit verdicts" (kept in the archived fragment). |
+| 5.0 | changelog.d fragments consolidated | PASS | 7 fragments folded into `[0.1.0] - 2026-12-16`, archived to `changelog.d/archived/0.1.0/` (commit 55f90fc). `changelog_fold` dropped 2 bullets under the non-standard heading "Audit verdicts"; restored by hand under `### Changed`. |
 | 5a | CHANGELOG versioned | PASS | `[0.1.0] - 2026-12-16` present; empty `[Unreleased]` above it. |
 | 5b | Project docs up-to-date | PASS | TOPOLOGY and ADR log present; no assembly or dependency-edge change. ADR log records no decisions yet (definition only per CLAUDE.md). |
 | 5c | CLAUDE.md consistent | PASS | Modified 2026-12-16; invariants and perf lines match the code. |
@@ -32,7 +32,7 @@
 | 5e-bis | ADR freshness | WARN | 5 manifest files (`Prim.sln`, 3 `.csproj`, `docs/TOPOLOGY.md`) changed since the last ADR entry (2026-12-15). The ADR log has no entries; design decisions live in the framework spec. Advisory, accepted. |
 | 5f | Benchmark report present | PASS | Bench-history runs dated 2026-12-16 under `docs/reports/bench-history/runs/`. BDN gate (`bench-history-cli gate`): ok, 100 benches, none beyond 5%. |
 | 5g | README API references valid | PASS | No `Prim.*` fully-qualified call reference missing in `src/`. |
-| 5h | Hot-path reports fresh | NEEDS ACTION (strict; owner waiver proposed) | Audit and cost-map reports are dated 2026-12-15 at develop 1624ea6; `src/Prim` was touched on 2026-12-16 (dd7aa89, c78999b). The diff 1624ea6..HEAD in `src/Prim/**/*.cs` is two trailing `// [cold-path]` comments in `UtcAnchor.cs`; the rest is `PublicAPI.*.txt` and `Prim.csproj` metadata. No executable change. |
+| 5h | Hot-path reports fresh | PASS (owner waiver) | Waived by the owner (2026-12-16, recorded in this session). Audit reports are dated 2026-12-15 on develop 1624ea6. The only later change in `src/Prim/**/*.cs` is two trailing `// [cold-path]` comment markers in `UtcAnchor.cs`, recommended by the hot-path audit itself; the rest is `PublicAPI.*.txt` and `Prim.csproj` metadata. |
 | 5i | Bench history fresh | N/A | No `docs/perf/bench-history.csv`. |
 | 5j | README baseline drift | N/A | No CSV, no markers. |
 | 5k | Bench refs inventory | N/A | No CSV data row. |
@@ -58,11 +58,10 @@ Additional checks run: `docs-linkcheck` 0 broken links (13 docs; roadmap links r
 
 ## Next Step
 
-Not all gates are PASS or N/A. Gates that block per the Gate index: 4a (NEEDS ACTION), 5h (NEEDS ACTION, strict). Advisory, accepted: 5e-bis WARN.
+All gates are PASS or N/A, except 5e-bis (WARN, advisory: accepted per the Gate index). Nothing blocks.
 
-1. Owner: decide 4a (confirm no security surface -> N/A, or declare `security-surface:`).
-2. Owner: decide 5h (waive: only comment markers changed in `src/Prim/**/*.cs` since the audit, or rerun `/hot-path-audit` and `/resource-cost-mapping`).
-3. Then `/release-2-merge-master` (merge to master, push) and `/release-3-execute` (pack into the local feed, tag, GitHub Release) - NOT run here. Packages go to the local feed only; NuGet.org and GitHub Packages gates are N/A.
+1. `/release-2-merge-master` (merge to master, push), with the owner's explicit consent.
+2. `/release-3-execute` (pack into the local feed, tag, GitHub Release). Packages go to the local feed only; NuGet.org and GitHub Packages gates are N/A.
 
 ## Post-release
 
