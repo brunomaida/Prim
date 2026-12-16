@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-12-15T23:52:49Z",
+  "suite": "Prim.Benchmarks.Buffers.RelaySpscBatchDisasm",
+  "tag": "comparison",
+  "env_key": "596650fb",
+  "env": {
+    "cpu": "12th Gen Intel Core i7-12700",
+    "cores": 12,
+    "os": "Windows 11 (10.0.26300.10251)",
+    "runtime": ".NET 9.0.19 (9.0.19, 9.0.1926.36724)",
+    "bdn_version": "0.15.8",
+    "arch": "X64"
+  },
+  "git_sha": "61fc658",
+  "git_dirty": false,
+  "source": "ingest",
+  "confidence": "high",
+  "baseline": true,
+  "records": [
+    {
+      "bench_id": "Prim.Benchmarks.Buffers.RelaySpscBatchDisasm.PublishBatch32",
+      "suite": "Prim.Benchmarks.Buffers.RelaySpscBatchDisasm",
+      "unit": "ns",
+      "mean": 49.80537835941758,
+      "median": 49.56868886947632,
+      "stddev": 1.9047821113865702,
+      "min": 47.56491780281067,
+      "max": 54.287248849868774,
+      "p95": 53.29867362976074,
+      "p99": 53.29867362976074,
+      "alloc_bytes": null,
+      "gen0": null,
+      "gen1": null,
+      "gen2": null,
+      "extra": {}
+    }
+  ],
+  "run_id": "4d4a106a9ca2a254",
+  "methodology_version": ""
+}
