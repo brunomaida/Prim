@@ -4,11 +4,11 @@ using System.Runtime.CompilerServices;
 namespace Prim.Numerics;
 
 /// <summary>
-/// Fixed-point arithmetic helpers for market-data prices and quantities.
+/// Fixed-point arithmetic helpers over <see langword="long"/> values.
 /// </summary>
 /// <remarks>
-/// All prices and quantities in Wave.MarketQuant use <see langword="long"/> fixed-point integers.
-/// Scale factor is <c>10^N</c>; e.g., <see cref="Scale8"/> for BTC prices in satoshi-equivalent units.
+/// A fixed-point value is a <see langword="long"/> integer holding the real value times a scale factor.
+/// Scale factor is <c>10^N</c>; e.g., <see cref="Scale8"/> keeps 8 decimal places.
 /// <c>double</c> conversions are provided for display/output only — never use them on the hot path.
 /// </remarks>
 public static class FixedPoint
@@ -123,6 +123,7 @@ public static class FixedPoint
         FromDouble(value, ScaleOf(decimalPower));
 
     // 128-bit signed divide with midpoint rounding: (high:low) / divisor
+    /// <remarks>The result is truncated to 64 bits when the <see cref="Int128"/> quotient does not fit in <see langword="long"/>.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static long DivRem128(long high, long low, long divisor)
     {
