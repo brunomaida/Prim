@@ -61,20 +61,32 @@ public class MpscRingBench
         _primRingFull.Dispose();
     }
 
-    /// <summary>Single producer, no contention: CAS + flag write, then flag read + clear.</summary>
-    [Benchmark(Baseline = true), BenchmarkCategory("RoundTrip_NoContention")]
-    public bool Relay_RoundTrip_NoContention()
+    /// <summary>Single producer, no contention: CAS + flag write, then flag read + clear. Looped: ~1 ns per op.</summary>
+    [Benchmark(Baseline = true, OperationsPerInvoke = SubNsOps), BenchmarkCategory("RoundTrip_NoContention")]
+    public int Relay_RoundTrip_NoContention()
     {
-        _relayRing.TryPublish(in _item);
-        return _relayRing.TryConsume(out _);
+        var ring = _relayRing;
+        int hits = 0;
+        for (int i = 0; i < SubNsOps; i++)
+        {
+            ring.TryPublish(in _item);
+            if (ring.TryConsume(out _)) hits++;
+        }
+        return hits;
     }
 
-    /// <summary>Single producer, no contention: CAS + flag write, then flag read + clear.</summary>
-    [Benchmark, BenchmarkCategory("RoundTrip_NoContention")]
-    public bool Prim_RoundTrip_NoContention()
+    /// <summary>Single producer, no contention: CAS + flag write, then flag read + clear. Looped: ~1 ns per op.</summary>
+    [Benchmark(OperationsPerInvoke = SubNsOps), BenchmarkCategory("RoundTrip_NoContention")]
+    public int Prim_RoundTrip_NoContention()
     {
-        _primRing.TryPublish(in _item);
-        return _primRing.TryConsume(out _);
+        var ring = _primRing;
+        int hits = 0;
+        for (int i = 0; i < SubNsOps; i++)
+        {
+            ring.TryPublish(in _item);
+            if (ring.TryConsume(out _)) hits++;
+        }
+        return hits;
     }
 
     /// <summary>Failed publish on a full ring: head-cache refresh + early exit. Looped: sub-ns per op.</summary>

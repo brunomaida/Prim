@@ -49,10 +49,10 @@ Gate method for the BenchmarkDotNet suites: `HfClockBench` (S1.3) and the ring s
 | Baseline | frozen copy of Relay `v1.2.0` in `benchmarks/Prim.Benchmarks/Baselines/` (`RelaySpscRingBuffer`, `RelayMpscRingBuffer`); edits only namespace, type names and `NativeBuffer.*` to `NativeMemory.*` |
 | Comparison | in-run: each category holds a Relay method (`Baseline = true`) and a Prim method with the same body, so ratio = Prim mean / Relay mean from one process, one JIT state |
 | Job | `DefaultJob`, `[MemoryDiagnoser]`, one run per TFM; payload `Entry64`, `Capacity` 64 / 1024 / 65536 (L1 / L2 / L3 spill) |
-| Sub-ns ops | `TryConsume_Empty` and `TryPublish_Full` loop x1024 with `OperationsPerInvoke` on both sides |
+| Sub-ns ops | `TryConsume_Empty`, `TryPublish_Full`, `SpscRing` `RoundTrip` and `MpscRing` `RoundTrip_NoContention` loop x1024 with `OperationsPerInvoke` on both sides |
 | Gate | `net9.0` only: ratio ≤ 1.05 PASS, ≤ 1.15 WARN, above FAIL (drift tiers 5 / 15 %). `net10.0` is recorded, never compared with `net9.0` |
-| Record only | Prim-only rows without a Relay baseline (`MpscRing` `RoundTrip_Batch32`: Relay v1.2.0 has no MPSC batch publish) |
-| Noise | `SpscRing` `RoundTrip` is ~1 ns and not amplified: a ratio above the gate must be re-run and checked with a cross-process A/B before it counts |
+| Record only | Prim-only rows without a Relay baseline (`MpscRing` `RoundTrip_Batch32`: Relay v1.2.0 has no MPSC batch publish). `MpscRingContendedBench` (2 and 4 producers, one consumer, ns per item, 400 000 items per invocation) |
+| Noise | A `SpscRing` `RoundTrip` or `MpscRing` `RoundTrip_NoContention` row that still swings above 1.05 between two full runs, with asm identical to Relay except displacements, is WARN-only: it is recorded and never blocks `pack` |
 
 ## Disassembly proof (R7)
 Batch-publish fence removal needs `DisassemblyDiagnoser` proof. Probes: `PrimSpscBatchDisasm` and `RelaySpscBatchDisasm`, one method each (`PublishBatch32`), `[DisassemblyDiagnoser(maxDepth: 2, printSource: true)]`.
