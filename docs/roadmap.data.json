@@ -1,0 +1,427 @@
+[
+  {
+    "id": "REL:Unreleased",
+    "type": "release",
+    "name": "Unreleased",
+    "version": "Unreleased",
+    "released": false,
+    "start": "2026-12-15",
+    "end": "2026-12-17",
+    "status": "wip",
+    "statusLabel": "In Progress",
+    "tags": [
+      "analysis",
+      "bdn",
+      "hot-path",
+      "perf",
+      "review",
+      "scaffold",
+      "tests"
+    ],
+    "progress": 62,
+    "docs": [],
+    "children": [
+      {
+        "id": "S0",
+        "type": "phase",
+        "name": "Repository setup",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "done",
+        "statusLabel": "Completed",
+        "tags": [
+          "scaffold"
+        ],
+        "progress": 100,
+        "docs": [],
+        "children": [
+          {
+            "id": "S0.1",
+            "type": "spec",
+            "name": "Repo scaffold",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-s0-s1-foundation-plan.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/plans/2026-12-15-libs-s0-s1-foundation-plan.md)",
+                "title": "2026-12-15-libs-s0-s1-foundation-plan.md)"
+              },
+              {
+                "name": "chore-261215-0-s0-1-repo-scaffold.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.1.0/chore-261215-0-s0-1-repo-scaffold.md)",
+                "title": "chore-261215-0-s0-1-repo-scaffold.md)"
+              },
+              {
+                "name": "2026-12-15-s0-1-repo-scaffold.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-15-s0-1-repo-scaffold.md",
+                "title": "Implementation Report — s0-1-repo-scaffold"
+              }
+            ],
+            "reason": "spec § 5.7 scaffold; W1-W4 wiring by hand until Phase W lands",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          }
+        ]
+      },
+      {
+        "id": "S1",
+        "type": "phase",
+        "name": "Prim 0.1: clock, affinity, SPSC/MPSC rings, padding, native buffers",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "wip",
+        "statusLabel": "In Progress",
+        "tags": [
+          "analysis",
+          "hot-path",
+          "perf",
+          "review",
+          "scaffold",
+          "tests"
+        ],
+        "progress": 86,
+        "docs": [],
+        "children": [
+          {
+            "id": "S1.1",
+            "type": "spec",
+            "name": "Prim 0.1 implementation plan",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-15-s1-1-prim-0-1-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-15-s1-1-prim-0-1-plan.md)",
+                "title": "2026-12-15-s1-1-prim-0-1-plan.md)"
+              },
+              {
+                "name": "docs-261215-0-s1-1-prim-0-1-plan.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.1.0/docs-261215-0-s1-1-prim-0-1-plan.md)",
+                "title": "docs-261215-0-s1-1-prim-0-1-plan.md)"
+              },
+              {
+                "name": "2026-12-15-s1-1-prim-0-1-plan.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-15-s1-1-prim-0-1-plan.md",
+                "title": "Implementation Report — s1-1-prim-0-1-plan"
+              }
+            ],
+            "reason": "Libs meta Task 10: one reviewed plan for the 0.1 lines of work before code",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S1.2",
+            "type": "spec",
+            "name": "Architecture invariant tests A2-A7, A10 and A11 with positive controls",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "scaffold",
+              "tests"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-15-s1-1-prim-0-1-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-15-s1-1-prim-0-1-plan.md)",
+                "title": "2026-12-15-s1-1-prim-0-1-plan.md)"
+              },
+              {
+                "name": "chore-261215-0-s1-2-architecture-tests.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.1.0/chore-261215-0-s1-2-architecture-tests.md)",
+                "title": "chore-261215-0-s1-2-architecture-tests.md)"
+              },
+              {
+                "name": "2026-12-15-s1-2-architecture-tests.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-15-s1-2-architecture-tests.md",
+                "title": "Implementation Report — s1-2-architecture-tests"
+              }
+            ],
+            "reason": "spec § 5.4: invariant gates land first and guard the parallel lines",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S1.3",
+            "type": "spec",
+            "name": "Time: IClock, HfClock seqlock anchor with resync, SystemClock, ManualClock",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "hot-path",
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-15-s1-1-prim-0-1-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-15-s1-1-prim-0-1-plan.md)",
+                "title": "2026-12-15-s1-1-prim-0-1-plan.md)"
+              },
+              {
+                "name": "feature-261215-0-s1-3-time-clock.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.1.0/feature-261215-0-s1-3-time-clock.md)",
+                "title": "feature-261215-0-s1-3-time-clock.md)"
+              }
+            ],
+            "reason": "8 divergent clock copies (spec § 1); one anchor and one resync thread per process",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S1.4",
+            "type": "spec",
+            "name": "Threading: ThreadAffinity with enum result and per-caller SpinWaiter",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-15-s1-1-prim-0-1-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-15-s1-1-prim-0-1-plan.md)",
+                "title": "2026-12-15-s1-1-prim-0-1-plan.md)"
+              },
+              {
+                "name": "feature-261215-0-s1-4-threading-affinity.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.1.0/feature-261215-0-s1-4-threading-affinity.md)",
+                "title": "feature-261215-0-s1-4-threading-affinity.md)"
+              }
+            ],
+            "reason": "Relay refuses cpu >= 64, Wave pins CPU 0 on core 64; Wave spins on a shared counter",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S1.5",
+            "type": "spec",
+            "name": "Buffers: NativeBuffer, PaddedLong, SPSC and MPSC rings at Relay parity",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "analysis",
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-15-s1-1-prim-0-1-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-15-s1-1-prim-0-1-plan.md)",
+                "title": "2026-12-15-s1-1-prim-0-1-plan.md)"
+              },
+              {
+                "name": "feature-261215-0-s1-5-buffers-rings.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.1.0/feature-261215-0-s1-5-buffers-rings.md)",
+                "title": "feature-261215-0-s1-5-buffers-rings.md)"
+              },
+              {
+                "name": "2026-12-15-s1-5-trypublishbatch-disasm.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-15-s1-5-trypublishbatch-disasm.md",
+                "title": "S1.5 R7 proof: SpscRing.TryPublishBatch has no full fence"
+              }
+            ],
+            "reason": "ring copies diverge (spec § 1); R7 batch-fence removal gated by a disasm proof",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S1.6",
+            "type": "spec",
+            "name": "Prim 0.1.0 release preparation",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "hot-path",
+              "perf",
+              "review",
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-15-s1-1-prim-0-1-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-15-s1-1-prim-0-1-plan.md)",
+                "title": "2026-12-15-s1-1-prim-0-1-plan.md)"
+              },
+              {
+                "name": "chore-261215-0-s1-6-release-0-1-0.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.1.0/chore-261215-0-s1-6-release-0-1-0.md)",
+                "title": "chore-261215-0-s1-6-release-0-1-0.md)"
+              },
+              {
+                "name": "2026-12-15-s1-6-hot-path-audit.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-15-s1-6-hot-path-audit.md",
+                "title": "Hot-Path Audit — src/Prim (Time, Threading, Buffers)"
+              },
+              {
+                "name": "2026-12-15-s1-6-resource-cost-map.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-15-s1-6-resource-cost-map.md",
+                "title": "Resource Cost Map — src/Prim"
+              },
+              {
+                "name": "2026-12-16-s1-6-release-0-1-0.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-16-s1-6-release-0-1-0.md",
+                "title": "Implementation Report — s1-6-release-0-1-0"
+              }
+            ],
+            "reason": "docs, API snapshot and gates ready before the version bump and tag",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S1.7",
+            "type": "spec",
+            "name": "Prim 0.1.0 local feed publish",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              }
+            ],
+            "reason": "first Prim package on the feed; the tag and the push wait for Libs wave 0 (C3)",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          }
+        ]
+      },
+      {
+        "id": "PRJ",
+        "type": "phase",
+        "name": "Project & Cross-cutting Docs",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "statusLabel": "Reference",
+        "tags": [
+          "bdn",
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [
+          {
+            "name": "bench-history.md",
+            "type": "report",
+            "path": "/docs/reports/bench-history/bench-history.md",
+            "title": "Benchmark History"
+          }
+        ],
+        "children": []
+      }
+    ]
+  }
+]

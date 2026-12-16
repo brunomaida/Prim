@@ -1,0 +1,78 @@
+---
+title: "Prim — Benchmark Methodology"
+type: bench-methodology
+solution: Prim
+created: 2026-12-15
+---
+
+# Prim — Benchmark Methodology
+
+Gate method for the BenchmarkDotNet suites: `HfClockBench` (S1.3) and the ring suites `SpscRingBench`, `MpscRingBench` plus the R7 disasm probes (S1.5). Budgets and the drift gate are set in the [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.5 and mirrored in `CLAUDE.md`. Results: [bench history](reports/bench-history/bench-history.md).
+
+## Setup
+| Parameter | Value |
+|---|---|
+| Tool | BenchmarkDotNet (`benchmarks/Prim.Benchmarks`) |
+| Runtime | `net9.0` and `net10.0`, Release; one baseline per (env, TFM) |
+| Run | one run per TFM, never both in one process: `dotnet run -c Release -f net9.0 --project benchmarks/Prim.Benchmarks -- --filter '<type>*'`, then the same with `-f net10.0` |
+| Diagnosers | `[MemoryDiagnoser]` on every benchmark (0 B/op) |
+| Gate | drift PASS ≤ 5 %, WARN ≤ 15 %, FAIL above; never across TFMs |
+
+## Clock gate method (HfClockBench)
+| Rule | Value |
+|---|---|
+| Harness | BDN 0.15.8, out-of-process, High performance power plan |
+| Host | quiet: no other benchmark or test process running; TFMs run sequentially |
+| Job | 3 launches x 30 iterations (`--launchCount 3 --iterationCount 30`) |
+| Statistic | mean per method |
+| Budget evaluation | `UtcNanos` − `NowTicks` is computed on the means of the 3x30 run |
+| Uncertainty | launch-level 95 % CI: each launch mean is one sample |
+| Control row | an identical-code row (`Stopwatch.GetTimestamp` vs `NowTicks`) accompanies every clock bench |
+
+### Why launch-level CI
+- The pooled per-iteration Welch interval is overconfident. On identical code (`NowTicks` vs raw `Stopwatch`) it excludes 0 with opposite signs on the two TFMs.
+- Launch means are the independent samples; iterations inside one launch share process state (JIT tiering, code placement, frequency).
+
+### Verdicts
+- **PASS**: the mean passes the budget and the launch-level CI lies inside it.
+- **PASS-with-noise**: the mean passes but the CI straddles the budget. Not a clean PASS; record it as such.
+- **FAIL**: the mean exceeds the budget.
+
+### Single-launch runs
+- Single `DefaultJob` runs flap. HfClock history for the `UtcNanos` gap: 1.24 / 2.28 / 1.61 / 2.04 ns. A single launch cannot decide a sub-3 ns budget.
+- Baselines in [bench history](reports/bench-history/bench-history.md) are 3x30. The 5 % drift gate (~0.7 ns at 14 ns) is as large as the launch-to-launch drift.
+- A WARN on a clock row after a `DefaultJob` re-run must be re-measured with 3x30 before it counts.
+
+## Relay baseline method (ring suites)
+| Rule | Value |
+|---|---|
+| Baseline | frozen copy of Relay `v1.2.0` in `benchmarks/Prim.Benchmarks/Baselines/` (`RelaySpscRingBuffer`, `RelayMpscRingBuffer`); edits only namespace, type names and `NativeBuffer.*` to `NativeMemory.*` |
+| Comparison | in-run: each category holds a Relay method (`Baseline = true`) and a Prim method with the same body, so ratio = Prim mean / Relay mean from one process, one JIT state |
+| Job | `DefaultJob`, `[MemoryDiagnoser]`, one run per TFM; payload `Entry64`, `Capacity` 64 / 1024 / 65536 (L1 / L2 / L3 spill) |
+| Sub-ns ops | `TryConsume_Empty` and `TryPublish_Full` loop x1024 with `OperationsPerInvoke` on both sides |
+| Gate | `net9.0` only: ratio ≤ 1.05 PASS, ≤ 1.15 WARN, above FAIL (drift tiers 5 / 15 %). `net10.0` is recorded, never compared with `net9.0` |
+| Record only | Prim-only rows without a Relay baseline (`MpscRing` `RoundTrip_Batch32`: Relay v1.2.0 has no MPSC batch publish) |
+| Noise | `SpscRing` `RoundTrip` is ~1 ns and not amplified: a ratio above the gate must be re-run and checked with a cross-process A/B before it counts |
+
+## Disassembly proof (R7)
+Batch-publish fence removal needs `DisassemblyDiagnoser` proof. Probes: `PrimSpscBatchDisasm` and `RelaySpscBatchDisasm`, one method each (`PublishBatch32`), `[DisassemblyDiagnoser(maxDepth: 2, printSource: true)]`.
+1. Run each probe once per TFM; BenchmarkDotNet writes the x64 assembly to `BenchmarkDotNet.Artifacts/results/*-asm.md`.
+2. Count full fences: `grep -cE 'lock or +dword|mfence' <file>`. This pattern only recognises those two forms; it would not catch `xchg` or another lock-prefixed fence. For a wider check, also run `grep -cE 'lock +[a-z]+|mfence|xchg +.*\[' <file>`. The recorded counts come from the first pattern only.
+3. Positive control: the Relay probe keeps `Thread.MemoryBarrier()` and must print `1` (`lock or dword ptr [rsp],0`). A control that prints `0` voids the proof, because the pattern or the dump is wrong. The control proves the `lock or` form only, not the `xchg` or generic `lock` forms.
+4. Gate: Prim probe prints `0` on both TFMs. Proof and listings: [S1.5 R7 report](reports/2026-12-15-s1-5-trypublishbatch-disasm.md).
+
+Scope: x64 only. ARM64 is not disassembled and relies on the `Volatile.Write` release / `Volatile.Read` acquire contract.
+
+## Gate summary
+| Gate | Rule | Fails when |
+|---|---|---|
+| Clock budget | 3x30 means, launch-level CI (above) | mean exceeds the budget |
+| Ring parity | in-run ratio vs Relay `v1.2.0`, `net9.0` | ratio > 1.15 (> 1.05 is WARN) |
+| Allocation | `[MemoryDiagnoser]` | any hot row above 0 B/op |
+| R7 | disasm grep, positive control first | Prim probe shows a full fence, or the control shows none |
+| Drift | against the stored baseline of the same (env, TFM) | above 15 % (WARN above 5 %); a FAIL blocks `pack` |
+
+<!-- doc-links:auto -->
+## Related
+
+- [Bench history](reports/bench-history/bench-history.md)
