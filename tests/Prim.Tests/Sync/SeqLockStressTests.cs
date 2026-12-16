@@ -22,7 +22,7 @@ public sealed class SeqLockStressTests
     private const int Readers = 4;
     private static readonly TimeSpan AbortAfter = TimeSpan.FromSeconds(55);
 
-    /// <summary>8 words, 4 per cache line: offsets 0 and 64 are 64 B apart, so the halves never share a line.</summary>
+    /// <summary>8 words in two halves 64 B apart: spans at least 2 cache lines; the base is not 64 B-aligned.</summary>
     [StructLayout(LayoutKind.Explicit, Size = 128)]
     private struct Payload
     {
@@ -114,6 +114,9 @@ public sealed class SeqLockStressTests
     private static async Task<(long Written, ReaderStats[] Stats)> RunTornReadHarness<TLock>()
         where TLock : struct, ITestSeqLock
     {
+        // xUnit 2 has no dynamic skip: fail clearly instead of running a harness that cannot race.
+        Environment.ProcessorCount.Should().BeGreaterThanOrEqualTo(
+            Readers + 1, "the torn-read harness needs one CPU per reader plus the writer to race");
         var shared = new Shared<TLock>();
         shared.Data.Write(0); // the i = 0 state, so a read before the first write is not torn
         using var abort = new CancellationTokenSource(AbortAfter);
@@ -150,7 +153,11 @@ public sealed class SeqLockStressTests
                 shared.Lock.BeginWrite();
                 shared.Data.Write(i);
                 shared.Lock.EndWrite();
-                if ((i & 0xFFFF) == 0 && abort.IsCancellationRequested) break;
+                if ((i & 0x3FF) == 0)
+                {
+                    Thread.SpinWait(256); // idle gap outside the critical section, so readers can validate
+                    if (abort.IsCancellationRequested) break;
+                }
             }
             written = i - 1;
             Volatile.Write(ref shared.Done, 1);

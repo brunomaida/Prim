@@ -11,7 +11,7 @@ namespace Prim.Sync;
 /// Sequence lock for one writer and many readers; the sequence sits alone at offset 64 of a 128 B block.
 /// Readers retry: <c>s = BeginRead()</c>, copy the protected data, then accept the copy only if <c>TryEndRead(s)</c>.
 /// Never copy a <see cref="SeqLock"/> and never store it in a <see langword="readonly"/> field: a defensive copy
-/// would lock the copy, not the shared instance.
+/// makes <see cref="TryEndRead"/> always succeed, so torn reads validate. Pass it only by ref.
 /// </summary>
 [StructLayout(LayoutKind.Explicit, Size = 128)]
 public struct SeqLock
@@ -48,7 +48,8 @@ public struct SeqLock
 
     /// <summary>
     /// Returns <see langword="true"/> if no write overlapped the read that began with <paramref name="sequence"/>.
-    /// A read barrier keeps the caller's plain data loads above the second sequence load.
+    /// On net10, and on net9 off x86/x64, a read barrier keeps the caller's plain data loads above the second
+    /// sequence load. On net9 x64 the order rests on TSO and JIT codegen (checked in the disassembly).
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool TryEndRead(long sequence)
