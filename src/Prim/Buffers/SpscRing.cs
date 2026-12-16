@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Threading;
 
@@ -65,6 +66,8 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
         _basePtr        = (T*)NativeBuffer.AllocZeroedAligned(_bytesAllocated);
     }
 
+    internal T* BasePtrForTests => _basePtr;
+
     /// <summary>Pre-faults every page of the backing ring and attempts <c>VirtualLock</c> on Windows. Cold path; call before use.</summary>
     public void PreFaultAndLock() => NativeBuffer.PreFaultAndLock(_basePtr, _bytesAllocated);
 
@@ -117,8 +120,12 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
         long available = _cachedTail.Value - head;
         int  n         = (int)Math.Min(available, dest.Length);
 
-        for (int i = 0; i < n; i++)
-            dest[i] = _basePtr[(head + i) & _mask];
+        T*  basePtr = _basePtr;
+        int idx     = (int)(head & _mask);
+        int first   = Math.Min(n, Capacity - idx);
+        if (basePtr == null) ThrowDisposed();
+        new ReadOnlySpan<T>(basePtr + idx, first).CopyTo(dest);
+        new ReadOnlySpan<T>(basePtr, n - first).CopyTo(dest.Slice(first));
 
         Volatile.Write(ref _head.Value, head + n);
         return n;
@@ -174,12 +181,21 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
         long free = _cachedHead.Value - wrap;
         int  n    = (int)Math.Min(free, items.Length);
 
-        for (int i = 0; i < n; i++)
-            _basePtr[(tail + i) & _mask] = items[i];
+        T*  basePtr = _basePtr;
+        int idx     = (int)(tail & _mask);
+        int first   = Math.Min(n, Capacity - idx);
+        if (basePtr == null) ThrowDisposed();
+        items.Slice(0, first).CopyTo(new Span<T>(basePtr + idx, first));
+        items.Slice(first, n - first).CopyTo(new Span<T>(basePtr, n - first));
 
         Volatile.Write(ref _tail.Value, tail + n);
         return n;
     }
+
+    /// <summary>Raises the documented use-after-Dispose fault before a batch copy reaches a null base.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    [DoesNotReturn]
+    private static void ThrowDisposed() => throw new NullReferenceException();
 
     /// <summary>Resets head and tail to zero. Not thread-safe: call only when producer and consumer are idle.</summary>
     public void Reset() { _head.Value = 0; _tail.Value = 0; _cachedHead.Value = 0; _cachedTail.Value = 0; }
