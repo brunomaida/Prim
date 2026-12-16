@@ -252,17 +252,17 @@ public sealed unsafe class SpscRingTests
     [Fact]
     public void SpscRing_BatchAfterDisposeOfLargeRing_ThrowsNullReferenceException()
     {
-        // 64 items published first, so the consume batch passes its empty check and reaches the copy.
+        // Memmove raises its own NRE at a null base, so only the throw site proves the ring's check ran.
         var ring = new SpscRing<long>(65536);
-        long[] items = new long[64];
-        ring.TryPublishBatch(items).Should().Be(64);
+        long[] items = new long[1024];
+        ring.TryPublishBatch(items).Should().Be(1024);
         ring.Dispose();
 
         Action publish = () => ring.TryPublishBatch(items);
-        Action consume = () => ring.TryConsumeBatch(new long[64]);
+        Action consume = () => ring.TryConsumeBatch(new long[1024]);
 
-        publish.Should().Throw<NullReferenceException>();
-        consume.Should().Throw<NullReferenceException>();
+        publish.Should().Throw<NullReferenceException>().Which.TargetSite!.Name.Should().Be("ThrowDisposed");
+        consume.Should().Throw<NullReferenceException>().Which.TargetSite!.Name.Should().Be("ThrowDisposed");
     }
 
     [Fact]
