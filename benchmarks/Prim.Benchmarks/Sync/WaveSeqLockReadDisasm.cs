@@ -8,6 +8,7 @@ namespace Prim.Benchmarks.Sync;
 /// <c>BeginRead</c> and <c>TryEndRead</c>, so the listing must hold two full fences or more.
 /// Same shape as <see cref="PrimSeqLockReadDisasm"/>. One method per class.
 /// </summary>
+[MemoryDiagnoser]
 [DisassemblyDiagnoser(maxDepth: 2, printSource: true)]
 public class WaveSeqLockReadDisasm
 {

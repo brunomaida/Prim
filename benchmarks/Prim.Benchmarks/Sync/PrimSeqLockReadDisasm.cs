@@ -7,6 +7,7 @@ namespace Prim.Benchmarks.Sync;
 /// Reader fence proof: the Prim retry loop must hold no full fence on x64, and the two plain data loads must sit
 /// between the two sequence loads. One method per class, so the <c>-asm.md</c> holds only this probe.
 /// </summary>
+[MemoryDiagnoser]
 [DisassemblyDiagnoser(maxDepth: 2, printSource: true)]
 public class PrimSeqLockReadDisasm
 {
