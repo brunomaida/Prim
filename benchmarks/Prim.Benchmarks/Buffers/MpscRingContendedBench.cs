@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using BenchmarkDotNet.Attributes;
 using Prim.Buffers;
@@ -25,6 +26,8 @@ public class MpscRingContendedBench
     [GlobalSetup]
     public void GlobalSetup()
     {
+        if (TotalItems % Producers != 0) throw new InvalidOperationException(nameof(Producers));
+
         _ring = new MpscRing<Entry64>(RingCapacity);
         _start = new Barrier(Producers + 1);
         _stop = false;
@@ -33,7 +36,7 @@ public class MpscRingContendedBench
         _threads = new Thread[Producers];
         for (int i = 0; i < Producers; i++)
         {
-            _threads[i] = new Thread(() => Produce(itemsPerProducer)) { IsBackground = true };
+            _threads[i] = new Thread(() => Produce(itemsPerProducer)) { IsBackground = true, Priority = ThreadPriority.Highest };
             _threads[i].Start();
         }
     }

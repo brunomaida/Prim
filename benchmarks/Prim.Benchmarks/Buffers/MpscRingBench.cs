@@ -61,7 +61,7 @@ public class MpscRingBench
         _primRingFull.Dispose();
     }
 
-    /// <summary>Single producer, no contention: CAS + flag write, then flag read + clear. Looped: ~1 ns per op.</summary>
+    /// <summary>Single producer, no contention: CAS + flag write, then flag read + clear. Looped: one CAS round trip per op.</summary>
     [Benchmark(Baseline = true, OperationsPerInvoke = SubNsOps), BenchmarkCategory("RoundTrip_NoContention")]
     public int Relay_RoundTrip_NoContention()
     {
@@ -75,7 +75,7 @@ public class MpscRingBench
         return hits;
     }
 
-    /// <summary>Single producer, no contention: CAS + flag write, then flag read + clear. Looped: ~1 ns per op.</summary>
+    /// <summary>Single producer, no contention: CAS + flag write, then flag read + clear. Looped: one CAS round trip per op.</summary>
     [Benchmark(OperationsPerInvoke = SubNsOps), BenchmarkCategory("RoundTrip_NoContention")]
     public int Prim_RoundTrip_NoContention()
     {
