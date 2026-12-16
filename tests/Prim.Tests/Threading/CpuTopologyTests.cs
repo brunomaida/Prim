@@ -15,4 +15,13 @@ public sealed class CpuTopologyTests
         count.Should().BeGreaterThan(0);
         count.Should().BeGreaterThanOrEqualTo(Environment.ProcessorCount);
     }
+
+    [Fact]
+    public void CpuTopology_QueryNative_OnWindowsAndLinux_ReturnsPositive()
+    {
+        if (!OperatingSystem.IsWindows() && !OperatingSystem.IsLinux())
+            return;
+
+        CpuTopology.QueryNative().Should().BeGreaterThan(0);
+    }
 }

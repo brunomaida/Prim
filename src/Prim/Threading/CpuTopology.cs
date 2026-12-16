@@ -20,6 +20,13 @@ public static partial class CpuTopology
 
     private static int QueryLogicalCount()
     {
+        var count = QueryNative();
+        return count > 0 ? (int)count : Environment.ProcessorCount;
+    }
+
+    /// <summary>The OS count of active logical processors, or -1 on another OS or a failed query.</summary>
+    internal static long QueryNative()
+    {
         try
         {
             long count = 0;
@@ -29,14 +36,14 @@ public static partial class CpuTopology
                 count = sysconf(ScNprocessorsOnln);
 
             if (count > 0 && count <= int.MaxValue)
-                return (int)count;
+                return count;
         }
         catch (Exception)
         {
             // An escaping exception would poison the type initializer; use the fallback.
         }
 
-        return Environment.ProcessorCount;
+        return -1;
     }
 
     [SupportedOSPlatform("windows")]
