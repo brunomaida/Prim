@@ -8,6 +8,7 @@
     <Version>0.1.0-dev.0</Version>
     <Authors>Bruno Maida</Authors>
     <Company>Bruno Maida</Company>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/brunomaida/Prim</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
