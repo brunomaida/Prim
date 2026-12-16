@@ -8,6 +8,8 @@ solution: Prim
 
 Rule R7 says batch-publish fence removal needs `DisassemblyDiagnoser` proof. This report holds that proof for both TFMs.
 
+Scope: x64 only; ARM64 was not disassembled and relies on the Volatile.Write release / Volatile.Read acquire contract of .NET (stlr/ldar expected, not verified). The stress tests ran on an x64 TSO host and cannot detect a missing hardware release.
+
 Two probes run the same body, `PublishBatch32` = `TryPublishBatch` of 32 `Entry64` items, then `TryConsumeBatch`, on a ring of capacity 1024:
 - `PrimSpscBatchDisasm` runs it on `Prim.Buffers.SpscRing<Entry64>`.
 - `RelaySpscBatchDisasm` runs it on the frozen Relay v1.2.0 copy (`benchmarks/Prim.Benchmarks/Baselines/RelaySpscRingBuffer.cs`), which keeps `Thread.MemoryBarrier()`. It is the positive control.

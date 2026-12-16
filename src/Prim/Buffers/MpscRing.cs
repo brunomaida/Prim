@@ -211,7 +211,9 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
     /// Frees the native ring, nulls its pointer and zeroes the mask, so a later slot access faults at null + 0 or
     /// null + 64 (<see cref="NullReferenceException"/>) for every ring size. Exceptions: on a ring that was full,
     /// <see cref="TryPublish"/> and <see cref="TryPublishBatch"/> return false/0 without touching memory, and
-    /// <see cref="Capacity"/>, <see cref="Count"/> and <see cref="IsFull"/> read counters only. Idempotent; no finalizer.
+    /// <see cref="Capacity"/>, <see cref="Count"/> and <see cref="IsFull"/> read counters only.
+    /// <see cref="Reset"/> after Dispose is undefined: it clears through the null base and can fault fatally.
+    /// Idempotent; no finalizer.
     /// Call only when producer and consumer are stopped; not thread-safe.
     /// </summary>
     public void Dispose()

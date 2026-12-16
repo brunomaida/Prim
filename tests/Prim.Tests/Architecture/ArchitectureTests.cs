@@ -77,7 +77,7 @@ public sealed class ArchitectureTests
             if (!finished)
                 proc.Kill(entireProcessTree: true);
             finished.Should().BeTrue("dotnet pack must finish");
-            proc.WaitForExit();
+            proc.WaitForExit(TimeSpan.FromSeconds(30)).Should().BeTrue("output streams must close");
             proc.ExitCode.Should().Be(0, log.ToString());
 
             var nupkg = Directory.GetFiles(outDir, "Prim.*.nupkg").Should().ContainSingle().Subject;

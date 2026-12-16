@@ -185,8 +185,13 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
     public void Reset() { _head.Value = 0; _tail.Value = 0; _cachedHead.Value = 0; _cachedTail.Value = 0; }
 
     /// <summary>
-    /// Frees the native ring, nulls its pointer and zeroes the mask, so any later use faults at null + 0
-    /// (<see cref="NullReferenceException"/>) for every ring size. Idempotent; no finalizer.
+    /// Frees the native ring, nulls its pointer and zeroes the mask. After Dispose, on a ring that was full,
+    /// <see cref="TryPublish"/> and <see cref="TryPublishBatch"/> return false/0 without touching memory; on an
+    /// empty ring, <see cref="TryConsume"/> and <see cref="TryConsumeBatch"/> return false/0 without touching memory.
+    /// <see cref="TryReserveTail"/>, <see cref="CommitTail"/> and <see cref="Reset"/> touch only managed fields.
+    /// Any other slot access (including <see cref="WriteSlot"/>) faults at null + 0
+    /// (<see cref="NullReferenceException"/>, mask 0). The invariant is that freed memory is never written.
+    /// Idempotent; no finalizer.
     /// Call only when producer and consumer are stopped; not thread-safe.
     /// </summary>
     public void Dispose()
