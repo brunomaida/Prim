@@ -17,6 +17,8 @@ Prim is the hot base of the Libs framework. It depends on the BCL only and is re
 
 `tests/Prim.Tests` (xUnit, FluentAssertions) and `benchmarks/Prim.Benchmarks` (BenchmarkDotNet entry point) are cold and not listed as assemblies.
 
+Package metadata: `Prim` version 0.1.0, `PackageLicenseExpression` MIT, targets `net9.0;net10.0`. No dependency edge changed in 0.1.0.
+
 ## Dependency Direction Graph
 
 ```
