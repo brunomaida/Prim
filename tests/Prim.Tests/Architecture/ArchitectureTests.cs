@@ -54,6 +54,10 @@ public sealed class ArchitectureTests
                 UseShellExecute = false,
                 CreateNoWindow = true,
             };
+            // Idle MSBuild nodes and the Roslyn server inherit the redirected pipes and hold EOF open for ~15 min.
+            psi.Environment["MSBUILDDISABLENODEREUSE"] = "1";
+            psi.Environment["DOTNET_CLI_USE_MSBUILD_SERVER"] = "0";
+            psi.Environment["UseSharedCompilation"] = "false";
             psi.ArgumentList.Add("pack");
             psi.ArgumentList.Add(Path.Combine(SourceScan.RepoRoot, "src", "Prim", "Prim.csproj"));
             psi.ArgumentList.Add("-c");
