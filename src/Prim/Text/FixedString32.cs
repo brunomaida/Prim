@@ -12,7 +12,7 @@ namespace Prim.Text;
 /// and no separate length field — length is derived from the first <c>\0</c> terminator.
 /// Write operations truncate silently if the source exceeds <see cref="Capacity"/>;
 /// callers can detect truncation by comparing the returned written-count to the source length.
-/// Sized to hold typical B3 account and sub-account identifiers (6-15 characters) with headroom.
+/// Sized for short identifiers (account codes, symbols) with headroom.
 /// The tail after the first <c>\0</c> must be zero; <see cref="Write"/> guarantees it.
 /// </remarks>
 [InlineArray(Capacity)]
