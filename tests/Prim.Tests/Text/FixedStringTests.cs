@@ -182,4 +182,36 @@ public sealed class FixedStringTests
         b.ToString().Should().Be(a.ToString());
         b.Length.Should().Be(a.Length);
     }
+
+    [Fact]
+    public void FixedString16_AsSpan_InReceiver_AliasesInstance()
+    {
+        var value = new FixedString16();
+        value.Write("AAAA");
+
+        ReadAfterRewrite(in value, ref value).Should().Be("BBBB");
+    }
+
+    private static string ReadAfterRewrite(in FixedString16 view, ref FixedString16 original)
+    {
+        ReadOnlySpan<char> span = view.AsSpan();
+        original.Write("BBBB");
+        return span.ToString();
+    }
+
+    [Fact]
+    public void FixedString32_AsSpan_InReceiver_AliasesInstance()
+    {
+        var value = new FixedString32();
+        value.Write("AAAA");
+
+        ReadAfterRewrite(in value, ref value).Should().Be("BBBB");
+    }
+
+    private static string ReadAfterRewrite(in FixedString32 view, ref FixedString32 original)
+    {
+        ReadOnlySpan<char> span = view.AsSpan();
+        original.Write("BBBB");
+        return span.ToString();
+    }
 }

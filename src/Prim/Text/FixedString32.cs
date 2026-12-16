@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -27,12 +28,12 @@ public struct FixedString32 : IEquatable<FixedString32>
     /// Number of significant characters currently stored (0..<see cref="Capacity"/>).
     /// Counted by scanning until the first <c>\0</c> or <see cref="Capacity"/>, whichever comes first.
     /// </summary>
-    public int Length
+    public readonly int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get
         {
-            ReadOnlySpan<char> span = MemoryMarshal.CreateReadOnlySpan(ref _element0, Capacity);
+            ReadOnlySpan<char> span = MemoryMarshal.CreateReadOnlySpan(ref Unsafe.AsRef(in _element0), Capacity);
             int idx = span.IndexOf('\0');
             return idx < 0 ? Capacity : idx;
         }
@@ -41,10 +42,12 @@ public struct FixedString32 : IEquatable<FixedString32>
     /// <summary>
     /// Returns a read-only span over the significant characters (0..<see cref="Length"/>).
     /// </summary>
+    /// <remarks>The span aliases this instance and must not outlive it.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public ReadOnlySpan<char> AsSpan()
+    [UnscopedRef]
+    public readonly ReadOnlySpan<char> AsSpan()
     {
-        ReadOnlySpan<char> span = MemoryMarshal.CreateReadOnlySpan(ref _element0, Capacity);
+        ReadOnlySpan<char> span = MemoryMarshal.CreateReadOnlySpan(ref Unsafe.AsRef(in _element0), Capacity);
         int idx = span.IndexOf('\0');
         return idx < 0 ? span : span.Slice(0, idx);
     }
@@ -72,11 +75,11 @@ public struct FixedString32 : IEquatable<FixedString32>
     /// Allocates a <see cref="string"/> containing the significant characters.
     /// Intended for cold-path use (logging, display) only.
     /// </summary>
-    public override string ToString() => new string(AsSpan()); // [cold-path]
+    public readonly override string ToString() => new string(AsSpan()); // [cold-path]
 
     /// <inheritdoc/>
     /// <remarks>Compares all chars: the tail after the first <c>\0</c> must be zero, and <see cref="Write"/> guarantees it.</remarks>
-    public bool Equals(FixedString32 other)
+    public readonly bool Equals(FixedString32 other)
     {
         ReadOnlySpan<char> a = MemoryMarshal.CreateReadOnlySpan(ref Unsafe.AsRef(in _element0), Capacity);
         ReadOnlySpan<char> b = MemoryMarshal.CreateReadOnlySpan(ref Unsafe.AsRef(in other._element0), Capacity);
@@ -84,10 +87,10 @@ public struct FixedString32 : IEquatable<FixedString32>
     }
 
     /// <inheritdoc/>
-    public override bool Equals(object? obj) => obj is FixedString32 other && Equals(other);
+    public readonly override bool Equals(object? obj) => obj is FixedString32 other && Equals(other);
 
     /// <inheritdoc/>
-    public override int GetHashCode()
+    public readonly override int GetHashCode()
     {
         ReadOnlySpan<char> span = AsSpan();
         var hash = new HashCode();
