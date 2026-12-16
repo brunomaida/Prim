@@ -64,6 +64,8 @@
     "tags": [
       "analysis",
       "hot-path",
+      "perf",
+      "review",
       "scaffold",
       "tests"
     ],
@@ -290,6 +292,9 @@
         "status": "wip",
         "statusLabel": "In Progress",
         "tags": [
+          "hot-path",
+          "perf",
+          "review",
           "scaffold"
         ],
         "progress": 60,
@@ -305,6 +310,24 @@
             "type": "spec",
             "path": "/[](superpowers/plans/2026-12-15-s1-1-prim-0-1-plan.md)",
             "title": "2026-12-15-s1-1-prim-0-1-plan.md)"
+          },
+          {
+            "name": "2026-12-15-s1-6-hot-path-audit.md",
+            "type": "report",
+            "path": "/docs/reports/2026-12-15-s1-6-hot-path-audit.md",
+            "title": "Hot-Path Audit — src/Prim (Time, Threading, Buffers)"
+          },
+          {
+            "name": "2026-12-15-s1-6-resource-cost-map.md",
+            "type": "report",
+            "path": "/docs/reports/2026-12-15-s1-6-resource-cost-map.md",
+            "title": "Resource Cost Map — src/Prim"
+          },
+          {
+            "name": "chore-261215-0-s1-6-release-0-1-0.md",
+            "type": "report",
+            "path": "/changelog.d/chore-261215-0-s1-6-release-0-1-0.md",
+            "title": "chore/261215-0-s1-6-release-0-1-0 — 2026-12-15"
           }
         ],
         "reason": "docs, API snapshot and gates ready before the version bump and tag",

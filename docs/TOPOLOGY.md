@@ -13,7 +13,7 @@ Prim is the hot base of the Libs framework. It depends on the BCL only and is re
 
 | Assembly | Role | Latency tier | Key types |
 |---|---|---|---|
-| `Prim` | Hot base package: clock, affinity, rings, padding, native buffers, SeqLock, value types. BCL only. No types yet (scaffold) | hot (ultra-low-latency), zero-alloc on hot paths | none yet |
+| `Prim` | Hot base package: clock, affinity, rings, padding, native buffers. BCL only. SeqLock and the value types land in later releases | hot (ultra-low-latency), zero-alloc on hot paths | `IClock`, `HfClock`, `SystemClock`, `ManualClock`, `ThreadAffinity`, `SpinWaiter`, `NativeBuffer`, `PaddedLong`, `SpscRing<T>`, `MpscRing<T>` |
 
 `tests/Prim.Tests` (xUnit, FluentAssertions) and `benchmarks/Prim.Benchmarks` (BenchmarkDotNet entry point) are cold and not listed as assemblies.
 
@@ -32,3 +32,9 @@ Prim is the hot base of the Libs framework. It depends on the BCL only and is re
 ```
 
 Consumer arrows point toward Prim; Prim references no framework assembly.
+
+<!-- doc-links:auto -->
+## Related
+
+- [Architecture decisions](architecture-decisions.md)
+- [Bench methodology](bench-methodology.md)

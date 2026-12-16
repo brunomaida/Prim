@@ -1,0 +1,738 @@
+{
+ "schema_version": 1,
+ "model": "x64-zen4 v1",
+ "scope": "src/Prim",
+ "commit": "1624ea6",
+ "generated": "2026-12-15",
+ "ghz": 4.9,
+ "ghz_source": "i7-12700 max turbo, assumed",
+ "rates": "scenario 1e3/1e5/1e6, tier @1e5",
+ "nodes": [
+  {
+   "symbol": "MpscRing.TryConsumeBatch(n=32)",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:181",
+   "tier": "ULTRA-HOT@1e5",
+   "cycles": 3113,
+   "basis": "5 + 32x(4xaddr 73 + V-read 5 + copy 10 + zero 2 + flag 2 + ALU 5) + 4",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "with TryPublishBatch: 82.47 ns net9 cap64 (+1094%)",
+   "offenders": [
+    {
+     "severity": "warn",
+     "rule": "slot-address-recompute",
+     "file_line": "src/Prim/Buffers/MpscRing.cs:188"
+    }
+   ]
+  },
+  {
+   "symbol": "MpscRing.TryPublishBatch(k=32)",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:130",
+   "tier": "ULTRA-HOT@1e5",
+   "cycles": 1710,
+   "basis": "46 (incl Interlocked 25) + 32x(2xaddr 37 + copy 10 + bounds 1 + flag 2 + loop 2)",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "warn",
+     "rule": "slot-address-recompute",
+     "file_line": "src/Prim/Buffers/MpscRing.cs:149"
+    }
+   ]
+  },
+  {
+   "symbol": "SpscRing.TryPublishBatch(n=32)",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:162",
+   "tier": "HOT@1e5",
+   "cycles": 924,
+   "basis": "24 + 32x(reload 9 + ALU 6 + bounds 1 + copy 10 + loop 2) + 4",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "with TryConsumeBatch: 49.85 ns net9 cap1024 (+656%)",
+   "offenders": [
+    {
+     "severity": "warn",
+     "rule": "field-reload-in-loop",
+     "file_line": "src/Prim/Buffers/SpscRing.cs:178"
+    },
+    {
+     "severity": "warn",
+     "rule": "bounds-check-net9",
+     "file_line": "src/Prim/Buffers/SpscRing.cs:178"
+    }
+   ]
+  },
+  {
+   "symbol": "SpscRing.TryConsumeBatch(n=32)",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:108",
+   "tier": "HOT@1e5",
+   "cycles": 923,
+   "basis": "23 + 32x28 + 4",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "warn",
+     "rule": "field-reload-in-loop",
+     "file_line": "src/Prim/Buffers/SpscRing.cs:121"
+    },
+    {
+     "severity": "warn",
+     "rule": "bounds-check-net9",
+     "file_line": "src/Prim/Buffers/SpscRing.cs:121"
+    }
+   ]
+  },
+  {
+   "symbol": "MpscRing.TryConsume",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:158",
+   "tier": "HOT@1e5",
+   "cycles": 97,
+   "basis": "4xaddr 70 + L1 4 + V-read 5 + 2xV-write 4 + copy 10 + zero 2 + 2xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "with TryPublish: 6.37 ns net9 cap64 (+496%)",
+   "offenders": [
+    {
+     "severity": "warn",
+     "rule": "slot-address-recompute",
+     "file_line": "src/Prim/Buffers/MpscRing.cs:84"
+    }
+   ]
+  },
+  {
+   "symbol": "MpscRing.TryPublish",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:95",
+   "tier": "HOT@1e5",
+   "cycles": 89,
+   "basis": "2xV-read 10 + L1 4 + Interlocked 25 + 2xaddr 35 + copy 10 + flag 2 + 3xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "warn",
+     "rule": "slot-address-recompute",
+     "file_line": "src/Prim/Buffers/MpscRing.cs:88"
+    }
+   ]
+  },
+  {
+   "symbol": "MpscRing.PublishedAt",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:84",
+   "tier": "HOT@1e5",
+   "cycles": 17,
+   "basis": "3xL1 + 5xALU (movsxd x2, and, imul, add)",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "MpscRing.ValueAt",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:88",
+   "tier": "HOT@1e5",
+   "cycles": 18,
+   "basis": "3xL1 + 6xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "MpscRing.TryPublish CAS",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:112",
+   "tier": "HOT@1e5",
+   "cycles": 26,
+   "basis": "Interlocked 25 + ALU 1 (contended 200 per retry)",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "MpscRing.TryConsume InitBlockUnaligned",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:169",
+   "tier": "HOT@1e5",
+   "cycles": 20,
+   "basis": "ValueAt 18 + 2xStore",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "info",
+     "rule": "dead-store-candidate",
+     "file_line": "src/Prim/Buffers/MpscRing.cs:169"
+    }
+   ]
+  },
+  {
+   "symbol": "MpscRing.TryConsumeBatch InitBlockUnaligned",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:190",
+   "tier": "HOT@1e5",
+   "cycles": 21,
+   "basis": "ValueAt 18 + add 1 + 2xStore",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "info",
+     "rule": "dead-store-candidate",
+     "file_line": "src/Prim/Buffers/MpscRing.cs:190"
+    }
+   ]
+  },
+  {
+   "symbol": "SpscRing.TryConsume(refresh)",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:89",
+   "tier": "HOT@1e5",
+   "cycles": 40,
+   "basis": "6xL1 + V-read 5 + 6xALU + 4xStore + Volatile 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "with TryPublish: 1.05 ns net9 cap1024 (+1423%)",
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.TryConsume(fast)",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:91",
+   "tier": "HOT@1e5",
+   "cycles": 33,
+   "basis": "6xL1 + 5xALU + 3xStore + Volatile 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.TryPublish",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:73",
+   "tier": "HOT@1e5",
+   "cycles": 38,
+   "basis": "7xL1 + 6xALU + 3xStore + Volatile 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.TryPublish full check",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:75",
+   "tier": "HOT@1e5",
+   "cycles": 14,
+   "basis": "3xL1 + 2xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.TryPublish slot copy",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:82",
+   "tier": "HOT@1e5",
+   "cycles": 21,
+   "basis": "4xL1 + 3xALU + 2xStore",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.TryPublish tail release",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:83",
+   "tier": "HOT@1e5",
+   "cycles": 3,
+   "basis": "ALU 1 + Store 1 + Volatile 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.TryPublish(full)",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:77",
+   "tier": "HOT@1e5",
+   "cycles": 21,
+   "basis": "3xL1 + V-read 5 + Store 1 + 3xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "0.39 ns net9 cap1024 (+993%)",
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.TryConsume(empty)",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:92",
+   "tier": "HOT@1e5",
+   "cycles": 16,
+   "basis": "2xL1 + V-read 5 + Store 1 + 2xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "0.33 ns net9 cap64 (+881%)",
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.TryReserveTail",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:129",
+   "tier": "HOT@1e5",
+   "cycles": 15,
+   "basis": "3xL1 + 2xALU + Store 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.WriteSlot",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:143",
+   "tier": "HOT@1e5",
+   "cycles": 21,
+   "basis": "4xL1 + 3xALU + 2xStore",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.CommitTail",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:153",
+   "tier": "HOT@1e5",
+   "cycles": 3,
+   "basis": "ALU 1 + Store 1 + Volatile 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.Count",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:37",
+   "tier": "HOT@1e5",
+   "cycles": 11,
+   "basis": "2xV-read 10 + ALU 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.IsFull",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:44",
+   "tier": "HOT@1e5",
+   "cycles": 15,
+   "basis": "2xL1 + V-read 5 + 2xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.IsEmpty",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:51",
+   "tier": "HOT@1e5",
+   "cycles": 10,
+   "basis": "L1 4 + V-read 5 + ALU 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "MpscRing.Count",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:44",
+   "tier": "HOT@1e5",
+   "cycles": 11,
+   "basis": "2xV-read 10 + ALU 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "MpscRing.IsFull",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:51",
+   "tier": "HOT@1e5",
+   "cycles": 16,
+   "basis": "2xV-read 10 + L1 4 + 2xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "MpscRing.IsEmpty",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:61",
+   "tier": "HOT@1e5",
+   "cycles": 27,
+   "basis": "L1 4 + addr 17 + V-read 5 + ALU 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "MpscRing.TryConsume(empty)",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:162",
+   "tier": "HOT@1e5",
+   "cycles": 27,
+   "basis": "L1 4 + addr 17 + V-read 5 + ALU 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "0.44 ns net9 cap64 (+1142%)",
+   "offenders": []
+  },
+  {
+   "symbol": "MpscRing.TryPublish(full)",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:103",
+   "tier": "HOT@1e5",
+   "cycles": 24,
+   "basis": "3xV-read 15 + L1 4 + V-write 2 + 3xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "0.40 ns net9 cap64 (+1117%)",
+   "offenders": []
+  },
+  {
+   "symbol": "HfClock.NowTicks",
+   "file_line": "src/Prim/Time/HfClock.cs:25",
+   "tier": "HOT@1e5",
+   "cycles": 20,
+   "basis": "RDTSC 20",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "12.16 ns net9 (-66.4%), 12.32 ns net10 (-66.9%)",
+   "offenders": []
+  },
+  {
+   "symbol": "HfClock.UtcNanos",
+   "file_line": "src/Prim/Time/HfClock.cs:37",
+   "tier": "HOT@1e5",
+   "cycles": 31,
+   "basis": "SeqLock 6 + RDTSC 20 + 5xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "13.72 ns net9 (-53.9%), 14.07 ns net10 (-55.0%)",
+   "offenders": []
+  },
+  {
+   "symbol": "UtcAnchor.ReadUtcNanos seqlock",
+   "file_line": "src/Prim/Time/UtcAnchor.cs:68",
+   "tier": "HOT@1e5",
+   "cycles": 6,
+   "basis": "SeqLock 6",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "UtcAnchor.Project",
+   "file_line": "src/Prim/Time/UtcAnchor.cs:82",
+   "tier": "HOT@1e5",
+   "cycles": 5,
+   "basis": "5xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "UtcAnchor.ReadUtcNanos retry SpinWait",
+   "file_line": "src/Prim/Time/UtcAnchor.cs:75",
+   "tier": "RARE",
+   "cycles": 3,
+   "basis": "call 3 + blind",
+   "calls": "<=2 windows/s",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "HfClock.TicksToNanos(long)",
+   "file_line": "src/Prim/Time/HfClock.cs:62",
+   "tier": "WARM@1e5",
+   "cycles": 1,
+   "basis": "1xALU (folded)",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "HfClock.TicksToNanos(ticks,frequency) generic",
+   "file_line": "src/Prim/Time/HfClock.cs:69",
+   "tier": "HOT@1e5",
+   "cycles": 63,
+   "basis": "3xInteger divide 60 + 3xALU",
+   "calls": "scenario (non-10MHz/1GHz hosts)",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SystemClock.UtcNanos via IClock",
+   "file_line": "src/Prim/Time/SystemClock.cs:26",
+   "tier": "HOT@1e5",
+   "cycles": 35,
+   "basis": "Interface GDV 4 + 31",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "info",
+     "rule": "interface-2-impls",
+     "file_line": "src/Prim/Time/IClock.cs:7"
+    }
+   ]
+  },
+  {
+   "symbol": "SystemClock.NowTicks via IClock",
+   "file_line": "src/Prim/Time/SystemClock.cs:19",
+   "tier": "HOT@1e5",
+   "cycles": 24,
+   "basis": "Interface GDV 4 + RDTSC 20",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "ManualClock.NowTicks via IClock",
+   "file_line": "src/Prim/Time/ManualClock.cs:20",
+   "tier": "HOT@1e5",
+   "cycles": 9,
+   "basis": "Interface GDV 4 + V-read 5",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "ManualClock.UtcNanos via IClock",
+   "file_line": "src/Prim/Time/ManualClock.cs:23",
+   "tier": "HOT@1e5",
+   "cycles": 9,
+   "basis": "Interface GDV 4 + V-read 5",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "ManualClock.Advance",
+   "file_line": "src/Prim/Time/ManualClock.cs:28",
+   "tier": "COLD",
+   "cycles": 75,
+   "basis": "3xInteger divide 60 + 2xL1 + 4xALU + 2xV-write 4 + checked 3",
+   "calls": "test driver",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpinWaiter.Wait",
+   "file_line": "src/Prim/Threading/SpinWaiter.cs:31",
+   "tier": "IDLE",
+   "cycles": 8,
+   "basis": "L1 4 + ALU 1 + call 3 + SpinWait blind",
+   "calls": "idle-bound",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpinWaiter.Wait Thread.Yield",
+   "file_line": "src/Prim/Threading/SpinWaiter.cs:41",
+   "tier": "IDLE",
+   "cycles": 3,
+   "basis": "call 3 + syscall blind",
+   "calls": "wait rate / 256",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "info",
+     "rule": "syscall-batched",
+     "file_line": "src/Prim/Threading/SpinWaiter.cs:41"
+    }
+   ]
+  },
+  {
+   "symbol": "ThreadAffinity.TryPin",
+   "file_line": "src/Prim/Threading/ThreadAffinity.cs:22",
+   "tier": "COLD",
+   "cycles": 50,
+   "basis": "P/Invoke marshaling 50 + kernel blind",
+   "calls": "once per thread",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "UtcAnchor.Resync",
+   "file_line": "src/Prim/Time/UtcAnchor.cs:116",
+   "tier": "RARE",
+   "cycles": 443,
+   "basis": "Sample 215 + SelectMinGap 81 + Publish 147",
+   "calls": "2/s (literal 500 ms)",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "UtcAnchor.Sample",
+   "file_line": "src/Prim/Time/UtcAnchor.cs:125",
+   "tier": "RARE",
+   "cycles": 215,
+   "basis": "5x(2xRDTSC 40 + 3xStore) + UtcNow blind",
+   "calls": "2/s",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "info",
+     "rule": "DateTime.UtcNow",
+     "file_line": "src/Prim/Time/UtcAnchor.cs:131"
+    }
+   ]
+  },
+  {
+   "symbol": "UtcAnchor.SelectMinGap",
+   "file_line": "src/Prim/Time/UtcAnchor.cs:85",
+   "tier": "RARE",
+   "cycles": 81,
+   "basis": "4x(4xL1 + 3xALU) + 5",
+   "calls": "2/s",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "UtcAnchor.Publish",
+   "file_line": "src/Prim/Time/UtcAnchor.cs:139",
+   "tier": "RARE",
+   "cycles": 147,
+   "basis": "lock 60 + Interlocked 25 + RDTSC 20 + Reanchor 35 + 3xStore + 2xV-write 4",
+   "calls": "2/s",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "info",
+     "rule": "lock",
+     "file_line": "src/Prim/Time/UtcAnchor.cs:141"
+    }
+   ]
+  },
+  {
+   "symbol": "UtcAnchor resync lambda Thread.Sleep",
+   "file_line": "src/Prim/Time/UtcAnchor.cs:45",
+   "tier": "RARE",
+   "cycles": 0,
+   "basis": "kernel wait blind",
+   "calls": "2/s",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "info",
+     "rule": "Thread.Sleep",
+     "file_line": "src/Prim/Time/UtcAnchor.cs:45"
+    }
+   ]
+  },
+  {
+   "symbol": "UtcAnchor cctor",
+   "file_line": "src/Prim/Time/UtcAnchor.cs:30",
+   "tier": "COLD",
+   "cycles": 1000,
+   "basis": "Seal lock 60 + Reanchor warm 35 + Resync 443 + new Thread + start blind; managed bytes: Thread + static-lambda delegate (size blind)",
+   "calls": "once",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "HfClock.TryConfigure / PolicyGate",
+   "file_line": "src/Prim/Time/PolicyGate.cs:13",
+   "tier": "COLD",
+   "cycles": 62,
+   "basis": "lock 60 + 2xALU",
+   "calls": "once",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing ctor",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:57",
+   "tier": "COLD",
+   "cycles": 80,
+   "basis": "NativeMemory.Alloc 60 + Alloc Gen0 20 + Clear blind",
+   "calls": "per ring",
+   "bytes": 560,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "MpscRing ctor",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:67",
+   "tier": "COLD",
+   "cycles": 80,
+   "basis": "NativeMemory.Alloc 60 + Alloc Gen0 20 + Clear blind",
+   "calls": "per ring",
+   "bytes": 432,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "NativeBuffer.AllocZeroedAligned",
+   "file_line": "src/Prim/Buffers/NativeBuffer.cs:27",
+   "tier": "COLD",
+   "cycles": 60,
+   "basis": "NativeMemory.Alloc 60 + Clear bytes/32 + page faults blind",
+   "calls": "per ring",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "NativeBuffer.FreeAligned",
+   "file_line": "src/Prim/Buffers/NativeBuffer.cs:41",
+   "tier": "COLD",
+   "cycles": 60,
+   "basis": "NativeMemory.Alloc row 60 (free)",
+   "calls": "per ring",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "NativeBuffer.PreFaultAndLock",
+   "file_line": "src/Prim/Buffers/NativeBuffer.cs:53",
+   "tier": "COLD",
+   "cycles": 50,
+   "basis": "pages x L1 + VirtualLock P/Invoke 50 + kernel blind",
+   "calls": "per ring",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "MpscRing.Reset",
+   "file_line": "src/Prim/Buffers/MpscRing.cs:202",
+   "tier": "COLD",
+   "cycles": 0,
+   "basis": "NativeMemory.Clear bytes/32 blind",
+   "calls": "idle only",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  }
+ ]
+}

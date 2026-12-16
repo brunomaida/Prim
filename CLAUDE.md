@@ -22,7 +22,7 @@ Hot base of the Libs framework: clock, CPU affinity, SPSC/MPSC rings, padding, n
 `src/Prim/` is hot. Tests and benchmarks are cold. Source: `.claude/config/path-tiers.json`. Opt-out markers: `// [cold-path]`, `// [warm-ok]`.
 
 ## Architecture invariants
-Declared `Architecture | Commit gate | included`. Tests land with Prim 0.1 (S1.3); until then the rows are planned.
+Declared `Architecture | Commit gate | included`. Enforced in `tests/Prim.Tests/Architecture/ArchitectureTests.cs` (A2-A7, A10, A11; source-scan helper `SourceScan.cs`), `tests/Prim.Tests/Buffers/LayoutTests.cs` (A8, `PaddedLong` only until `SeqLock` and the string types land) and `tests/Prim.Tests/Buffers/RingConstraintTests.cs` (A9).
 
 | Id | Invariant |
 |---|---|
