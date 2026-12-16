@@ -20,7 +20,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 52,
+    "progress": 53,
     "docs": [],
     "children": [
       {
@@ -435,7 +435,7 @@
           "perf",
           "scaffold"
         ],
-        "progress": 8,
+        "progress": 12,
         "docs": [],
         "children": [
           {
@@ -444,12 +444,12 @@
             "name": "Prim 0.2 implementation plan",
             "start": "2026-12-15",
             "end": "2026-12-17",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "scaffold"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
                 "name": "2026-12-15-libs-framework-v1-design.md)",
@@ -464,10 +464,16 @@
                 "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
               },
               {
-                "name": "docs-261216-0-s2-1-prim-0-2-plan.md",
+                "name": "docs-261216-0-s2-1-prim-0-2-plan.md)",
                 "type": "report",
-                "path": "/changelog.d/docs-261216-0-s2-1-prim-0-2-plan.md",
-                "title": "docs/261216-0-s2-1-prim-0-2-plan — 2026-12-16"
+                "path": "/[](../changelog.d/docs-261216-0-s2-1-prim-0-2-plan.md)",
+                "title": "docs-261216-0-s2-1-prim-0-2-plan.md)"
+              },
+              {
+                "name": "2026-12-16-s2-1-prim-0-2-plan.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-16-s2-1-prim-0-2-plan.md",
+                "title": "Implementation Report — s2-1-prim-0-2-plan"
               }
             ],
             "reason": "Libs meta Task 11: one reviewed plan for the 0.2 lines before code; phase-intake auto path: new macro S2 (S1 done, no in-progress parent), owner confirms in the plan's phase-intake callout",
