@@ -57,7 +57,7 @@ Gate method for the BenchmarkDotNet suites: `HfClockBench` (S1.3) and the ring s
 ## Disassembly proof (R7)
 Batch-publish fence removal needs `DisassemblyDiagnoser` proof. Probes: `PrimSpscBatchDisasm` and `RelaySpscBatchDisasm`, one method each (`PublishBatch32`), `[DisassemblyDiagnoser(maxDepth: 2, printSource: true)]`.
 1. Run each probe once per TFM; BenchmarkDotNet writes the x64 assembly to `BenchmarkDotNet.Artifacts/results/*-asm.md`.
-2. Count full fences: `grep -cE 'lock or +dword|mfence' <file>`. This pattern only recognises those two forms; it would not catch `xchg` or another lock-prefixed fence. For a wider check, also run `grep -cE 'lock +[a-z]+|mfence|xchg [a-z]*\[' <file>`. The recorded counts come from the first pattern only.
+2. Count full fences: `grep -cE 'lock or +dword|mfence' <file>`. This pattern only recognises those two forms; it would not catch `xchg` or another lock-prefixed fence. For a wider check, also run `grep -cE 'lock +[a-z]+|mfence|xchg +.*\[' <file>`. The recorded counts come from the first pattern only.
 3. Positive control: the Relay probe keeps `Thread.MemoryBarrier()` and must print `1` (`lock or dword ptr [rsp],0`). A control that prints `0` voids the proof, because the pattern or the dump is wrong. The control proves the `lock or` form only, not the `xchg` or generic `lock` forms.
 4. Gate: Prim probe prints `0` on both TFMs. Proof and listings: [S1.5 R7 report](reports/2026-12-15-s1-5-trypublishbatch-disasm.md).
 
