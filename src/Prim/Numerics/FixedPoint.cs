@@ -63,7 +63,7 @@ public static class FixedPoint
 
     /// <summary>
     /// Multiplies two fixed-point values: <c>(a × b) / scale</c>, with midpoint rounding.
-    /// Uses 128-bit intermediate arithmetic for the intermediate product.
+    /// Uses 128-bit arithmetic for the intermediate product.
     /// </summary>
     /// <param name="a">First fixed-point operand.</param>
     /// <param name="b">Second fixed-point operand.</param>
@@ -103,7 +103,7 @@ public static class FixedPoint
     /// <param name="value">Fixed-point value.</param>
     /// <param name="decimalPower">Exponent in [0, 17].</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static double ToDouble(long value, byte decimalPower) => (double)value / ScaleOf(decimalPower);
+    public static double ToDoubleByPower(long value, byte decimalPower) => (double)value / ScaleOf(decimalPower);
 
     /// <summary>
     /// Converts a <see langword="double"/> to fixed-point using midpoint rounding.
@@ -121,11 +121,10 @@ public static class FixedPoint
     /// <param name="value">Floating-point value.</param>
     /// <param name="decimalPower">Exponent in [0, 17].</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static long FromDouble(double value, byte decimalPower) =>
+    public static long FromDoubleByPower(double value, byte decimalPower) =>
         FromDouble(value, ScaleOf(decimalPower));
 
     // 128-bit signed divide with midpoint rounding: (high:low) / divisor
-    /// <remarks>The result is truncated to 64 bits when the <see cref="Int128"/> quotient does not fit in <see langword="long"/>.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static long DivRem128(long high, long low, long divisor)
     {

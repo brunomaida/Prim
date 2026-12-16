@@ -27,10 +27,10 @@ static Prim.Identity.Unid.TryParse(System.ReadOnlySpan<char> hex, out Prim.Ident
 static Prim.Identity.Unid.operator !=(Prim.Identity.Unid a, Prim.Identity.Unid b) -> bool
 static Prim.Identity.Unid.operator ==(Prim.Identity.Unid a, Prim.Identity.Unid b) -> bool
 static Prim.Numerics.FixedPoint.Divide(long a, long b, long scale) -> long
-static Prim.Numerics.FixedPoint.FromDouble(double value, byte decimalPower) -> long
 static Prim.Numerics.FixedPoint.FromDouble(double value, long scale) -> long
+static Prim.Numerics.FixedPoint.FromDoubleByPower(double value, byte decimalPower) -> long
 static Prim.Numerics.FixedPoint.Multiply(long a, long b, long scale) -> long
 static Prim.Numerics.FixedPoint.ScaleOf(byte decimalPower) -> long
-static Prim.Numerics.FixedPoint.ToDouble(long value, byte decimalPower) -> double
 static Prim.Numerics.FixedPoint.ToDouble(long value, long scale) -> double
+static Prim.Numerics.FixedPoint.ToDoubleByPower(long value, byte decimalPower) -> double
 static readonly Prim.Identity.Unid.Empty -> Prim.Identity.Unid

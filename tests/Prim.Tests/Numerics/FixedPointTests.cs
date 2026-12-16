@@ -81,7 +81,7 @@ public sealed class FixedPointTests
     [InlineData(1234_5678L, 4, 1234.5678)]
     public void FixedPoint_MatchesWaveGoldens_ToDouble_DecimalPower(long value, byte power, double expected)
     {
-        FixedPoint.ToDouble(value, power).Should().BeApproximately(expected, 1e-6);
+        FixedPoint.ToDoubleByPower(value, power).Should().BeApproximately(expected, 1e-6);
     }
 
     [Theory]
@@ -100,7 +100,23 @@ public sealed class FixedPointTests
     [InlineData(1234.5678, 4, 1234_5678L)]
     public void FixedPoint_MatchesWaveGoldens_FromDouble_DecimalPower(double value, byte power, long expected)
     {
-        FixedPoint.FromDouble(value, power).Should().Be(expected);
+        FixedPoint.FromDoubleByPower(value, power).Should().Be(expected);
+    }
+
+    [Fact]
+    public void ToDouble_IntLiteral_BindsToScaleOverload()
+    {
+        long value = 12345;
+
+        FixedPoint.ToDouble(value, 100).Should().Be(value / 100d);
+    }
+
+    [Fact]
+    public void FromDouble_IntLiteral_BindsToScaleOverload()
+    {
+        double value = 12.5;
+
+        FixedPoint.FromDouble(value, 10).Should().Be(125L);
     }
 
     [Theory]
