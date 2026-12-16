@@ -12,8 +12,10 @@ namespace Prim.Buffers;
 /// <remarks>
 /// <para>Layout: <c>_claimedTail</c>, <c>_headCache</c> and <c>_head</c> each sit on their own 128-byte
 /// <see cref="PaddedLong"/>. Slot stride is <c>64 + sizeof(T)</c> rounded up to a multiple of 4: an <c>int</c> flag
-/// at offset 0 (always 4-byte aligned, as ARM64 <c>ldar</c>/<c>stlr</c> require) and <c>T</c> at offset 64. Slots are
-/// 64-byte aligned (flag and payload on separate cache lines) only when <c>sizeof(T)</c> is a multiple of 64.
+/// at offset 0 (always 4-byte aligned, as ARM64 <c>ldar</c>/<c>stlr</c> require) and <c>T</c> at offset 64. A slot's
+/// flag and its own payload never share a cache line (the payload sits 64 bytes after the flag). Slot starts are
+/// 64-byte aligned only when the stride is a multiple of 64, that is, when <c>(sizeof(T) + 3) &amp; ~3</c> is a
+/// multiple of 64. Otherwise a payload can share a line with the next slot's flag.
 /// Producers read <c>_head</c> only when the cached head says the ring looks full.</para>
 /// <para>Contract: any number of producer threads, one consumer thread.</para>
 /// </remarks>
@@ -21,7 +23,6 @@ namespace Prim.Buffers;
 public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
 {
     private byte* _basePtr;              // null after Dispose: a use after Dispose faults at a null-page address
-    private readonly int _stride;        // = 64 + sizeof(T) rounded up to 4, so every flag is 4-byte aligned
     private readonly nuint _bytesAllocated;
     private int _mask;                   // 0 after Dispose: every position maps to null + 0 (flag) or null + 64 (value)
 
@@ -58,7 +59,14 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => Volatile.Read(ref PublishedAt(_head.Value)) == 0;
+        get => Volatile.Read(ref Unsafe.AsRef<int>(_basePtr + (_head.Value & _mask) * Stride)) == 0;
+    }
+
+    /// <summary>64 + <c>sizeof(T)</c> rounded up to 4, so every flag is 4-byte aligned. A JIT constant per <typeparamref name="T"/>.</summary>
+    private static int Stride
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => 64 + ((sizeof(T) + 3) & ~3);
     }
 
     /// <param name="capacity">Must be a positive power of two.</param>
@@ -71,21 +79,15 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
 
         Capacity        = capacity;
         _mask           = capacity - 1;
-        _stride         = 64 + ((sizeof(T) + 3) & ~3);
-        _bytesAllocated = checked((nuint)capacity * (nuint)_stride);
+        _bytesAllocated = checked((nuint)capacity * (nuint)Stride);
         _basePtr        = (byte*)NativeBuffer.AllocZeroedAligned(_bytesAllocated);
     }
 
+    /// <summary>Backing ring start, for layout tests only.</summary>
+    internal byte* BasePtrForTests => _basePtr;
+
     /// <summary>Pre-faults every page of the backing ring and attempts <c>VirtualLock</c> on Windows. Cold path; call before use.</summary>
     public void PreFaultAndLock() => NativeBuffer.PreFaultAndLock(_basePtr, _bytesAllocated);
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private ref int PublishedAt(long pos) =>
-        ref Unsafe.AsRef<int>(_basePtr + (pos & _mask) * _stride);
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private ref T ValueAt(long pos) =>
-        ref Unsafe.AsRef<T>(_basePtr + (pos & _mask) * _stride + 64);
 
     /// <summary>
     /// Attempts to publish an item. Returns false when the ring is full. Any producer thread; one
@@ -111,8 +113,9 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
 
             if (Interlocked.CompareExchange(ref _claimedTail.Value, claimed + 1, claimed) == claimed)
             {
-                ValueAt(claimed) = item;
-                Volatile.Write(ref PublishedAt(claimed), 1);
+                byte* slot = _basePtr + (claimed & _mask) * Stride;
+                Unsafe.AsRef<T>(slot + 64) = item;
+                Volatile.Write(ref Unsafe.AsRef<int>(slot), 1);
                 return true;
             }
             // CAS lost: another producer claimed this position; retry.
@@ -144,10 +147,13 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
             }
             int k = (int)Math.Min(free, items.Length);
             if (Interlocked.CompareExchange(ref _claimedTail.Value, claimed + k, claimed) != claimed) continue;
+            byte* basePtr = _basePtr;
+            long  mask    = _mask;
             for (int i = 0; i < k; i++)
             {
-                ValueAt(claimed + i) = items[i];
-                Volatile.Write(ref PublishedAt(claimed + i), 1);           // release per slot; no full fence
+                byte* slot = basePtr + ((claimed + i) & mask) * Stride;
+                Unsafe.AsRef<T>(slot + 64) = items[i];
+                Volatile.Write(ref Unsafe.AsRef<int>(slot), 1);           // release per slot; no full fence
             }
             return k;
         }
@@ -157,17 +163,17 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool TryConsume(out T item)
     {
-        long pos = _head.Value;
+        long  pos  = _head.Value;
+        byte* slot = _basePtr + (pos & _mask) * Stride;
 
-        if (Volatile.Read(ref PublishedAt(pos)) == 0)
+        if (Volatile.Read(ref Unsafe.AsRef<int>(slot)) == 0)
         {
             Unsafe.SkipInit(out item);
             return false;
         }
 
-        item = ValueAt(pos);
-        Unsafe.InitBlockUnaligned(ref Unsafe.As<T, byte>(ref ValueAt(pos)), 0, (uint)sizeof(T));
-        Volatile.Write(ref PublishedAt(pos), 0);
+        item = Unsafe.AsRef<T>(slot + 64);
+        Volatile.Write(ref Unsafe.AsRef<int>(slot), 0);
         Volatile.Write(ref _head.Value, pos + 1);
         return true;
     }
@@ -180,15 +186,17 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int TryConsumeBatch(Span<T> dest)
     {
-        long pos = _head.Value;
-        int  n   = 0;
+        long  pos     = _head.Value;
+        byte* basePtr = _basePtr;
+        long  mask    = _mask;
+        int   n       = 0;
 
         while (n < dest.Length)
         {
-            if (Volatile.Read(ref PublishedAt(pos + n)) == 0) break;
-            dest[n] = ValueAt(pos + n);
-            Unsafe.InitBlockUnaligned(ref Unsafe.As<T, byte>(ref ValueAt(pos + n)), 0, (uint)sizeof(T));
-            Volatile.Write(ref PublishedAt(pos + n), 0);
+            byte* slot = basePtr + ((pos + n) & mask) * Stride;
+            if (Volatile.Read(ref Unsafe.AsRef<int>(slot)) == 0) break;
+            dest[n] = Unsafe.AsRef<T>(slot + 64);
+            Volatile.Write(ref Unsafe.AsRef<int>(slot), 0);
             n++;
         }
 
