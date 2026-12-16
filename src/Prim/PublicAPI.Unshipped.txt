@@ -1,1 +1,7 @@
 #nullable enable
+Prim.Sync.SeqLock
+Prim.Sync.SeqLock.BeginRead() -> long
+Prim.Sync.SeqLock.BeginWrite() -> void
+Prim.Sync.SeqLock.EndWrite() -> void
+Prim.Sync.SeqLock.SeqLock() -> void
+Prim.Sync.SeqLock.TryEndRead(long sequence) -> bool
