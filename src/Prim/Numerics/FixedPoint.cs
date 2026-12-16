@@ -63,12 +63,13 @@ public static class FixedPoint
 
     /// <summary>
     /// Multiplies two fixed-point values: <c>(a × b) / scale</c>, with midpoint rounding.
-    /// Uses 128-bit intermediate arithmetic to prevent overflow.
+    /// Uses 128-bit intermediate arithmetic for the intermediate product.
     /// </summary>
     /// <param name="a">First fixed-point operand.</param>
     /// <param name="b">Second fixed-point operand.</param>
     /// <param name="scale">Divisor (e.g. <see cref="Scale8"/>).</param>
     /// <returns>Fixed-point result scaled by <paramref name="scale"/>.</returns>
+    /// <remarks>The result is truncated to 64 bits when the <see cref="Int128"/> quotient does not fit in <see langword="long"/>.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static long Multiply(long a, long b, long scale)
     {
@@ -83,6 +84,7 @@ public static class FixedPoint
     /// <param name="b">Denominator (must not be zero).</param>
     /// <param name="scale">Multiplier applied to <paramref name="a"/> before division.</param>
     /// <returns>Fixed-point result.</returns>
+    /// <remarks>The result is truncated to 64 bits when the <see cref="Int128"/> quotient does not fit in <see langword="long"/>.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static long Divide(long a, long b, long scale)
     {
