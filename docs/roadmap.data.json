@@ -7,18 +7,20 @@
     "released": false,
     "start": "2026-12-15",
     "end": "2026-12-17",
-    "status": "done",
-    "statusLabel": "Released",
+    "status": "wip",
+    "statusLabel": "In Progress",
     "tags": [
       "analysis",
       "bdn",
+      "bug",
+      "docs",
       "hot-path",
       "perf",
       "review",
       "scaffold",
       "tests"
     ],
-    "progress": 67,
+    "progress": 53,
     "docs": [],
     "children": [
       {
@@ -410,6 +412,308 @@
               }
             ],
             "reason": "first Prim package on the feed; the tag and the push wait for Libs wave 0 (C3)",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          }
+        ]
+      },
+      {
+        "id": "S2",
+        "type": "phase",
+        "name": "Prim 0.2: SeqLock, FixedString16/32, Unid, FixedPoint, CpuTopology",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "wip",
+        "statusLabel": "In Progress",
+        "tags": [
+          "bug",
+          "docs",
+          "hot-path",
+          "perf",
+          "scaffold"
+        ],
+        "progress": 12,
+        "docs": [],
+        "children": [
+          {
+            "id": "S2.1",
+            "type": "spec",
+            "name": "Prim 0.2 implementation plan",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-16-s2-1-prim-0-2-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
+                "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              },
+              {
+                "name": "docs-261216-0-s2-1-prim-0-2-plan.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/docs-261216-0-s2-1-prim-0-2-plan.md)",
+                "title": "docs-261216-0-s2-1-prim-0-2-plan.md)"
+              },
+              {
+                "name": "2026-12-16-s2-1-prim-0-2-plan.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-16-s2-1-prim-0-2-plan.md",
+                "title": "Implementation Report — s2-1-prim-0-2-plan"
+              }
+            ],
+            "reason": "Libs meta Task 11: one reviewed plan for the 0.2 lines before code; phase-intake auto path: new macro S2 (S1 done, no in-progress parent), owner confirms in the plan's phase-intake callout",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S2.2",
+            "type": "spec",
+            "name": "Sync and Text: SeqLock with an acquire-only reader, FixedString16 and FixedString32",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "bug",
+              "hot-path",
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-16-s2-1-prim-0-2-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
+                "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              }
+            ],
+            "reason": "Wave SeqLock pays 2 full fences per read; spec § 5.5 budgets SeqLock read ≤ 2 ns and Length ≤ 3 ns",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S2.3",
+            "type": "spec",
+            "name": "Identity and Numerics: Unid on an injected IClock, FixedPoint",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "bug",
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-16-s2-1-prim-0-2-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
+                "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              }
+            ],
+            "reason": "Wave UnidGenerator reads DateTimeOffset.UtcNow; Wave cannot share its value types (spec § 1)",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S2.4",
+            "type": "spec",
+            "name": "Threading: CpuTopology and Linux affinity evidence",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "docs",
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-16-s2-1-prim-0-2-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
+                "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              }
+            ],
+            "reason": "spec § 5.2 CpuTopology shape was unverified against Metron; Linux ThreadAffinity has hosted-run evidence only",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S2.5",
+            "type": "spec",
+            "name": "Buffers: ring cost-map fixes and ring bench residuals",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "bug",
+              "perf",
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-16-s2-1-prim-0-2-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
+                "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              }
+            ],
+            "reason": "0.1 cost map defers MPSC addressing and SPSC batch loops to 0.2; SPSC RoundTrip is noise-bound",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S2.6",
+            "type": "spec",
+            "name": "Gate evidence: clock Endurance, UtcNanos CI, tail percentiles, record-only rows",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-16-s2-1-prim-0-2-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
+                "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              }
+            ],
+            "reason": "Endurance is mandatory before 1.0.0; the 0.1 UtcNanos budget passed on the mean only",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S2.7",
+            "type": "spec",
+            "name": "Prim 0.2.0 release preparation",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-16-s2-1-prim-0-2-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
+                "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              }
+            ],
+            "reason": "docs, API snapshot, cost-map and hot-path deltas ready before the version bump and tag",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S2.8",
+            "type": "spec",
+            "name": "Prim 0.2.0 release and local feed publish",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              },
+              {
+                "name": "2026-12-16-s2-1-prim-0-2-plan.md)",
+                "type": "spec",
+                "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
+                "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              }
+            ],
+            "reason": "Libs S1.8 gate needs Prim 0.2 on the feed",
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
