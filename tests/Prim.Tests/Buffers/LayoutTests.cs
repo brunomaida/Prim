@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using FluentAssertions;
 using Prim.Buffers;
 using Prim.Sync;
+using Prim.Text;
 using Xunit;
 
 namespace Prim.Tests.Buffers;
@@ -24,4 +25,12 @@ public sealed class LayoutTests
         Unsafe.SizeOf<SeqLock>().Should().Be(128);
         Marshal.OffsetOf<SeqLock>("_sequence").ToInt32().Should().Be(64);
     }
+
+    [Fact]
+    [Trait("Category", "Architecture")]
+    public void A8_FixedString16_Is32Bytes() => Unsafe.SizeOf<FixedString16>().Should().Be(32);
+
+    [Fact]
+    [Trait("Category", "Architecture")]
+    public void A8_FixedString32_Is64Bytes() => Unsafe.SizeOf<FixedString32>().Should().Be(64);
 }

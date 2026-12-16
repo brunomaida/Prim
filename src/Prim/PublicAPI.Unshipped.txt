@@ -5,3 +5,27 @@ Prim.Sync.SeqLock.BeginWrite() -> void
 Prim.Sync.SeqLock.EndWrite() -> void
 Prim.Sync.SeqLock.SeqLock() -> void
 Prim.Sync.SeqLock.TryEndRead(long sequence) -> bool
+Prim.Text.FixedString16
+Prim.Text.FixedString16.AsSpan() -> System.ReadOnlySpan<char>
+Prim.Text.FixedString16.Equals(Prim.Text.FixedString16 other) -> bool
+Prim.Text.FixedString16.FixedString16() -> void
+Prim.Text.FixedString16.Length.get -> int
+Prim.Text.FixedString16.Write(System.ReadOnlySpan<char> source) -> int
+Prim.Text.FixedString32
+Prim.Text.FixedString32.AsSpan() -> System.ReadOnlySpan<char>
+Prim.Text.FixedString32.Equals(Prim.Text.FixedString32 other) -> bool
+Prim.Text.FixedString32.FixedString32() -> void
+Prim.Text.FixedString32.Length.get -> int
+Prim.Text.FixedString32.Write(System.ReadOnlySpan<char> source) -> int
+const Prim.Text.FixedString16.Capacity = 16 -> int
+const Prim.Text.FixedString32.Capacity = 32 -> int
+override Prim.Text.FixedString16.Equals(object? obj) -> bool
+override Prim.Text.FixedString16.GetHashCode() -> int
+override Prim.Text.FixedString16.ToString() -> string!
+override Prim.Text.FixedString32.Equals(object? obj) -> bool
+override Prim.Text.FixedString32.GetHashCode() -> int
+override Prim.Text.FixedString32.ToString() -> string!
+static Prim.Text.FixedString16.operator !=(Prim.Text.FixedString16 left, Prim.Text.FixedString16 right) -> bool
+static Prim.Text.FixedString16.operator ==(Prim.Text.FixedString16 left, Prim.Text.FixedString16 right) -> bool
+static Prim.Text.FixedString32.operator !=(Prim.Text.FixedString32 left, Prim.Text.FixedString32 right) -> bool
+static Prim.Text.FixedString32.operator ==(Prim.Text.FixedString32 left, Prim.Text.FixedString32 right) -> bool
