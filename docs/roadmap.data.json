@@ -20,7 +20,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 53,
+    "progress": 55,
     "docs": [],
     "children": [
       {
@@ -435,7 +435,7 @@
           "perf",
           "scaffold"
         ],
-        "progress": 12,
+        "progress": 20,
         "docs": [],
         "children": [
           {
@@ -558,13 +558,13 @@
             "name": "Threading: CpuTopology and Linux affinity evidence",
             "start": "2026-12-15",
             "end": "2026-12-17",
-            "status": "todo",
-            "statusLabel": "Registered",
+            "status": "wip",
+            "statusLabel": "In Progress",
             "tags": [
               "docs",
               "scaffold"
             ],
-            "progress": 0,
+            "progress": 60,
             "docs": [
               {
                 "name": "2026-12-15-libs-framework-v1-design.md)",
