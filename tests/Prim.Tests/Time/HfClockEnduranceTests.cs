@@ -24,6 +24,7 @@ public sealed class HfClockEnduranceTests
         int minutes = ReadMinutes();
         _ = HfClock.UtcNanos;                               // seals the policy and starts the resync thread
         ResyncPolicy policy = HfClock.Gate.Seal();
+        policy.Mode.Should().Be(ResyncMode.Periodic);       // fail before the long run, not after it
         int readers = Math.Max(1, Math.Min(4, Environment.ProcessorCount / 2));
         var results = new ReaderResult[readers];
         var threads = new Thread[readers];
@@ -70,7 +71,6 @@ public sealed class HfClockEnduranceTests
         _output.WriteLine(string.Create(CultureInfo.InvariantCulture,
             $"minutes={minutes} policy={policy.Mode}/{policy.IntervalMs}ms readers={readers} reads={reads} publishes={publishes} decreases={decreases} longestFlatNs={longestFlatNs} maxDeviationNs={maxDeviationNs}"));
 
-        policy.Mode.Should().Be(ResyncMode.Periodic);
         foreach (var r in results)
         {
             r.Reads.Should().BePositive();
