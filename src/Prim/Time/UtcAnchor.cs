@@ -55,6 +55,9 @@ internal static class UtcAnchor
         }
     }
 
+    /// <summary>Test accessor: the seqlock version, +2 per publish.</summary>
+    internal static int VersionForTests => Volatile.Read(ref s_version);
+
     /// <summary>
     /// Seqlock read of the anchor; the timestamp sits inside the validated window. A reader retries only while a publish
     /// is in flight: one timer read plus <see cref="Reanchor"/> arithmetic (tens of ns, JIT-warmed), once per resync.
