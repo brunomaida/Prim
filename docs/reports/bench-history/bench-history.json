@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-17T20:32:40Z",
+  "generated_utc": "2026-12-17T21:46:11Z",
   "repo": "Prim",
   "current_env": {
     "env_key": "596650fb",
@@ -19,102 +19,6 @@
       "suite": "Prim.Benchmarks.Time.HfClockBench",
       "timestamp_utc": "2026-12-17T20:32:08Z",
       "pct": 0.1059062129046869,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": 0.21235688727165367,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.43332238154735936,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.13056862941866434,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.09226500404250927,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.05747793327678461,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.055335928228417125,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.12927262618018445,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.08683827065292016,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.0657471194305442,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.055105613087204665,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.056088014880295876,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.273613340291039,
       "alloc_flag": false,
       "significant": true
     }
@@ -137,174 +41,6 @@
       "significant": true
     },
     {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": 0.21235688727165367,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": 0.01599858814025978,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": -0.16240340536434134,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": 0.027633830331332584,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": -0.04259759262465166,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": -0.012463581814751776,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": 0.012141566173023463,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": -0.02115153484294518,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": -0.046121006255510244,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": -0.006042123869334178,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": -0.019245541371264035,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:53:46Z",
-      "pct": -0.019194206869242187,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T18:43:21Z",
-      "pct": 0.03161275212823469,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T18:43:21Z",
-      "pct": 0.00033910761783422844,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T18:43:21Z",
-      "pct": -0.042561431121346895,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T18:43:21Z",
-      "pct": 0.02368564875941719,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T18:43:21Z",
-      "pct": -0.040749249783033,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T18:43:21Z",
-      "pct": -0.001758272437020034,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T18:43:21Z",
-      "pct": -0.027113018105468383,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T18:43:21Z",
-      "pct": -0.04094134211491284,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T18:43:21Z",
-      "pct": -0.02747719525932274,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
       "bench_id": "Prim.Benchmarks.Time.HfClockBench.NowTicks",
       "suite": "Prim.Benchmarks.Time.HfClockBench",
       "timestamp_utc": "2026-12-17T18:28:25Z",
@@ -317,174 +53,6 @@
       "suite": "Prim.Benchmarks.Time.HfClockBench",
       "timestamp_utc": "2026-12-17T18:28:25Z",
       "pct": -0.004240742851760344,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.43332238154735936,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.13056862941866434,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": -0.39973461884947425,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.09226500404250927,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.05747793327678461,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.042827031866215566,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.055335928228417125,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.12927262618018445,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.03098989311166152,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.04718487409460968,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.08683827065292016,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.SpscRingBench",
-      "timestamp_utc": "2026-12-17T18:09:07Z",
-      "pct": 0.0657471194305442,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.0385310021789145,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.055105613087204665,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": -0.11801510370700469,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.04172628946317019,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.0030918748501333852,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.043851634632560484,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 64)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.01935147300717151,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 1024)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.056088014880295876,
-      "alloc_flag": false,
-      "significant": true
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 65536)",
-      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
-      "timestamp_utc": "2026-12-17T17:53:16Z",
-      "pct": 0.273613340291039,
       "alloc_flag": false,
       "significant": true
     },
@@ -554,6 +122,534 @@
     }
   ],
   "runs": [
+    {
+      "timestamp_utc": "2026-12-17T21:45:40Z",
+      "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+      "tag": "comparison",
+      "env_key": "596650fb",
+      "env": {
+        "cpu": "12th Gen Intel Core i7-12700",
+        "cores": 12,
+        "os": "Windows 11 (10.0.26300.10251)",
+        "runtime": ".NET 9.0.19 (9.0.19, 9.0.1926.36724)",
+        "bdn_version": "0.15.8",
+        "arch": "X64"
+      },
+      "git_sha": "03c19b5",
+      "git_dirty": true,
+      "source": "ingest",
+      "confidence": "high",
+      "baseline": false,
+      "records": [
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.PrimOnly_RoundTrip_Batch32(Capacity: 64)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 54.04736369848251,
+          "median": 54.218947887420654,
+          "stddev": 1.2732607559461966,
+          "min": 52.01276242733002,
+          "max": 56.615594029426575,
+          "p95": 55.962329506874084,
+          "p99": 55.962329506874084,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "regression",
+            "pct": 0.1441202667478186,
+            "prev_mean": 47.239232858022056,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.PrimOnly_RoundTrip_Batch32(Capacity: 1024)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 96.18629455566406,
+          "median": 96.01055383682251,
+          "stddev": 1.7870511019929902,
+          "min": 92.84173250198364,
+          "max": 99.418044090271,
+          "p95": 99.14141058921814,
+          "p99": 99.14141058921814,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "regression",
+            "pct": 0.09333621453605437,
+            "prev_mean": 87.97503757476807,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.PrimOnly_RoundTrip_Batch32(Capacity: 65536)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 133.7565549214681,
+          "median": 132.90746212005615,
+          "stddev": 2.371874061492203,
+          "min": 131.73670768737793,
+          "max": 139.07804489135742,
+          "p95": 138.87231588363647,
+          "p99": 138.87231588363647,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.04900476746656858,
+            "prev_mean": 140.64902782440186,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 64)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 7.959431516272681,
+          "median": 7.9687900841236115,
+          "stddev": 0.05806159824469728,
+          "min": 7.851800322532654,
+          "max": 8.066049218177795,
+          "p95": 8.03738422691822,
+          "p99": 8.03738422691822,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.003576892604613346,
+            "prev_mean": 7.988003747803824,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 64)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 7.719581999949047,
+          "median": 7.693189382553101,
+          "stddev": 0.09040125437544148,
+          "min": 7.62995183467865,
+          "max": 7.917670905590057,
+          "p95": 7.866422608494759,
+          "p99": 7.866422608494759,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": 0.033579350700529545,
+            "prev_mean": 7.468785047531128,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 1024)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 7.840119380699961,
+          "median": 7.767245173454285,
+          "stddev": 0.16924105451519642,
+          "min": 7.6488301157951355,
+          "max": 8.19820910692215,
+          "p95": 8.134450316429138,
+          "p99": 8.134450316429138,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "improvement",
+            "pct": -0.07052963936317462,
+            "prev_mean": 8.435039687901735,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 1024)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 7.8342147668202715,
+          "median": 7.815273106098175,
+          "stddev": 0.10813595067985919,
+          "min": 7.655259966850281,
+          "max": 8.03881585597992,
+          "p95": 7.995451837778091,
+          "p99": 7.995451837778091,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": 0.020552855085880204,
+            "prev_mean": 7.676441967487335,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 65536)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 8.911153376102448,
+          "median": 8.89870673418045,
+          "stddev": 0.2006472682752341,
+          "min": 8.620885014533997,
+          "max": 9.345690906047821,
+          "p95": 9.220427796244621,
+          "p99": 9.220427796244621,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.003644112953528612,
+            "prev_mean": 8.943745394547781,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 65536)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 8.315737258929472,
+          "median": 8.261461555957794,
+          "stddev": 0.22530589493942693,
+          "min": 8.065567910671234,
+          "max": 8.89991670846939,
+          "p95": 8.741838485002518,
+          "p99": 8.741838485002518,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "improvement",
+            "pct": -0.06568043818120912,
+            "prev_mean": 8.900313767103048,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryConsume_Empty(Capacity: 64)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.45729445493114845,
+          "median": 0.45553529635071754,
+          "stddev": 0.006830822402452449,
+          "min": 0.44881049543619156,
+          "max": 0.4692297428846359,
+          "p95": 0.4687403398565948,
+          "p99": 0.4687403398565948,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": 0.026096204140858812,
+            "prev_mean": 0.44566430816692965,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 64)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.3641926716747029,
+          "median": 0.36401094403117895,
+          "stddev": 0.004100390301410303,
+          "min": 0.358200678601861,
+          "max": 0.37170457653701305,
+          "p95": 0.36954550072550774,
+          "p99": 0.36954550072550774,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.01601622446359971,
+            "prev_mean": 0.3701206063851714,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryConsume_Empty(Capacity: 1024)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.4363940995452659,
+          "median": 0.4357872996479273,
+          "stddev": 0.006647160472294378,
+          "min": 0.4227754194289446,
+          "max": 0.4486643709242344,
+          "p95": 0.4461737093515694,
+          "p99": 0.4461737093515694,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.03867379269780015,
+            "prev_mean": 0.4539500704656045,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 1024)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.35912430845201015,
+          "median": 0.3596907015889883,
+          "stddev": 0.005101842729598294,
+          "min": 0.3494897857308388,
+          "max": 0.3656032495200634,
+          "p95": 0.3653417946770787,
+          "p99": 0.3653417946770787,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": 0.004668456128469491,
+            "prev_mean": 0.3574555429319541,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryConsume_Empty(Capacity: 65536)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.4434029929913007,
+          "median": 0.44323490001261234,
+          "stddev": 0.004565186227290459,
+          "min": 0.4359588027000427,
+          "max": 0.4500082693994045,
+          "p95": 0.4490851145237684,
+          "p99": 0.4490851145237684,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": 0.0025910913708649553,
+            "prev_mean": 0.4422570645276989,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 65536)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.3622105112299323,
+          "median": 0.3627249738201499,
+          "stddev": 0.0022365358629522656,
+          "min": 0.35766586661338806,
+          "max": 0.36669853143393993,
+          "p95": 0.3650771966204047,
+          "p99": 0.3650771966204047,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.029916276962259847,
+            "prev_mean": 0.3733806707896292,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryPublish_Full(Capacity: 64)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.395382868591696,
+          "median": 0.39879726245999336,
+          "stddev": 0.00910457932708353,
+          "min": 0.3829794470220804,
+          "max": 0.4063087981194258,
+          "p95": 0.4062900855205953,
+          "p99": 0.4062900855205953,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "improvement",
+            "pct": -0.06481922068876622,
+            "prev_mean": 0.42278763351284643,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 64)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.39771508735915023,
+          "median": 0.39824359118938446,
+          "stddev": 0.005883169455967745,
+          "min": 0.38536940701305866,
+          "max": 0.40767109021544456,
+          "p95": 0.4051872855052352,
+          "p99": 0.4051872855052352,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.008445136055759396,
+            "prev_mean": 0.4011024521397693,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryPublish_Full(Capacity: 1024)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.40025229637439436,
+          "median": 0.40018530562520027,
+          "stddev": 0.001934526234940803,
+          "min": 0.3964098170399666,
+          "max": 0.40412796661257744,
+          "p95": 0.4032326117157936,
+          "p99": 0.4032326117157936,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.033311861459952956,
+            "prev_mean": 0.4140449028151731,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 1024)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.4057636174062888,
+          "median": 0.40564839728176594,
+          "stddev": 0.0027010150638310856,
+          "min": 0.4006565548479557,
+          "max": 0.4105260130017996,
+          "p95": 0.410305205732584,
+          "p99": 0.410305205732584,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.021516932264590862,
+            "prev_mean": 0.41468639651106465,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryPublish_Full(Capacity: 65536)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.3962474696051616,
+          "median": 0.3963138908147812,
+          "stddev": 0.003460337804278998,
+          "min": 0.39109387435019016,
+          "max": 0.4030335694551468,
+          "p95": 0.4012433346360922,
+          "p99": 0.4012433346360922,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "improvement",
+            "pct": -0.17137839946337075,
+            "prev_mean": 0.478200748506369,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 65536)",
+          "suite": "Prim.Benchmarks.Buffers.MpscRingBench",
+          "unit": "ns",
+          "mean": 0.4108034317260203,
+          "median": 0.4098528530448675,
+          "stddev": 0.009959418351337769,
+          "min": 0.3936327062547207,
+          "max": 0.42784661054611206,
+          "p95": 0.42612691409885883,
+          "p99": 0.42612691409885883,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "improvement",
+            "pct": -0.17839244023264164,
+            "prev_mean": 0.49999957624822855,
+            "alloc_flag": false,
+            "significant": true
+          }
+        }
+      ],
+      "run_id": "934d3f9fc067a23b",
+      "methodology_version": "1",
+      "date": "2026-12-17"
+    },
     {
       "timestamp_utc": "2026-12-17T20:32:08Z",
       "suite": "Prim.Benchmarks.Time.HfClockBench",
