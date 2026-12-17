@@ -20,7 +20,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 58,
+    "progress": 60,
     "docs": [],
     "children": [
       {
@@ -435,7 +435,7 @@
           "perf",
           "scaffold"
         ],
-        "progress": 32,
+        "progress": 38,
         "docs": [],
         "children": [
           {
@@ -524,13 +524,13 @@
             "name": "Identity and Numerics: Unid on an injected IClock, FixedPoint",
             "start": "2026-12-15",
             "end": "2026-12-17",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "bug",
               "scaffold"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
                 "name": "2026-12-15-libs-framework-v1-design.md)",
@@ -545,10 +545,10 @@
                 "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
               },
               {
-                "name": "feature-261216-0-s2-3-identity-numerics.md",
+                "name": "feature-261216-0-s2-3-identity-numerics.md)",
                 "type": "report",
-                "path": "/changelog.d/feature-261216-0-s2-3-identity-numerics.md",
-                "title": "feature/261216-0-s2-3-identity-numerics — 2026-12-16"
+                "path": "/[](../changelog.d/feature-261216-0-s2-3-identity-numerics.md)",
+                "title": "feature-261216-0-s2-3-identity-numerics.md)"
               }
             ],
             "reason": "Wave UnidGenerator reads DateTimeOffset.UtcNow; Wave cannot share its value types (spec § 1)",
