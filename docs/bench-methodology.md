@@ -54,6 +54,8 @@ Gate method for the BenchmarkDotNet suites: `HfClockBench` (S1.3) and the ring s
 | Record only | Prim-only rows without a Relay baseline (`MpscRing` `RoundTrip_Batch32`: Relay v1.2.0 has no MPSC batch publish). `MpscRingContendedBench` (2 and 4 producers, one consumer, ns per item, 400 000 items per invocation) |
 | Noise | A `SpscRing` `RoundTrip` or `MpscRing` `RoundTrip_NoContention` row that still swings above 1.05 between two full runs, with asm identical to Relay except displacements, is WARN-only: it is recorded and never blocks `pack` |
 
+Under `mpsc-payload-zeroing` option A the Noise rule cannot apply to any `MpscRing` row. It needs asm identical to Relay except displacements, but Relay zeroes the consumed payload and Prim does not. An `MpscRing` parity row is therefore judged by the ratio gate alone. The rule itself is unchanged.
+
 ## Disassembly proof (R7)
 Batch-publish fence removal needs `DisassemblyDiagnoser` proof. Probes: `PrimSpscBatchDisasm` and `RelaySpscBatchDisasm`, one method each (`PublishBatch32`), `[DisassemblyDiagnoser(maxDepth: 2, printSource: true)]`.
 1. Run each probe once per TFM; BenchmarkDotNet writes the x64 assembly to `BenchmarkDotNet.Artifacts/results/*-asm.md`.
@@ -71,6 +73,51 @@ Scope: x64 only. ARM64 is not disassembled and relies on the `Volatile.Write` re
 | Allocation | `[MemoryDiagnoser]` | any hot row above 0 B/op |
 | R7 | disasm grep, positive control first | Prim probe shows a full fence, or the control shows none |
 | Drift | against the stored baseline of the same (env, TFM) | above 15 % (WARN above 5 %); a FAIL blocks `pack` |
+
+## Machine block
+`bench-history-cli.py gate --repo .` reads the block below. It checks drift and new allocations only. It does not evaluate the clock budget or the ring parity ratio; read those from the run reports.
+
+| Knob | Value | Meaning |
+|---|---|---|
+| `gateMaxRegression` | 0.15 | drift FAIL: above 15 % fails `gate` |
+| `regressionPct` | 0.05 | drift WARN: above 5 % is listed in `open_regressions`, `gate` still passes |
+| `noiseSigma` | 0 | the drift gate above states no noise band, so none is applied |
+| `gateBenchIds` | list | budgeted Prim rows only |
+
+| Gated | Not gated |
+|---|---|
+| `HfClockBench` `NowTicks`, `UtcNanos` | `StopwatchGetTimestamp` (control) |
+| `SpscRingBench` and `MpscRingBench` `Prim_*` | `Relay_*` (comparison), `*Disasm` probes, `PrimOnly_*`, `MpscRingContendedBench` |
+| `SeqLockBench.PrimRead` | `PlainRead`, `WaveRead`, `WriteRound` |
+| `FixedStringBench.Length16` | `Length32`, `Equals16`, `UnidBench`, `FixedPointBench`, `SpinWaiterBench` |
+
+- A new budgeted row is not gated until its id is added to `gateBenchIds`.
+- The CLI compares each row with the previous ingested run of the same (env, bench id), not with the run marked baseline.
+- A changed bench body under an unchanged id gives a meaningless delta until a second run of the new body is ingested.
+
+<!-- bench-methodology:begin -->
+```json
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "defaults": {
+    "regressionPct": 0.05,
+    "noiseSigma": 0,
+    "noiseFloorNs": 0,
+    "gateMaxRegression": 0.15,
+    "gated": true,
+    "gateBenchIds": [
+      "Prim.Benchmarks.Time.HfClockBench.NowTicks",
+      "Prim.Benchmarks.Time.HfClockBench.UtcNanos",
+      "Prim.Benchmarks.Buffers.SpscRingBench.Prim_*",
+      "Prim.Benchmarks.Buffers.MpscRingBench.Prim_*",
+      "Prim.Benchmarks.Sync.SeqLockBench.PrimRead",
+      "Prim.Benchmarks.Text.FixedStringBench.Length16(*"
+    ]
+  }
+}
+```
+<!-- bench-methodology:end -->
 
 <!-- doc-links:auto -->
 ## Related
