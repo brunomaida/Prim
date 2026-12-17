@@ -26,7 +26,7 @@ MPSC payload zeroing was restored after the [A/B](#payload-zeroing-ab) (owner, 2
 | Endurance, 60 min | PASS | PASS |
 | `UtcNanos` <= `NowTicks` + 2 ns | **INCONCLUSIVE** (no quiet-host run) | PASS-with-noise |
 | `NowTicks` <= 1.05 x `Stopwatch` | **INCONCLUSIVE** (no quiet-host run) | PASS (0.996) |
-| Ring parity vs Relay, 21 rows | WARN (20 PASS, 1 WARN-only by the Noise rule, ratio 1.275) | record only |
+| Ring parity vs Relay, 21 rows | WARN (20 PASS, 1 WARN-only by the Noise rule under the one-above-one-below reading, ratio 1.275) | record only |
 | Drift CLI (`gate`, exit 0; ring suites excluded) | **OPEN**: `NowTicks` by hand +21.5 % | exit 0; clock rows PASS |
 | Allocation, rows with `MemoryDiagnoser` | PASS, 0 B/op | PASS, 0 B/op |
 | `SeqLock` read <= 2 ns (carried, S2.2) | PASS (0.440 ns) | PASS (0.453 ns) |
@@ -38,7 +38,7 @@ MPSC payload zeroing was restored after the [A/B](#payload-zeroing-ab) (owner, 2
 
 Carried or reported, not re-run for this report:
 - `SeqLock` and `FixedString`: measured at `227dfe1` ([S2.2](2026-12-16-s2-2-seqlock-reader-disasm.md)). Since then `src/Prim/Sync` and `src/Prim/Text` gained comments and `AggressiveInlining` on the two writer methods.
-- R7: `SeqLock` from S2.2. SPSC from S2.5 (`1ae2fbf`; `SpscRing` differs only in XML docs since). MPSC re-run after the zeroing restore: `lock or dword|mfence` count 0 in `PrimMpscRoundTripDisasm`, 1 in the positive control `RelaySpscBatchDisasm`.
+- R7: `SeqLock` from S2.2. SPSC from S2.5 (`1ae2fbf`; `SpscRing` differs only in XML docs since). MPSC re-run after the zeroing restore: `lock or dword|mfence` count 0 in `PrimMpscRoundTripDisasm`, 1 in the positive control `RelaySpscBatchDisasm`. The wider methodology pattern matches 1 line in the Prim probe on both TFMs: `lock cmpxchg`, the producer claim CAS.
 - After the zeroing restore, controller runs on 2026-12-17: commit gate 252/252 (248 plus 4 zeroing tests), `Category=Architecture` 19/19 and `Category=Stress` 5/5, per TFM.
 
 ## Decisions and open items
@@ -190,7 +190,7 @@ Job: `DefaultJob`, one run per TFM, no affinity pin. `SpscRing` rows: `b9e277e`.
 
 Run: `net9.0`, `--disasm --disasmDepth 2`, only `Prim_RoundTrip` and `Relay_RoundTrip`, after the zeroing restore, not ingested. `SpscRing` and its bench are unchanged since `b9e277e`.
 
-| capacity | Prim ns | Relay ns | ratio | code bytes Prim / Relay | instructions | lines that differ | differ after removing displacements |
+| capacity | Prim ns | Relay ns | ratio | code bytes Prim / Relay | listing lines, labels included | lines that differ | differ after removing displacements |
 |---|---|---|---|---|---|---|---|
 | 64 | 2.530 | 2.675 | 0.946 | 194 / 194 | 53 | 14 | 0 |
 | 1024 | 1.605 | 2.618 | 0.613 | 194 / 194 | 53 | 14 | 0 |
@@ -336,7 +336,7 @@ Separate `DefaultJob` runs: not an A/B. `PrimOnly_RoundTrip_Batch32`, record onl
 | `net9.0` | 1024 | 89.17 | 87.98 | 96.19 | 1.4 % | +7.9 to +9.3 % |
 | `net9.0` | 65536 | 138.86 | 140.65 | 133.76 | 1.3 % | -4.9 to -3.7 % |
 | `net10.0` | 64 | 51.00 | 51.75 | 56.36 | 1.5 % | +8.9 to +10.5 % |
-| `net10.0` | 1024 | 87.44 | 90.40 | 92.39 | 3.3 % | +2.2 to +5.7 % |
+| `net10.0` | 1024 | 87.44 | 90.40 | 92.39 | 3.4 % | +2.2 to +5.7 % |
 | `net10.0` | 65536 | 142.13 | 139.48 | 155.63 | 1.9 % | +9.5 to +11.6 % |
 
 Above the spread:
