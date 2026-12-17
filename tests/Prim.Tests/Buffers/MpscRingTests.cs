@@ -297,7 +297,7 @@ public sealed unsafe class MpscRingTests
     }
 
     [Fact]
-    public void MpscRing_ByteRing_EveryFlagIs4Aligned()
+    public void MpscRing_ByteRing_FlagsSitAtStride68()
     {
         const int capacity = 64;
         const int stride = 68;                 // byte stride; MpscRing_Footprint_IsCapacityTimesStride pins it
