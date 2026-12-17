@@ -34,3 +34,5 @@ static Prim.Numerics.FixedPoint.ScaleOf(byte decimalPower) -> long
 static Prim.Numerics.FixedPoint.ToDouble(long value, long scale) -> double
 static Prim.Numerics.FixedPoint.ToDoubleByPower(long value, byte decimalPower) -> double
 static readonly Prim.Identity.Unid.Empty -> Prim.Identity.Unid
+Prim.Threading.CpuTopology
+static Prim.Threading.CpuTopology.LogicalCount.get -> int
