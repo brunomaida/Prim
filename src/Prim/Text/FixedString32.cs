@@ -14,7 +14,7 @@ namespace Prim.Text;
 /// Write operations truncate silently if the source exceeds <see cref="Capacity"/>;
 /// callers can detect truncation by comparing the returned written-count to the source length.
 /// Sized for short identifiers (account codes, symbols) with headroom.
-/// The tail after the first <c>\0</c> must be zero; <see cref="Write"/> guarantees it.
+/// The tail after the first <c>\0</c> must be zero; <see cref="Write"/> guarantees it only for sources without an embedded <c>\0</c>.
 /// </remarks>
 [InlineArray(Capacity)]
 public struct FixedString32 : IEquatable<FixedString32>
@@ -78,7 +78,7 @@ public struct FixedString32 : IEquatable<FixedString32>
     public readonly override string ToString() => new string(AsSpan()); // [cold-path]
 
     /// <inheritdoc/>
-    /// <remarks>Compares all chars: the tail after the first <c>\0</c> must be zero, and <see cref="Write"/> guarantees it.</remarks>
+    /// <remarks>Compares all chars: the tail after the first <c>\0</c> must be zero, and <see cref="Write"/> guarantees it only for sources without an embedded <c>\0</c>.</remarks>
     public readonly bool Equals(FixedString32 other)
     {
         ReadOnlySpan<char> a = MemoryMarshal.CreateReadOnlySpan(ref Unsafe.AsRef(in _element0), Capacity);

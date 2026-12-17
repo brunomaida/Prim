@@ -19,6 +19,7 @@ public struct SeqLock
     [FieldOffset(64)] private long _sequence; // even = stable, odd = write in progress
 
     /// <summary>Starts a write: makes the sequence odd. Single writer only.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void BeginWrite()
     {
         long s = _sequence;
@@ -27,6 +28,7 @@ public struct SeqLock
     }
 
     /// <summary>Ends a write: makes the sequence even again, after every protected store.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EndWrite()
     {
         Thread.MemoryBarrier();
@@ -49,7 +51,7 @@ public struct SeqLock
     /// <summary>
     /// Returns <see langword="true"/> if no write overlapped the read that began with <paramref name="sequence"/>.
     /// On net10, and on net9 off x86/x64, a read barrier keeps the caller's plain data loads above the second
-    /// sequence load. On net9 x64 the order rests on TSO and JIT codegen (checked in the disassembly).
+    /// sequence load. On net9 x64 the order relies on current RyuJIT behaviour; verified only at PrimSeqLockReadDisasm.Read.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool TryEndRead(long sequence)
@@ -57,7 +59,7 @@ public struct SeqLock
 #if NET10_0_OR_GREATER
         Volatile.ReadBarrier();
 #else
-        // x64/x86: TSO keeps load order; the JIT keeps plain loads above a volatile load.
+        // x64/x86: TSO keeps load order; plain-load order relies on current RyuJIT, verified only at PrimSeqLockReadDisasm.Read.
         if (!X86Base.IsSupported) Thread.MemoryBarrier();
 #endif
         return Volatile.Read(ref _sequence) == sequence;

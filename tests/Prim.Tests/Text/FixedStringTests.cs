@@ -97,6 +97,20 @@ public sealed class FixedStringTests
     }
 
     [Fact]
+    public void FixedString16_Write_EmbeddedNul_EqualsDiffersWhileLengthStringHashMatch()
+    {
+        var embedded = new FixedString16();
+        var plain = new FixedString16();
+        embedded.Write("AB\0CD");
+        plain.Write("AB");
+
+        embedded.Equals(plain).Should().BeFalse();
+        embedded.Length.Should().Be(plain.Length);
+        embedded.ToString().Should().Be(plain.ToString());
+        embedded.GetHashCode().Should().Be(plain.GetHashCode());
+    }
+
+    [Fact]
     public void FixedString32_Write_Shorter_ReturnsLengthAndClearsTail()
     {
         var value = new FixedString32();
@@ -181,6 +195,20 @@ public sealed class FixedStringTests
         a.Equals(b).Should().BeFalse();
         b.ToString().Should().Be(a.ToString());
         b.Length.Should().Be(a.Length);
+    }
+
+    [Fact]
+    public void FixedString32_Write_EmbeddedNul_EqualsDiffersWhileLengthStringHashMatch()
+    {
+        var embedded = new FixedString32();
+        var plain = new FixedString32();
+        embedded.Write("AB\0CD");
+        plain.Write("AB");
+
+        embedded.Equals(plain).Should().BeFalse();
+        embedded.Length.Should().Be(plain.Length);
+        embedded.ToString().Should().Be(plain.ToString());
+        embedded.GetHashCode().Should().Be(plain.GetHashCode());
     }
 
     [Fact]
