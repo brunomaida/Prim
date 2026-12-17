@@ -1,6 +1,6 @@
 # Benchmark History
 
-_generated 2026-12-17T22:17:49Z · env `611b0e15` · 12th Gen Intel Core i7-12700 · .NET 10.0.13 (10.0.13, 10.0.1326.50504) · 12 cores · BDN 0.15.8_
+_generated 2026-12-17T22:42:20Z · env `611b0e15` · 12th Gen Intel Core i7-12700 · .NET 10.0.13 (10.0.13, 10.0.1326.50504) · 12 cores · BDN 0.15.8_
 
 _Methodology: `docs/bench-methodology.md` (v1)_
 
@@ -14,6 +14,44 @@ _Methodology: `docs/bench-methodology.md` (v1)_
 | `Prim.Benchmarks.Time.HfClockBench.UtcNanos` | Prim.Benchmarks.Time.HfClockBench | 2026-12-17 | +10.6% |
 
 ## 2026-12-17
+
+### Prim.Benchmarks.Buffers.RelaySpscBatchDisasm — 22:42:19Z  ·  _comparison · env 611b0e15 · 474b0a4_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.RelaySpscBatchDisasm.PublishBatch32` | 54.18 ns | 0.38 ns | 54.64 ns | — | ▼ -6.2% |
+
+### Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm — 22:41:51Z  ·  _comparison · env 611b0e15 · 474b0a4_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm.PublishConsume` | 6.97 ns | 0.03 ns | 7.02 ns | — | ▲ +5.9% |
+
+### Prim.Benchmarks.Buffers.MpscRingContendedBench — 22:41:34Z  ·  _comparison · env 611b0e15 · 474b0a4_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.MpscRingContendedBench.Drain(Producers: 2)` | 44.33 ns | 1.98 ns | 47.08 ns | 0 | ▲ +16.5% |
+| `Prim.Benchmarks.Buffers.MpscRingContendedBench.Drain(Producers: 4)` | 39.51 ns | 4.40 ns | 51.62 ns | 0 | ▲ +5.6% |
+
+### Prim.Benchmarks.Buffers.RelaySpscBatchDisasm — 22:38:09Z  ·  _comparison · env 596650fb · 474b0a4_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.RelaySpscBatchDisasm.PublishBatch32` | 51.52 ns | 2.59 ns | 56.63 ns | — | ≈ +1.9% |
+
+### Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm — 22:37:16Z  ·  _comparison · env 596650fb · 474b0a4_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm.PublishConsume` | 10.19 ns | 0.15 ns | 10.40 ns | — | ▲ +53.7% |
+
+### Prim.Benchmarks.Buffers.MpscRingContendedBench — 22:36:51Z  ·  _comparison · env 596650fb · 474b0a4_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.MpscRingContendedBench.Drain(Producers: 2)` | 45.03 ns | 1.22 ns | 46.24 ns | 0 | ▲ +23.5% |
+| `Prim.Benchmarks.Buffers.MpscRingContendedBench.Drain(Producers: 4)` | 51.51 ns | 1.22 ns | 53.32 ns | 0 | ▲ +45.9% |
 
 ### Prim.Benchmarks.Buffers.MpscRingBench — 22:17:18Z  ·  _comparison · env 611b0e15 · 4a0d257_
 

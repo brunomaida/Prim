@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-12-17T22:41:51Z",
+  "suite": "Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm",
+  "tag": "comparison",
+  "env_key": "611b0e15",
+  "env": {
+    "cpu": "12th Gen Intel Core i7-12700",
+    "cores": 12,
+    "os": "Windows 11 (10.0.26300.10251)",
+    "runtime": ".NET 10.0.13 (10.0.13, 10.0.1326.50504)",
+    "bdn_version": "0.15.8",
+    "arch": "X64"
+  },
+  "git_sha": "474b0a4",
+  "git_dirty": true,
+  "source": "ingest",
+  "confidence": "high",
+  "baseline": false,
+  "records": [
+    {
+      "bench_id": "Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm.PublishConsume",
+      "suite": "Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm",
+      "unit": "ns",
+      "mean": 6.973238633229182,
+      "median": 6.969760358333588,
+      "stddev": 0.029438625819018852,
+      "min": 6.92916065454483,
+      "max": 7.02795535326004,
+      "p95": 7.016752660274506,
+      "p99": 7.016752660274506,
+      "alloc_bytes": null,
+      "gen0": null,
+      "gen1": null,
+      "gen2": null,
+      "extra": {}
+    }
+  ],
+  "run_id": "678da6c32bee913f",
+  "methodology_version": "1"
+}
