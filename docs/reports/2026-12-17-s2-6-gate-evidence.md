@@ -84,7 +84,7 @@ Why the first `net9.0` run is rejected:
 - Likely cause, not proven: another session's browser test run was using memory and CPU in that window.
 
 `net9.0` re-run (same job, 2026-12-17, ended 17:32): **INCONCLUSIVE**, not admissible.
-- The host was not quiet, against the methodology Host rule. `pace.log` read 71 % CPU before the run and 43 % at its end.
+- The host was not quiet, against the methodology Host rule. CPU read 71 % while the run was queued, 16 % at its start and 43 % at its end (`pace.log`, `all.txt`).
 - BDN runs all launches of one method, then all of the next, each in its own window of about 4 minutes. A change in load therefore does **not** cancel between rows.
 - The slowdown is uneven: against the first run `Stopwatch` is +22.3 % (12.243 to 14.977), `UtcNanos` +10.5 % (13.679 to 15.113), `NowTicks` +3.1 % (+21 % against its quiet launches at 12.20).
 - That unevenness shrinks `UtcNanos` - `NowTicks` to 0.339 ns. The cleaner measurements of the same hot code give 1.5 to 2.0 ns (0.1: 1.557 `net9.0`, 1.750 `net10.0`; this run `net10.0`: 1.986).

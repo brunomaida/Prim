@@ -25,7 +25,7 @@ Gate method for the BenchmarkDotNet suites: `HfClockBench` (S1.3) and the ring s
 | Host | quiet: no other benchmark or test process running; TFMs run sequentially |
 | Job | 3 launches x 30 iterations (`--launchCount 3 --iterationCount 30`); the 0.2 gate run uses 10 launches (`--launchCount 10`, [S2.6 evidence](reports/2026-12-17-s2-6-gate-evidence.md)) |
 | Statistic | mean per method |
-| Budget evaluation | `UtcNanos` − `NowTicks` is computed on the means of the 3x30 run |
+| Budget evaluation | `UtcNanos` − `NowTicks` is computed on the means of the gate run (3x30, or 10x30 for 0.2) |
 | Uncertainty | launch-level 95 % CI: each launch mean is one sample |
 | Control row | an identical-code row (`Stopwatch.GetTimestamp` vs `NowTicks`) accompanies every clock bench |
 
@@ -68,7 +68,7 @@ Scope: x64 only. ARM64 is not disassembled and relies on the `Volatile.Write` re
 ## Gate summary
 | Gate | Rule | Fails when |
 |---|---|---|
-| Clock budget | 3x30 means, launch-level CI (above) | mean exceeds the budget |
+| Clock budget | gate-run means (3x30, or 10x30 for 0.2), launch-level CI (above) | mean exceeds the budget |
 | Ring parity | in-run ratio vs Relay `v1.2.0`, `net9.0` | ratio > 1.15 (> 1.05 is WARN) |
 | Allocation | `[MemoryDiagnoser]`; `gate` covers gated ids only, ungated rows are checked by hand (Machine block) | any hot row above 0 B/op |
 | R7 | disasm grep, positive control first | Prim probe shows a full fence, or the control shows none |
