@@ -207,6 +207,8 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
     /// <see cref="TryReserveTail"/>, <see cref="CommitTail"/> and <see cref="Reset"/> touch only managed fields.
     /// Any other slot access (including <see cref="WriteSlot"/>) faults at null + 0
     /// (<see cref="NullReferenceException"/>, mask 0). The invariant is that freed memory is never written.
+    /// On a disposed ring that still holds items, TryConsumeBatch with an empty destination also throws
+    /// NullReferenceException (0.1 returned 0).
     /// Idempotent; no finalizer.
     /// Call only when producer and consumer are stopped; not thread-safe.
     /// </summary>

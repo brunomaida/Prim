@@ -160,6 +160,7 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
     }
 
     /// <summary>Attempts to consume an item. Returns false when the head slot is not yet flagged. Consumer thread only.</summary>
+    /// <remarks>Consumed payload bytes are not zeroed: they stay in native memory until overwritten. Dispose does not clear them.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool TryConsume(out T item)
     {
@@ -183,6 +184,7 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
     /// <see cref="Volatile.Read(ref int)"/> and one <see cref="Volatile.Write(ref int, int)"/> per slot, one
     /// <see cref="Volatile.Write(ref long, long)"/> of the head at the end. Returns the item count written. Consumer thread only.
     /// </summary>
+    /// <remarks>Consumed payload bytes are not zeroed: they stay in native memory until overwritten. Dispose does not clear them.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int TryConsumeBatch(Span<T> dest)
     {

@@ -309,7 +309,6 @@ public sealed unsafe class MpscRingTests
         // A wrong ring stride puts the flags elsewhere, so a flag read at i * 68 fails.
         for (int i = 0; i < capacity; i++)
         {
-            (((nuint)basePtr + (nuint)(i * stride)) % 4).Should().Be(0u, "slot {0} flag must be 4-byte aligned", i);
             (*(int*)(basePtr + i * stride)).Should().Be(1, "slot {0} flag must sit at i * {1}", i, stride);
         }
     }

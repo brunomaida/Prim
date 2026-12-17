@@ -19,14 +19,16 @@ solution: Prim
 
 | Gate | `net9.0` | `net10.0` |
 |---|---|---|
-| Parity, 21 `Prim_*` rows | 20 PASS, 1 WARN, 0 FAIL | record only |
+| Parity, 21 `Prim_*` rows | 19 PASS, 1 WARN, 1 inconclusive, 0 FAIL | record only |
 | Allocation, ring rows | 0 B/op | 0 B/op |
 | R7 fence counts (Prim SPSC / Relay SPSC / Prim MPSC) | 0 / 1 / 0, PASS | 0 / 1 / 0, PASS |
 | Stress (`Category=Stress`) | 2 of 2 passed | 2 of 2 passed |
 
 The WARN is `MpscRingBench` `Prim_RoundTrip_NoContention` at capacity 65536 (ratio 1.12, RatioSD 0.10). The owner accepts or reopens it. It does not block.
 
-The methodology's WARN-only noise rule is not applied to it. That rule needs two full runs and an asm comparison against Relay, and there is one full run per TFM and no `NoContention` listing.
+Treat the capacity-65536 slowdown as one signal, not two: this WARN and the `net9.0` `Batch32` +9.1 % below. The `NoContention` ratio rose on both TFMs. At 0.1 (body not yet looped x1024) it was 0.94 on `net9.0` (7.89 / 8.37 ns) and 1.00 on `net10.0` (7.63 / 7.60 ns); it is now 1.12 and 1.09. `net10.0` `Batch32` at 65536 did not slow down (-8.9 %). The slowdown coincides with [payload-zeroing](#payload-zeroing) Option A, which is reversible. The cause was not investigated.
+
+The methodology's WARN-only noise rule is not applied to it. That rule needs two full runs and an asm comparison against Relay, and there is one full run per TFM and no `NoContention` listing. Under Option A the rule can never fire for an MPSC row: it needs asm identical to Relay except displacements, and Relay zeroes the payload while Prim does not. The rule is not changed here; that is open for the owner or S2.6.
 
 ## Parity
 
@@ -34,7 +36,7 @@ Ratio is the BDN `Ratio` column (Prim / Relay, same process).
 
 | TFM | bench | category | ratio 64 / 1024 / 65536 | allocated | verdict 64 / 1024 / 65536 |
 |---|---|---|---|---|---|
-| `net9.0` | `SpscRingBench` | RoundTrip | 0.97 / 1.04 / 0.82 | - | PASS / PASS / PASS |
+| `net9.0` | `SpscRingBench` | RoundTrip | 0.97 / 1.04 / 0.82 | - | PASS / PASS / inconclusive |
 | `net9.0` | `SpscRingBench` | RoundTrip_Batch32 | 0.70 / 0.73 / 1.00 | - | PASS / PASS / PASS |
 | `net9.0` | `SpscRingBench` | TryConsume_Empty | 1.01 / 1.00 / 1.02 | - | PASS / PASS / PASS |
 | `net9.0` | `SpscRingBench` | TryPublish_Full | 0.98 / 1.01 / 1.00 | - | PASS / PASS / PASS |
@@ -49,7 +51,7 @@ Ratio is the BDN `Ratio` column (Prim / Relay, same process).
 | `net10.0` | `MpscRingBench` | TryConsume_Empty | 0.83 / 0.86 / 0.81 | - | record only |
 | `net10.0` | `MpscRingBench` | TryPublish_Full | 0.99 / 1.04 / 1.03 | - | record only |
 
-`SpscRing` `RoundTrip` at capacity 65536 has a RatioSD of 0.40 on `net9.0` (ratio 0.82) and 0.28 on `net10.0` (ratio 1.11). Read that row with low confidence.
+`SpscRing` `RoundTrip` at capacity 65536 has a RatioSD of 0.40 on `net9.0` (ratio 0.82) and 0.28 on `net10.0` (ratio 1.11). Read that row with low confidence. The `net9.0` result is inconclusive, not a PASS.
 
 ## Record-only rows
 
@@ -120,6 +122,7 @@ The MPSC probe (`TryPublish` + `TryConsume`) measured 6.633 ns and 206 B on `net
 - Checked on `coreclr.dll` 9.0.1926.36724 and 10.0.1326.50504 (linker 14.44). Neither imports `vcruntime140.dll` or any memory-copy function, so the copy routine is linked in.
 - A byte-pattern scan of `.text` finds two runs of non-temporal stores in each DLL, and an `sfence` after each run.
 - Limit of that check: no symbols and no disassembly. It does not prove that those runs belong to memmove, or that every exit path passes through the `sfence`.
+- The `sfence` evidence is Windows x64 only. Linux and ARM64 are carried to Libs S1.8.
 - The Task 9 idea that a test batch above the native threshold would crash the host if the null check were removed does not hold. The dispose test detects the removal through the throwing method name.
 
 ## Second `CopyTo` when `n == first` (deferred minor)
@@ -133,7 +136,7 @@ No code change. The measurements do not justify one.
 
 ## Payload zeroing
 
-`mpsc-payload-zeroing` Option A is applied (owner, 2026-12-16): `TryConsume` and `TryConsumeBatch` no longer zero the payload. A consumed payload stays in native memory until it is overwritten or the ring is disposed. Relay still zeroes, so the Prim parity row does less work.
+`mpsc-payload-zeroing` Option A is applied (owner, 2026-12-16): `TryConsume` and `TryConsumeBatch` no longer zero the payload. A consumed payload stays in native memory until it is overwritten; `Dispose` does not clear it. Relay still zeroes, so the Prim parity row does less work.
 
 ## Bench history
 
