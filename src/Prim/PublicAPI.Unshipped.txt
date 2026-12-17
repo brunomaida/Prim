@@ -1,1 +1,3 @@
 #nullable enable
+Prim.Threading.CpuTopology
+static Prim.Threading.CpuTopology.LogicalCount.get -> int

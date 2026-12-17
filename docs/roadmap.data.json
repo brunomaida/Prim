@@ -20,7 +20,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 55,
+    "progress": 58,
     "docs": [],
     "children": [
       {
@@ -436,7 +436,7 @@
           "perf",
           "scaffold"
         ],
-        "progress": 20,
+        "progress": 32,
         "docs": [],
         "children": [
           {
@@ -559,13 +559,13 @@
             "name": "Threading: CpuTopology and Linux affinity evidence",
             "start": "2026-12-15",
             "end": "2026-12-17",
-            "status": "todo",
-            "statusLabel": "Registered",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "docs",
               "scaffold"
             ],
-            "progress": 0,
+            "progress": 100,
             "docs": [
               {
                 "name": "2026-12-15-libs-framework-v1-design.md)",
@@ -578,6 +578,18 @@
                 "type": "spec",
                 "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
                 "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              },
+              {
+                "name": "feature-261216-0-s2-4-threading-topology.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/feature-261216-0-s2-4-threading-topology.md)",
+                "title": "feature-261216-0-s2-4-threading-topology.md)"
+              },
+              {
+                "name": "2026-12-16-s2-4-linux-affinity-evidence.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-16-s2-4-linux-affinity-evidence.md",
+                "title": "Prim Linux affinity evidence (S2.4)"
               }
             ],
             "reason": "spec § 5.2 CpuTopology shape was unverified against Metron; Linux ThreadAffinity has hosted-run evidence only",
@@ -620,6 +632,12 @@
                 "type": "report",
                 "path": "/docs/reports/2026-12-16-s2-5-ring-residuals.md",
                 "title": "S2.5 ring residuals: parity, R7 and slot addressing"
+              },
+              {
+                "name": "feature-261216-0-s2-5-buffers-residuals.md",
+                "type": "report",
+                "path": "/changelog.d/feature-261216-0-s2-5-buffers-residuals.md",
+                "title": "feature/261216-0-s2-5-buffers-residuals — 2026-12-16"
               }
             ],
             "reason": "0.1 cost map defers MPSC addressing and SPSC batch loops to 0.2; SPSC RoundTrip is noise-bound",
