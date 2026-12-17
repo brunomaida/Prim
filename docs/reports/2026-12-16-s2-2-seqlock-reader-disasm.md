@@ -6,9 +6,7 @@ solution: Prim
 
 # S2.2 proof: `SeqLock` reader has no full fence; SeqLock and FixedString budgets
 
-WriteRound after AggressiveInlining: PENDING
-
-The `WriteRound` rows below were measured before `[MethodImpl(AggressiveInlining)]` was added to `BeginWrite` and `EndWrite`. The controller owns the re-run (both TFMs). The reader code is unchanged by that edit, so the other rows stand.
+The `WriteRound` rows below are the re-run of 2026-12-17 at commit `63cbf6a`, taken after `[MethodImpl(AggressiveInlining)]` was added to `BeginWrite` and `EndWrite`.
 
 Run: BDN 0.15.8, i7-12700, Windows 11 10.0.26300, commit `227dfe1` (`git_dirty: true` in bench history). `net9.0` ran on 2026-12-16, `net10.0` on 2026-12-17.
 Job for budget rows: 3 launches x 30 iterations. Launch CI: each launch mean is one sample, 95 %, t(0.975, df=2) = 4.303 (see [bench methodology](../bench-methodology.md)).
@@ -34,7 +32,7 @@ Stress (`Category=Stress&FullyQualifiedName~SeqLock`, Release): 2 of 2 passed pe
 | `net9.0` | `SeqLockBench` | `PlainRead` | 0.4166 | [0.4000, 0.4328] | 0 B | record |
 | `net9.0` | `SeqLockBench` | `PrimRead` | 0.4398 | [0.4284, 0.4509] | 0 B | PASS |
 | `net9.0` | `SeqLockBench` | `WaveRead` | 9.3633 | [9.1478, 9.5769] | 0 B | record |
-| `net9.0` | `SeqLockBench` | `WriteRound` | 12.7563 | [12.4953, 13.0187] | 0 B | record |
+| `net9.0` | `SeqLockBench` | `WriteRound` | 12.6057 | [11.9545, 13.2503] | 0 B | record |
 | `net9.0` | `FixedStringBench` | `Length16 (Chars=0)` | 1.6010 | [1.4512, 1.7504] | 0 B | PASS |
 | `net9.0` | `FixedStringBench` | `Length32 (Chars=0)` | 1.5878 | [1.5666, 1.6085] | 0 B | record |
 | `net9.0` | `FixedStringBench` | `Equals16 (Chars=0)` | 0.9691 | [0.9392, 1.0004] | 0 B | record |
@@ -47,7 +45,7 @@ Stress (`Category=Stress&FullyQualifiedName~SeqLock`, Release): 2 of 2 passed pe
 | `net10.0` | `SeqLockBench` | `PlainRead` | 0.4234 | [0.4028, 0.4438] | 0 B | record |
 | `net10.0` | `SeqLockBench` | `PrimRead` | 0.4531 | [0.4423, 0.4639] | 0 B | PASS |
 | `net10.0` | `SeqLockBench` | `WaveRead` | 9.6575 | [9.3306, 9.9843] | 0 B | record |
-| `net10.0` | `SeqLockBench` | `WriteRound` | 13.3214 | [12.8866, 13.7549] | 0 B | record |
+| `net10.0` | `SeqLockBench` | `WriteRound` | 12.7386 | [12.6207, 12.8565] | 0 B | record |
 | `net10.0` | `FixedStringBench` | `Length16 (Chars=0)` | 1.7715 | [1.5921, 1.9474] | 0 B | PASS |
 | `net10.0` | `FixedStringBench` | `Length32 (Chars=0)` | 1.7724 | [1.6964, 1.8463] | 0 B | record |
 | `net10.0` | `FixedStringBench` | `Equals16 (Chars=0)` | 1.0110 | [0.6698, 1.3449] | 0 B | record |

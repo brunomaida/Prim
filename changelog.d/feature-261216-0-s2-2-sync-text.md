@@ -17,4 +17,4 @@ adr: none
 
 #### Perf
 
-- Measured (i7-12700, x64, 3x30), `net9.0` / `net10.0`: `PrimRead` 0.44 / 0.45 ns (Wave reader 9.36 / 9.66 ns); `Length16` at most 1.60 / 1.79 ns; 0 B/op; 0 full fences in the reader. `WriteRound` 12.76 / 13.32 ns, measured before the inlining change (re-run pending).
+- Measured (i7-12700, x64, 3x30), `net9.0` / `net10.0`: `PrimRead` 0.44 / 0.45 ns (Wave reader 9.36 / 9.66 ns); `Length16` at most 1.60 / 1.79 ns; 0 B/op; 0 full fences in the reader. `WriteRound` 12.61 / 12.74 ns.

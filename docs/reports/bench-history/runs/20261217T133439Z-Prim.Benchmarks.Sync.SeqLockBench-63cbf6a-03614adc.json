@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-12-17T13:34:39Z",
+  "suite": "Prim.Benchmarks.Sync.SeqLockBench",
+  "tag": "micro",
+  "env_key": "611b0e15",
+  "env": {
+    "cpu": "12th Gen Intel Core i7-12700",
+    "cores": 12,
+    "os": "Windows 11 (10.0.26300.10251)",
+    "runtime": ".NET 10.0.13 (10.0.13, 10.0.1326.50504)",
+    "bdn_version": "0.15.8",
+    "arch": "X64"
+  },
+  "git_sha": "63cbf6a",
+  "git_dirty": true,
+  "source": "ingest",
+  "confidence": "high",
+  "baseline": true,
+  "records": [
+    {
+      "bench_id": "Prim.Benchmarks.Sync.SeqLockBench.WriteRound",
+      "suite": "Prim.Benchmarks.Sync.SeqLockBench",
+      "unit": "ns",
+      "mean": 12.738640788528654,
+      "median": 12.731384485960007,
+      "stddev": 0.31608275462078306,
+      "min": 12.01445609331131,
+      "max": 13.350287079811096,
+      "p95": 13.209907710552216,
+      "p99": 13.209907710552216,
+      "alloc_bytes": 0,
+      "gen0": 0,
+      "gen1": 0,
+      "gen2": 0,
+      "extra": {}
+    }
+  ],
+  "run_id": "03614adcd605fc9e",
+  "methodology_version": ""
+}

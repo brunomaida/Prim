@@ -1,19 +1,36 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-17T12:45:17Z",
+  "generated_utc": "2026-12-17T13:34:39Z",
   "repo": "Prim-s2-2",
   "current_env": {
-    "env_key": "90bb59c2",
+    "env_key": "611b0e15",
     "env": {
-      "bdn_version": "0.15.8",
-      "os": "Windows 11 (10.0.26300.10251)",
-      "cpu": "12th Gen Intel Core i7-12700 2.10GHz",
+      "cpu": "12th Gen Intel Core i7-12700",
       "cores": 12,
-      "runtime": ".NET 10.0.13"
+      "os": "Windows 11 (10.0.26300.10251)",
+      "runtime": ".NET 10.0.13 (10.0.13, 10.0.1326.50504)",
+      "bdn_version": "0.15.8",
+      "arch": "X64"
     }
   },
   "open_regressions": [],
   "gate_candidates": [
+    {
+      "bench_id": "Prim.Benchmarks.Sync.SeqLockBench.WriteRound",
+      "suite": "Prim.Benchmarks.Sync.SeqLockBench",
+      "timestamp_utc": "2026-12-17T13:34:39Z",
+      "pct": -0.04374749009633223,
+      "alloc_flag": false,
+      "significant": false
+    },
+    {
+      "bench_id": "Prim.Benchmarks.Sync.SeqLockBench.WriteRound",
+      "suite": "Prim.Benchmarks.Sync.SeqLockBench",
+      "timestamp_utc": "2026-12-17T13:32:18Z",
+      "pct": -0.011805662679465184,
+      "alloc_flag": false,
+      "significant": false
+    },
     {
       "bench_id": "Prim.Benchmarks.Sync.WaveSeqLockReadDisasm.Read",
       "suite": "Prim.Benchmarks.Sync.WaveSeqLockReadDisasm",
@@ -127,14 +144,6 @@
       "significant": false
     },
     {
-      "bench_id": "Prim.Benchmarks.Sync.SeqLockBench.WriteRound",
-      "suite": "Prim.Benchmarks.Sync.SeqLockBench",
-      "timestamp_utc": "2026-12-17T12:27:31Z",
-      "pct": null,
-      "alloc_flag": false,
-      "significant": false
-    },
-    {
       "bench_id": "Prim.Benchmarks.Sync.WaveSeqLockReadDisasm.Read",
       "suite": "Prim.Benchmarks.Sync.WaveSeqLockReadDisasm",
       "timestamp_utc": "2026-12-16T19:11:52Z",
@@ -240,14 +249,6 @@
     },
     {
       "bench_id": "Prim.Benchmarks.Sync.SeqLockBench.WaveRead",
-      "suite": "Prim.Benchmarks.Sync.SeqLockBench",
-      "timestamp_utc": "2026-12-16T18:56:40Z",
-      "pct": null,
-      "alloc_flag": false,
-      "significant": false
-    },
-    {
-      "bench_id": "Prim.Benchmarks.Sync.SeqLockBench.WriteRound",
       "suite": "Prim.Benchmarks.Sync.SeqLockBench",
       "timestamp_utc": "2026-12-16T18:56:40Z",
       "pct": null,
@@ -1056,6 +1057,102 @@
     }
   ],
   "runs": [
+    {
+      "timestamp_utc": "2026-12-17T13:34:39Z",
+      "suite": "Prim.Benchmarks.Sync.SeqLockBench",
+      "tag": "micro",
+      "env_key": "611b0e15",
+      "env": {
+        "cpu": "12th Gen Intel Core i7-12700",
+        "cores": 12,
+        "os": "Windows 11 (10.0.26300.10251)",
+        "runtime": ".NET 10.0.13 (10.0.13, 10.0.1326.50504)",
+        "bdn_version": "0.15.8",
+        "arch": "X64"
+      },
+      "git_sha": "63cbf6a",
+      "git_dirty": true,
+      "source": "ingest",
+      "confidence": "high",
+      "baseline": true,
+      "records": [
+        {
+          "bench_id": "Prim.Benchmarks.Sync.SeqLockBench.WriteRound",
+          "suite": "Prim.Benchmarks.Sync.SeqLockBench",
+          "unit": "ns",
+          "mean": 12.738640788528654,
+          "median": 12.731384485960007,
+          "stddev": 0.31608275462078306,
+          "min": 12.01445609331131,
+          "max": 13.350287079811096,
+          "p95": 13.209907710552216,
+          "p99": 13.209907710552216,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.04374749009633223,
+            "prev_mean": 13.321419454169,
+            "alloc_flag": false,
+            "significant": false
+          }
+        }
+      ],
+      "run_id": "03614adcd605fc9e",
+      "methodology_version": "",
+      "date": "2026-12-17"
+    },
+    {
+      "timestamp_utc": "2026-12-17T13:32:18Z",
+      "suite": "Prim.Benchmarks.Sync.SeqLockBench",
+      "tag": "micro",
+      "env_key": "596650fb",
+      "env": {
+        "cpu": "12th Gen Intel Core i7-12700",
+        "cores": 12,
+        "os": "Windows 11 (10.0.26300.10251)",
+        "runtime": ".NET 9.0.19 (9.0.19, 9.0.1926.36724)",
+        "bdn_version": "0.15.8",
+        "arch": "X64"
+      },
+      "git_sha": "63cbf6a",
+      "git_dirty": false,
+      "source": "ingest",
+      "confidence": "high",
+      "baseline": true,
+      "records": [
+        {
+          "bench_id": "Prim.Benchmarks.Sync.SeqLockBench.WriteRound",
+          "suite": "Prim.Benchmarks.Sync.SeqLockBench",
+          "unit": "ns",
+          "mean": 12.605741409694447,
+          "median": 12.579888105392456,
+          "stddev": 0.29083742219480935,
+          "min": 12.090560793876648,
+          "max": 13.484810292720795,
+          "p95": 13.094590306282043,
+          "p99": 13.094590306282043,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "noise",
+            "pct": -0.011805662679465184,
+            "prev_mean": 12.756338438322377,
+            "alloc_flag": false,
+            "significant": false
+          }
+        }
+      ],
+      "run_id": "459b0ccfc77c7be7",
+      "methodology_version": "",
+      "date": "2026-12-17"
+    },
     {
       "timestamp_utc": "2026-12-17T12:45:16Z",
       "suite": "Prim.Benchmarks.Sync.WaveSeqLockReadDisasm",

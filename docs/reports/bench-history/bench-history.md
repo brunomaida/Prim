@@ -1,11 +1,23 @@
 # Benchmark History
 
-_generated 2026-12-17T12:45:17Z · env `90bb59c2` · 12th Gen Intel Core i7-12700 2.10GHz · .NET 10.0.13 · 12 cores · BDN 0.15.8_
+_generated 2026-12-17T13:34:39Z · env `611b0e15` · 12th Gen Intel Core i7-12700 · .NET 10.0.13 (10.0.13, 10.0.1326.50504) · 12 cores · BDN 0.15.8_
 
 > Derived file — **do not edit by hand**. Regenerate with `/bench-report ingest`.
 > Interactive view: Atlas Bench tab (`http://127.0.0.1:5190/`), reads `bench-history.json`.
 
 ## 2026-12-17
+
+### Prim.Benchmarks.Sync.SeqLockBench — 13:34:39Z  ·  _micro · env 611b0e15 · 63cbf6a · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Sync.SeqLockBench.WriteRound` | 12.74 ns | 0.32 ns | 13.21 ns | 0 | ≈ -4.4% |
+
+### Prim.Benchmarks.Sync.SeqLockBench — 13:32:18Z  ·  _micro · env 596650fb · 63cbf6a · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Sync.SeqLockBench.WriteRound` | 12.61 ns | 0.29 ns | 13.09 ns | 0 | ≈ -1.2% |
 
 ### Prim.Benchmarks.Sync.WaveSeqLockReadDisasm — 12:45:16Z  ·  _micro · env 90bb59c2 · 227dfe1 · baseline_
 
