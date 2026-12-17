@@ -129,4 +129,17 @@ public sealed class FixedPointTests
 
         actual.Should().Be(expected);
     }
+
+    // Odd-divisor midpoint guard (both paths) and negative-divisor rounding.
+    [Theory]
+    [InlineData(false, 1L, 1L, 3L, 0L)]
+    [InlineData(false, -1L, 1L, 3L, 0L)]
+    [InlineData(true, 1_00000000L, -3_00000000L, FixedPoint.Scale8, -33333333L)]
+    [InlineData(true, 2_00000000L, -3_00000000L, FixedPoint.Scale8, -66666667L)]
+    public void Rounding_OddOrNegativeDivisor_RoundsHalfAwayFromZero(bool divide, long a, long b, long scale, long expected)
+    {
+        long actual = divide ? FixedPoint.Divide(a, b, scale) : FixedPoint.Multiply(a, b, scale);
+
+        actual.Should().Be(expected);
+    }
 }

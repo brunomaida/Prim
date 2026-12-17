@@ -1,4 +1,7 @@
 using System;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using FluentAssertions;
 using Prim.Identity;
 using Prim.Time;
@@ -59,5 +62,35 @@ public sealed class UnidTests
     public void Unid_CompareTo_IsUnsigned()
     {
         new Unid(-1).CompareTo(new Unid(1)).Should().BePositive();
+    }
+
+    [Fact(Timeout = 60_000), Trait("Category", "Stress")]
+    public async Task NewId_FourThreadsAdvancingClock_NoDuplicates()
+    {
+        // Total stays below the 2^22 wrap, so only a lost counter update can repeat an ID.
+        const int Threads = 4;
+        const int PerThread = 1_000_000;
+        const int AdvanceEvery = 100_000;
+        var clock = new ManualClock();
+        clock.SetUtcNanos(1_800_000_000_000_000_000);
+        var ids = new long[Threads * PerThread];
+        using var start = new Barrier(Threads);
+
+        var workers = Enumerable.Range(0, Threads).Select(t => Task.Factory.StartNew(() =>
+        {
+            start.SignalAndWait();
+            for (int i = 0; i < PerThread; i++)
+            {
+                if (t == 0 && i % AdvanceEvery == 0) clock.Advance(HfClock.Frequency / 1_000);
+                ids[t * PerThread + i] = Unid.NewId(clock).Raw;
+            }
+        }, TaskCreationOptions.LongRunning)).ToArray();
+        await Task.WhenAll(workers);
+
+        Array.Sort(ids);
+        int duplicates = 0;
+        for (int i = 1; i < ids.Length; i++)
+            if (ids[i] == ids[i - 1]) duplicates++;
+        duplicates.Should().Be(0);
     }
 }
