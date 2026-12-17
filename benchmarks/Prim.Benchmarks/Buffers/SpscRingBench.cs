@@ -81,20 +81,32 @@ public class SpscRingBench
         return hits;
     }
 
-    /// <summary>Publish then consume on the same thread; the ring never accumulates.</summary>
-    [Benchmark(Baseline = true), BenchmarkCategory("RoundTrip")]
-    public bool Relay_RoundTrip()
+    /// <summary>Publish then consume on the same thread; the ring never accumulates. Looped: ~1 ns per op.</summary>
+    [Benchmark(Baseline = true, OperationsPerInvoke = SubNsOps), BenchmarkCategory("RoundTrip")]
+    public int Relay_RoundTrip()
     {
-        _relayRing.TryPublish(in _item);
-        return _relayRing.TryConsume(out _);
+        var ring = _relayRing;
+        int hits = 0;
+        for (int i = 0; i < SubNsOps; i++)
+        {
+            ring.TryPublish(in _item);
+            if (ring.TryConsume(out _)) hits++;
+        }
+        return hits;
     }
 
-    /// <summary>Publish then consume on the same thread; the ring never accumulates.</summary>
-    [Benchmark, BenchmarkCategory("RoundTrip")]
-    public bool Prim_RoundTrip()
+    /// <summary>Publish then consume on the same thread; the ring never accumulates. Looped: ~1 ns per op.</summary>
+    [Benchmark(OperationsPerInvoke = SubNsOps), BenchmarkCategory("RoundTrip")]
+    public int Prim_RoundTrip()
     {
-        _primRing.TryPublish(in _item);
-        return _primRing.TryConsume(out _);
+        var ring = _primRing;
+        int hits = 0;
+        for (int i = 0; i < SubNsOps; i++)
+        {
+            ring.TryPublish(in _item);
+            if (ring.TryConsume(out _)) hits++;
+        }
+        return hits;
     }
 
     /// <summary>Failed publish on a full ring: Volatile.Read(head) + early exit. Looped: sub-ns per op.</summary>

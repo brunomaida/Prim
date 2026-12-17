@@ -1,9 +1,40 @@
 # Benchmark History
 
-_generated 2026-12-17T13:05:15Z · env `611b0e15` · 12th Gen Intel Core i7-12700 · .NET 10.0.13 (10.0.13, 10.0.1326.50504) · 12 cores · BDN 0.15.8_
+_generated 2026-12-17T13:35:41Z · env `611b0e15` · 12th Gen Intel Core i7-12700 · .NET 10.0.13 (10.0.13, 10.0.1326.50504) · 12 cores · BDN 0.15.8_
 
 > Derived file — **do not edit by hand**. Regenerate with `/bench-report ingest`.
 > Interactive view: Atlas Bench tab (`http://127.0.0.1:5190/`), reads `bench-history.json`.
+
+## ⚠ Open regressions
+
+| benchId | suite | since | Δ |
+|---|---|---|---|
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 64)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +127.1% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 64)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +94.3% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 1024)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +12.6% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 1024)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +32.4% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 65536)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +197.9% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 65536)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +191.2% |
+| `Prim.Benchmarks.Buffers.RelaySpscBatchDisasm.PublishBatch32` | Prim.Benchmarks.Buffers.RelaySpscBatchDisasm | 2026-12-16 | +6.9% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.PrimOnly_RoundTrip_Batch32(Capacity: 65536)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +5.5% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 64)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +42.3% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 64)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +14.2% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 1024)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +25.6% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 1024)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +20.9% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 65536)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +9.4% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 65536)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +18.8% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryPublish_Full(Capacity: 1024)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +5.6% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 1024)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +9.2% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 65536)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +7.7% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 64)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +41.2% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 64)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +62.4% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 1024)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +19.0% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 1024)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +38.1% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 65536)` | Prim.Benchmarks.Buffers.SpscRingBench | 2026-12-16 | +135.7% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 64)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +13.7% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 64)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +12.9% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 1024)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +9.9% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 65536)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +27.9% |
 
 ## 2026-12-17
 
@@ -40,6 +71,166 @@ _generated 2026-12-17T13:05:15Z · env `611b0e15` · 12th Gen Intel Core i7-1270
 | `Prim.Benchmarks.Identity.UnidBench.NewId_ManualClock` | 6.84 ns | 0.26 ns | 7.17 ns | 0 | new |
 
 ## 2026-12-16
+
+### Prim.Benchmarks.Buffers.SpscRingBench — 18:42:58Z  ·  _comparison · env 611b0e15 · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 64)` | 2.10 ns | 0.03 ns | 2.15 ns | 0 | ▲ +127.1% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 64)` | 1.34 ns | 0.02 ns | 1.37 ns | 0 | ▲ +94.3% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 1024)` | 1.47 ns | 0.02 ns | 1.51 ns | 0 | ▲ +12.6% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 1024)` | 1.49 ns | 0.04 ns | 1.57 ns | 0 | ▲ +32.4% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 65536)` | 3.44 ns | 0.63 ns | 4.41 ns | 0 | ▲ +197.9% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 65536)` | 3.66 ns | 0.43 ns | 4.36 ns | 0 | ▲ +191.2% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip_Batch32(Capacity: 64)` | 35.22 ns | 0.62 ns | 36.15 ns | 0 | ≈ -4.1% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 64)` | 27.54 ns | 0.54 ns | 28.35 ns | 0 | ▼ -21.7% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip_Batch32(Capacity: 1024)` | 47.87 ns | 0.83 ns | 49.22 ns | 0 | ≈ +1.5% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 1024)` | 39.69 ns | 1.19 ns | 41.73 ns | 0 | ≈ +1.4% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip_Batch32(Capacity: 65536)` | 71.20 ns | 0.92 ns | 72.48 ns | 0 | ≈ -0.9% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 65536)` | 58.67 ns | 0.95 ns | 60.31 ns | 0 | ≈ +1.7% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryConsume_Empty(Capacity: 64)` | 0.33 ns | 0.00 ns | 0.33 ns | 0 | ≈ -4.3% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 64)` | 0.33 ns | 0.00 ns | 0.33 ns | 0 | ≈ -4.6% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryConsume_Empty(Capacity: 1024)` | 0.33 ns | 0.00 ns | 0.34 ns | 0 | ≈ -3.8% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 1024)` | 0.34 ns | 0.01 ns | 0.35 ns | 0 | ≈ -3.6% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryConsume_Empty(Capacity: 65536)` | 0.35 ns | 0.01 ns | 0.36 ns | 0 | ≈ +1.7% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 65536)` | 0.34 ns | 0.01 ns | 0.35 ns | 0 | ≈ +0.1% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryPublish_Full(Capacity: 64)` | 0.42 ns | 0.01 ns | 0.45 ns | 0 | ≈ +3.3% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 64)` | 0.40 ns | 0.01 ns | 0.41 ns | 0 | ≈ -2.1% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryPublish_Full(Capacity: 1024)` | 0.41 ns | 0.00 ns | 0.41 ns | 0 | ≈ -2.4% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 1024)` | 0.40 ns | 0.01 ns | 0.42 ns | 0 | ≈ -3.6% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryPublish_Full(Capacity: 65536)` | 0.40 ns | 0.01 ns | 0.41 ns | 0 | ≈ -1.3% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 65536)` | 0.40 ns | 0.00 ns | 0.41 ns | 0 | ≈ +0.3% |
+
+### Prim.Benchmarks.Buffers.RelaySpscBatchDisasm — 18:31:59Z  ·  _comparison · env 611b0e15 · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.RelaySpscBatchDisasm.PublishBatch32` | 57.74 ns | 1.09 ns | 59.76 ns | — | ▲ +6.9% |
+
+### Prim.Benchmarks.Buffers.PrimSpscBatchDisasm — 18:31:34Z  ·  _comparison · env 611b0e15 · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.PrimSpscBatchDisasm.PublishBatch32` | 38.25 ns | 2.06 ns | 41.83 ns | — | ≈ +4.9% |
+
+### Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm — 18:30:29Z  ·  _comparison · env 611b0e15 · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm.PublishConsume` | 6.59 ns | 0.04 ns | 6.64 ns | — | new |
+
+### Prim.Benchmarks.Buffers.MpscRingContendedBench — 18:30:12Z  ·  _comparison · env 611b0e15 · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.MpscRingContendedBench.Drain(Producers: 2)` | 38.04 ns | 0.69 ns | 38.63 ns | 0 | new |
+| `Prim.Benchmarks.Buffers.MpscRingContendedBench.Drain(Producers: 4)` | 37.42 ns | 0.50 ns | 38.12 ns | 0 | new |
+
+### Prim.Benchmarks.Buffers.MpscRingBench — 18:29:30Z  ·  _comparison · env 611b0e15 · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.MpscRingBench.PrimOnly_RoundTrip_Batch32(Capacity: 64)` | 51.00 ns | 1.01 ns | 52.89 ns | 0 | ▼ -70.6% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.PrimOnly_RoundTrip_Batch32(Capacity: 1024)` | 87.44 ns | 1.32 ns | 89.18 ns | 0 | ▼ -22.1% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.PrimOnly_RoundTrip_Batch32(Capacity: 65536)` | 142.13 ns | 2.04 ns | 145.14 ns | 0 | ▲ +5.5% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 64)` | 8.82 ns | 0.07 ns | 8.91 ns | 0 | ▲ +42.3% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 64)` | 7.17 ns | 0.02 ns | 7.19 ns | 0 | ▲ +14.2% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 1024)` | 8.30 ns | 0.14 ns | 8.51 ns | 0 | ▲ +25.6% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 1024)` | 7.82 ns | 0.26 ns | 8.20 ns | 0 | ▲ +20.9% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 65536)` | 8.32 ns | 0.29 ns | 8.78 ns | 0 | ▲ +9.4% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 65536)` | 9.07 ns | 0.21 ns | 9.43 ns | 0 | ▲ +18.8% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryConsume_Empty(Capacity: 64)` | 0.44 ns | 0.01 ns | 0.45 ns | 0 | ≈ +1.2% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 64)` | 0.36 ns | 0.00 ns | 0.37 ns | 0 | ▼ -16.0% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryConsume_Empty(Capacity: 1024)` | 0.45 ns | 0.01 ns | 0.46 ns | 0 | ≈ +4.7% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 1024)` | 0.38 ns | 0.01 ns | 0.41 ns | 0 | ▼ -10.9% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryConsume_Empty(Capacity: 65536)` | 0.45 ns | 0.01 ns | 0.47 ns | 0 | ≈ +1.1% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 65536)` | 0.36 ns | 0.01 ns | 0.37 ns | 0 | ▼ -21.1% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryPublish_Full(Capacity: 64)` | 0.40 ns | 0.01 ns | 0.41 ns | 0 | ≈ +2.7% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 64)` | 0.40 ns | 0.01 ns | 0.42 ns | 0 | ≈ +3.1% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryPublish_Full(Capacity: 1024)` | 0.41 ns | 0.01 ns | 0.42 ns | 0 | ▲ +5.6% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 1024)` | 0.43 ns | 0.01 ns | 0.45 ns | 0 | ▲ +9.2% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryPublish_Full(Capacity: 65536)` | 0.41 ns | 0.00 ns | 0.41 ns | 0 | ≈ +4.0% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 65536)` | 0.42 ns | 0.00 ns | 0.42 ns | 0 | ▲ +7.7% |
+
+### Prim.Benchmarks.Buffers.SpscRingBench — 18:20:09Z  ·  _comparison · env 596650fb · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 64)` | 1.33 ns | 0.02 ns | 1.37 ns | 0 | ▲ +41.2% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 64)` | 1.28 ns | 0.01 ns | 1.29 ns | 0 | ▲ +62.4% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 1024)` | 1.38 ns | 0.01 ns | 1.40 ns | 0 | ▲ +19.0% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 1024)` | 1.44 ns | 0.04 ns | 1.51 ns | 0 | ▲ +38.1% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip(Capacity: 65536)` | 4.01 ns | 0.92 ns | 5.44 ns | 0 | ▲ +135.7% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip(Capacity: 65536)` | 3.06 ns | 1.11 ns | 4.86 ns | 0 | ≈ +80.9% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip_Batch32(Capacity: 64)` | 41.14 ns | 0.10 ns | 41.30 ns | 0 | ≈ -2.4% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 64)` | 28.94 ns | 0.19 ns | 29.22 ns | 0 | ▼ -25.5% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip_Batch32(Capacity: 1024)` | 53.38 ns | 0.99 ns | 55.66 ns | 0 | ≈ -5.0% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 1024)` | 38.94 ns | 0.53 ns | 39.78 ns | 0 | ▼ -21.9% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_RoundTrip_Batch32(Capacity: 65536)` | 60.41 ns | 0.45 ns | 61.11 ns | 0 | ≈ -5.2% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip_Batch32(Capacity: 65536)` | 60.42 ns | 0.80 ns | 61.56 ns | 0 | ▼ -7.6% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryConsume_Empty(Capacity: 64)` | 0.33 ns | 0.01 ns | 0.35 ns | 0 | ≈ -0.7% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 64)` | 0.34 ns | 0.01 ns | 0.34 ns | 0 | ≈ +0.7% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryConsume_Empty(Capacity: 1024)` | 0.33 ns | 0.00 ns | 0.33 ns | 0 | ≈ -2.1% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 1024)` | 0.33 ns | 0.00 ns | 0.34 ns | 0 | ≈ -2.8% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryConsume_Empty(Capacity: 65536)` | 0.33 ns | 0.00 ns | 0.33 ns | 0 | ≈ -1.4% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryConsume_Empty(Capacity: 65536)` | 0.34 ns | 0.01 ns | 0.34 ns | 0 | ≈ +1.2% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryPublish_Full(Capacity: 64)` | 0.40 ns | 0.01 ns | 0.42 ns | 0 | ≈ -0.4% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 64)` | 0.39 ns | 0.00 ns | 0.39 ns | 0 | ≈ -3.9% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryPublish_Full(Capacity: 1024)` | 0.39 ns | 0.01 ns | 0.40 ns | 0 | ≈ -2.9% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 1024)` | 0.39 ns | 0.01 ns | 0.40 ns | 0 | ≈ +0.3% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Relay_TryPublish_Full(Capacity: 65536)` | 0.38 ns | 0.00 ns | 0.38 ns | 0 | ≈ -3.3% |
+| `Prim.Benchmarks.Buffers.SpscRingBench.Prim_TryPublish_Full(Capacity: 65536)` | 0.38 ns | 0.00 ns | 0.39 ns | 0 | ≈ -3.2% |
+
+### Prim.Benchmarks.Buffers.RelaySpscBatchDisasm — 18:09:10Z  ·  _comparison · env 596650fb · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.RelaySpscBatchDisasm.PublishBatch32` | 50.54 ns | 1.70 ns | 52.70 ns | — | ≈ +1.5% |
+
+### Prim.Benchmarks.Buffers.PrimSpscBatchDisasm — 18:08:29Z  ·  _comparison · env 596650fb · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.PrimSpscBatchDisasm.PublishBatch32` | 38.65 ns | 0.46 ns | 39.27 ns | — | ▼ -28.4% |
+
+### Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm — 18:08:12Z  ·  _comparison · env 596650fb · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.PrimMpscRoundTripDisasm.PublishConsume` | 6.63 ns | 0.05 ns | 6.73 ns | — | new |
+
+### Prim.Benchmarks.Buffers.MpscRingContendedBench — 18:07:56Z  ·  _comparison · env 596650fb · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.MpscRingContendedBench.Drain(Producers: 2)` | 36.45 ns | 0.59 ns | 37.39 ns | 0 | new |
+| `Prim.Benchmarks.Buffers.MpscRingContendedBench.Drain(Producers: 4)` | 35.30 ns | 0.50 ns | 36.09 ns | 0 | new |
+
+### Prim.Benchmarks.Buffers.MpscRingBench — 18:07:09Z  ·  _comparison · env 596650fb · 1ae2fbf · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Buffers.MpscRingBench.PrimOnly_RoundTrip_Batch32(Capacity: 64)` | 53.22 ns | 2.14 ns | 56.61 ns | 0 | ▼ -35.5% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.PrimOnly_RoundTrip_Batch32(Capacity: 1024)` | 89.17 ns | 1.66 ns | 92.01 ns | 0 | ▼ -14.0% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.PrimOnly_RoundTrip_Batch32(Capacity: 65536)` | 138.86 ns | 5.68 ns | 144.85 ns | 0 | ≈ +6.0% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 64)` | 7.41 ns | 0.03 ns | 7.45 ns | 0 | ▲ +13.7% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 64)` | 7.19 ns | 0.04 ns | 7.25 ns | 0 | ▲ +12.9% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 1024)` | 7.71 ns | 0.08 ns | 7.82 ns | 0 | ▲ +9.9% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 1024)` | 7.28 ns | 0.03 ns | 7.33 ns | 0 | ≈ +4.8% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 65536)` | 9.07 ns | 0.73 ns | 10.31 ns | 0 | ≈ +8.3% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 65536)` | 10.09 ns | 0.46 ns | 10.75 ns | 0 | ▲ +27.9% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryConsume_Empty(Capacity: 64)` | 0.43 ns | 0.00 ns | 0.43 ns | 0 | ≈ -1.3% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 64)` | 0.36 ns | 0.00 ns | 0.36 ns | 0 | ▼ -19.9% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryConsume_Empty(Capacity: 1024)` | 0.43 ns | 0.00 ns | 0.43 ns | 0 | ≈ -2.0% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 1024)` | 0.36 ns | 0.00 ns | 0.36 ns | 0 | ▼ -21.2% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryConsume_Empty(Capacity: 65536)` | 0.43 ns | 0.00 ns | 0.44 ns | 0 | ≈ +0.4% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryConsume_Empty(Capacity: 65536)` | 0.36 ns | 0.00 ns | 0.36 ns | 0 | ▼ -16.5% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryPublish_Full(Capacity: 64)` | 0.39 ns | 0.00 ns | 0.40 ns | 0 | ≈ -2.2% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 64)` | 0.39 ns | 0.00 ns | 0.40 ns | 0 | ≈ -2.3% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryPublish_Full(Capacity: 1024)` | 0.40 ns | 0.00 ns | 0.40 ns | 0 | ≈ +2.1% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 1024)` | 0.39 ns | 0.00 ns | 0.40 ns | 0 | ≈ +1.1% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Relay_TryPublish_Full(Capacity: 65536)` | 0.39 ns | 0.00 ns | 0.39 ns | 0 | ≈ +1.3% |
+| `Prim.Benchmarks.Buffers.MpscRingBench.Prim_TryPublish_Full(Capacity: 65536)` | 0.39 ns | 0.01 ns | 0.40 ns | 0 | ≈ -1.2% |
 
 ### Prim.Benchmarks.Buffers.SpscRingBench — 00:28:41Z  ·  _comparison · env 611b0e15 · 61fc658 · baseline_
 

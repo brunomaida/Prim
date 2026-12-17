@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using System.Runtime.InteropServices;
 using FluentAssertions;
 using Prim.Buffers;
@@ -157,7 +156,7 @@ public sealed unsafe class MpscRingTests
     }
 
     [Fact]
-    public void MpscRing_TryConsume_ZeroesSlotForReuse()
+    public void MpscRing_TryConsume_SlotReuse_DeliversCorrectValues()
     {
         using var ring = new MpscRing<long>(2);
 
@@ -291,17 +290,27 @@ public sealed unsafe class MpscRingTests
     }
 
     [Fact]
-    public void MpscRing_ByteRing_EveryFlagIs4Aligned()
+    public void MpscRing_SlotOffsets_FlagAtZero_ValueAt64()
+    {
+        AssertSlotOffsets<long>(72, 0x1122334455667788L, 0x0102030405060708L);
+        AssertSlotOffsets<Entry64>(128, new Entry64 { A = 11, B = 22 }, new Entry64 { A = 33, B = 44 });
+    }
+
+    [Fact]
+    public void MpscRing_ByteRing_FlagsSitAtStride68()
     {
         const int capacity = 64;
+        const int stride = 68;                 // byte stride; MpscRing_Footprint_IsCapacityTimesStride pins it
         using var ring = new MpscRing<byte>(capacity);
-        var flags = BindingFlags.Instance | BindingFlags.NonPublic;
-        nuint basePtr = (nuint)Pointer.Unbox(typeof(MpscRing<byte>).GetField("_basePtr", flags)!.GetValue(ring)!);
-        int stride = (int)typeof(MpscRing<byte>).GetField("_stride", flags)!.GetValue(ring)!;
-
-        stride.Should().Be(68);
         for (int i = 0; i < capacity; i++)
-            ((basePtr + (nuint)(i * stride)) % 4).Should().Be(0u, "slot {0} flag must be 4-byte aligned", i);
+            ring.TryPublish((byte)0xFF).Should().BeTrue();
+        byte* basePtr = ring.BasePtrForTests;
+
+        // A wrong ring stride puts the flags elsewhere, so a flag read at i * 68 fails.
+        for (int i = 0; i < capacity; i++)
+        {
+            (*(int*)(basePtr + i * stride)).Should().Be(1, "slot {0} flag must sit at i * {1}", i, stride);
+        }
     }
 
     [StructLayout(LayoutKind.Sequential, Pack = 1, Size = 3)]
@@ -310,6 +319,20 @@ public sealed unsafe class MpscRingTests
         public byte A;
         public byte B;
         public byte C;
+    }
+
+    private static void AssertSlotOffsets<T>(int stride, T first, T second) where T : unmanaged
+    {
+        using var ring = new MpscRing<T>(4);
+        ring.TryPublish(first).Should().BeTrue();
+        ring.TryPublish(second).Should().BeTrue();
+        byte* basePtr = ring.BasePtrForTests;
+
+        (*(int*)basePtr).Should().Be(1);
+        (*(T*)(basePtr + 64)).Should().Be(first);
+        (*(int*)(basePtr + stride)).Should().Be(1);
+        (*(T*)(basePtr + stride + 64)).Should().Be(second);
+        (*(int*)(basePtr + 2 * stride)).Should().Be(0);
     }
 
     private static void AssertFootprint<T>(int capacity, int stride) where T : unmanaged
