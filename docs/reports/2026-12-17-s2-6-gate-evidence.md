@@ -8,7 +8,8 @@ solution: Prim
 
 | Item | Value |
 |---|---|
-| Code measured | `b9e277e` (rows carried from earlier leaves name their own SHA) |
+| Code measured | `b9e277e`: endurance, clock, `SpscRing`, SpinWaiter, zeroing A/B. `MpscRing` parity: `03c19b5` (`net9.0`), `4a0d257` (`net10.0`), with zeroing restored by `ecec32e`. Carried rows name their own SHA |
+| Commit gate | 252/252 per TFM |
 | Host | Intel Core i7-12700 (12 physical / 20 logical), Windows 11 10.0.26300.10251 |
 | Runtimes | `net9.0` = 9.0.19, `net10.0` = 10.0.13, X64 RyuJIT x86-64-v3, SDK 10.0.402, BDN 0.15.8 |
 | Env keys | `596650fb` (`net9.0`), `611b0e15` (`net10.0`), the same as 0.1 |
@@ -16,35 +17,50 @@ solution: Prim
 
 ## Summary
 
-**Read first: the zeroing A/B contradicts the premise for dropping payload zeroing.** At capacity 65536, pinned, the arm that zeroes is faster than the shipped arm that does not. This is an open owner decision ([A/B](#payload-zeroing-ab)).
+**Read first: the gate is OPEN, not passed.** No gate fails on a blocking tier. One thing has no result and blocks `pack`: the `net9.0` clock (both budgets and the `NowTicks` by-hand drift, no quiet-host run).
+
+MPSC payload zeroing was restored after the [A/B](#payload-zeroing-ab) (owner, 2026-12-17).
 
 | Gate | `net9.0` | `net10.0` |
 |---|---|---|
 | Endurance, 60 min | PASS | PASS |
-| `UtcNanos` <= `NowTicks` + 2 ns | INCONCLUSIVE (no quiet-host run) | PASS-with-noise |
-| `NowTicks` <= 1.05 x `Stopwatch` | INCONCLUSIVE (no quiet-host run) | PASS (0.996) |
-| Ring parity vs Relay, 21 rows | **FAIL** (20 PASS, 0 WARN, 1 FAIL) | record only |
-| Drift CLI (`gate`, rc=2) | **FAIL**, 2 breaches, plus `NowTicks` by hand (host) | **FAIL**, 1 breach |
+| `UtcNanos` <= `NowTicks` + 2 ns | **INCONCLUSIVE** (no quiet-host run) | PASS-with-noise |
+| `NowTicks` <= 1.05 x `Stopwatch` | **INCONCLUSIVE** (no quiet-host run) | PASS (0.996) |
+| Ring parity vs Relay, 21 rows | WARN (20 PASS, 1 WARN-only by the Noise rule, ratio 1.275) | record only |
+| Drift CLI (`gate`, exit 0; ring suites excluded) | **OPEN**: `NowTicks` by hand +21.5 % | exit 0; clock rows PASS |
 | Allocation, rows with `MemoryDiagnoser` | PASS, 0 B/op | PASS, 0 B/op |
 | `SeqLock` read <= 2 ns (carried, S2.2) | PASS (0.440 ns) | PASS (0.453 ns) |
 | `FixedString16.Length` <= 3 ns (carried, S2.2) | PASS (max 1.601 ns) | PASS (max 1.789 ns) |
-| R7 fences (carried, S2.2 and S2.5) | PASS | PASS |
+| R7 fences: `SeqLock`, SPSC (carried, S2.2 and S2.5) | PASS | PASS |
+| R7 fences: MPSC probe after the zeroing restore (`474b0a4`) | PASS (Prim 0, control 1) | PASS (Prim 0, control 1) |
 | `metron coverage` | N/A | N/A |
-| **Overall** | **FAIL** | **FAIL** |
+| **Overall** | **OPEN** | **OPEN** |
 
-Carried, not re-run for this report:
+Carried or reported, not re-run for this report:
 - `SeqLock` and `FixedString`: measured at `227dfe1` ([S2.2](2026-12-16-s2-2-seqlock-reader-disasm.md)). Since then `src/Prim/Sync` and `src/Prim/Text` gained comments and `AggressiveInlining` on the two writer methods.
-- R7: `SeqLock` from S2.2, rings from S2.5 (`1ae2fbf`; ring code differs only in XML docs since).
-- Commit gate 248/248 and `Architecture` 19/19 per TFM: from the Task 12 run on this branch (the Endurance test has one assert moved after these runs). `Category=Stress` was last run in S2.5.
+- R7: `SeqLock` from S2.2. SPSC from S2.5 (`1ae2fbf`; `SpscRing` differs only in XML docs since). MPSC re-run after the zeroing restore: `lock or dword|mfence` count 0 in `PrimMpscRoundTripDisasm`, 1 in the positive control `RelaySpscBatchDisasm`.
+- After the zeroing restore, controller runs on 2026-12-17: commit gate 252/252 (248 plus 4 zeroing tests), `Category=Architecture` 19/19 and `Category=Stress` 5/5, per TFM.
 
-## Open decisions
+## Decisions and open items
 
-1. **MPSC payload zeroing.** Keep Option A (no zeroing, shipped) or restore zeroing. The [A/B](#payload-zeroing-ab) shows no gain above noise from dropping it at any capacity, and a loss at 65536 in the pinned config. Unpinned full runs of the shipped code give 1.12 (S2.5, BDN column, WARN) and 0.995 (this run) on that row.
-2. **`net9.0` `SpscRing` `RoundTrip` 64 parity FAIL** (ratio 1.275). Accept, or reopen with a `RoundTrip` disassembly against Relay, the missing Noise rule condition. Its "swings above 1.05 between two full runs" is read here as one run above and one below (0.97, 1.28); if it means both runs above, that condition is not met either.
-3. **Drift gate on noise-bound rows.** The CLI compares absolute ns between two runs with `noiseSigma` 0. Between `1ae2fbf` and `b9e277e`, 8 of 42 frozen Relay ring rows moved more than 15 % (7 on `net9.0`, 1 on `net10.0`; 6 of the 8 upward). Options: keep as is; add a noise band; leave sub-2 ns rows out of `gateBenchIds`; or gate ring rows on the in-run Relay ratio only.
-4. **Ratio definition.** The methodology says Prim mean / Relay mean; S2.5 used the BDN `Ratio` column. They disagree on one tier: `net9.0` `MpscRing` `TryPublish_Full` 65536 is 1.046 (PASS) by means and 1.07 (WARN, RatioSD 0.21) by BDN. This report uses means.
-5. **`net10.0` `UtcNanos` PASS-with-noise.** A persistent PASS-with-noise goes to Libs S1.8 as an owner item (plan Step 2b).
-6. **Noise rule and MPSC rows.** Under zeroing Option A the rule can never apply to an `MpscRing` row (methodology). This follows decision 1.
+Decided by the owner, 2026-12-17:
+
+| Topic | Decision | Commit |
+|---|---|---|
+| MPSC payload zeroing | Restored on consume (reverses Option A) | `ecec32e`; tests `8fcb0c2` |
+| Ring rows in the drift gate | Ring suites leave the CLI gate; in-run Prim/Relay ratio only. Spec § 5.5 amendment pending at Libs S1.5 | `03c19b5` |
+| `net9.0` `SpscRing` `RoundTrip` 64 | Compare the asm. Done: identical except displacements, so the row is WARN-only ([asm](#spscring-roundtrip-disassembly)) | none |
+| `net9.0` clock re-run | Only when the owner says the machine is free | none |
+
+With zeroing back, the Noise rule can apply to `MpscRing` rows again ([methodology](../bench-methodology.md)).
+
+Still open:
+1. **Blocks `pack`:** both `net9.0` clock gates, and the `net9.0` `NowTicks` drift by hand against `22c06c4`.
+2. Contended MPSC with zeroing: no difference in a controlled A/B ([contended A/B](#contended-ab)).
+3. The `net9.0` `PrimMpscRoundTripDisasm.PublishConsume` probe reads 10.19 ns against 6.64 ns at `1ae2fbf` (`net10.0`: 6.97 against 6.59). Record-only, single uncontrolled run; the `net9.0` `RoundTrip_NoContention` bench with zeroing reads 7.7 to 8.3 ns.
+4. Unpinned `Batch32` with zeroing reads slower than both runs without it at `net9.0` 1024 (+8 to 9 %), `net10.0` 64 (+9 to 10 %) and `net10.0` 65536 (+10 to 12 %, noisy), and faster at `net9.0` 65536 ([comparison](#unpinned-runs-with-and-without-zeroing)). Record-only and not controlled. The pinned `net9.0` A/B showed a tie at 1024.
+5. `net10.0` `UtcNanos` PASS-with-noise: an owner item for Libs S1.8 (plan Step 2b).
+6. Ratio definition: the methodology says Prim mean / Relay mean; S2.5 used the BDN `Ratio` column. No tier differs in the current `net9.0` table. This report uses means.
 
 ## Endurance
 
@@ -133,11 +149,11 @@ for t, d in [('net9.0', 'net9.0-hfclock'), ('net9.0 re-run', 'net9.0-hfclock-rer
 
 ## Ring parity
 
-Job: `DefaultJob`, one run per TFM, no affinity pin. Ratio = Prim mean / Relay mean; BDN `Ratio` (RatioSD) beside it. Gate on `net9.0`: <= 1.05 PASS, <= 1.15 WARN, above FAIL.
+Job: `DefaultJob`, one run per TFM, no affinity pin. `SpscRing` rows: `b9e277e`. `MpscRing` rows: the runs with zeroing restored. Ratio = Prim mean / Relay mean; BDN `Ratio` (RatioSD) beside it. Gate on `net9.0`: <= 1.05 PASS, <= 1.15 WARN, above FAIL.
 
 | row | capacity | `net9.0` Prim ns | `net9.0` Relay ns | `net9.0` ratio | `net9.0` BDN (SD) | `net9.0` verdict | `net10.0` ratio | `net10.0` BDN (SD) |
 |---|---|---|---|---|---|---|---|---|
-| `SpscRing` `RoundTrip` | 64 | 1.842 | 1.444 | 1.275 | 1.28 (0.12) | **FAIL** | 1.211 | 1.21 (0.02) |
+| `SpscRing` `RoundTrip` | 64 | 1.842 | 1.444 | 1.275 | 1.28 (0.12) | WARN-only | 1.211 | 1.21 (0.02) |
 | `SpscRing` `RoundTrip` | 1024 | 1.632 | 1.556 | 1.049 | 1.05 (0.04) | PASS | 1.023 | 1.02 (0.02) |
 | `SpscRing` `RoundTrip` | 65536 | 1.835 | 1.781 | 1.030 | 1.03 (0.02) | PASS | 0.934 | 1.02 (0.51) |
 | `SpscRing` `RoundTrip_Batch32` | 64 | 31.61 | 70.87 | 0.446 | 0.45 (0.01) | PASS | 0.786 | 0.79 (0.02) |
@@ -149,29 +165,122 @@ Job: `DefaultJob`, one run per TFM, no affinity pin. Ratio = Prim mean / Relay m
 | `SpscRing` `TryPublish_Full` | 64 | 0.407 | 0.419 | 0.971 | 0.97 (0.03) | PASS | 0.999 | 1.00 (0.02) |
 | `SpscRing` `TryPublish_Full` | 1024 | 0.427 | 0.419 | 1.020 | 1.02 (0.02) | PASS | 0.996 | 1.00 (0.02) |
 | `SpscRing` `TryPublish_Full` | 65536 | 0.408 | 0.447 | 0.913 | 0.92 (0.07) | PASS | 1.016 | 1.02 (0.02) |
-| `MpscRing` `RoundTrip_NoContention` | 64 | 7.469 | 7.988 | 0.935 | 0.94 (0.02) | PASS | 0.946 | 0.95 (0.02) |
-| `MpscRing` `RoundTrip_NoContention` | 1024 | 7.676 | 8.435 | 0.910 | 0.91 (0.02) | PASS | 0.976 | 0.98 (0.04) |
-| `MpscRing` `RoundTrip_NoContention` | 65536 | 8.900 | 8.944 | 0.995 | 1.00 (0.02) | PASS | 0.986 | 0.99 (0.08) |
-| `MpscRing` `TryConsume_Empty` | 64 | 0.370 | 0.446 | 0.830 | 0.83 (0.02) | PASS | 0.825 | 0.83 (0.01) |
-| `MpscRing` `TryConsume_Empty` | 1024 | 0.357 | 0.454 | 0.787 | 0.79 (0.02) | PASS | 0.828 | 0.83 (0.01) |
-| `MpscRing` `TryConsume_Empty` | 65536 | 0.373 | 0.442 | 0.844 | 0.84 (0.02) | PASS | 0.824 | 0.82 (0.02) |
-| `MpscRing` `TryPublish_Full` | 64 | 0.401 | 0.423 | 0.949 | 0.95 (0.04) | PASS | 0.969 | 0.97 (0.01) |
-| `MpscRing` `TryPublish_Full` | 1024 | 0.415 | 0.414 | 1.002 | 1.00 (0.05) | PASS | 1.043 | 1.04 (0.03) |
-| `MpscRing` `TryPublish_Full` | 65536 | 0.500 | 0.478 | 1.046 | 1.07 (0.21) | PASS | 0.981 | 0.98 (0.04) |
+| `MpscRing` `RoundTrip_NoContention` | 64 | 7.720 | 7.959 | 0.970 | 0.97 (0.01) | PASS | 0.987 | 0.99 (0.04) |
+| `MpscRing` `RoundTrip_NoContention` | 1024 | 7.834 | 7.840 | 0.999 | 1.00 (0.02) | PASS | 0.998 | 1.00 (0.02) |
+| `MpscRing` `RoundTrip_NoContention` | 65536 | 8.316 | 8.911 | 0.933 | 0.93 (0.03) | PASS | 1.018 | 1.02 (0.11) |
+| `MpscRing` `TryConsume_Empty` | 64 | 0.364 | 0.457 | 0.796 | 0.80 (0.01) | PASS | 0.816 | 0.82 (0.02) |
+| `MpscRing` `TryConsume_Empty` | 1024 | 0.359 | 0.436 | 0.823 | 0.82 (0.02) | PASS | 0.860 | 0.86 (0.03) |
+| `MpscRing` `TryConsume_Empty` | 65536 | 0.362 | 0.443 | 0.817 | 0.82 (0.01) | PASS | 0.804 | 0.80 (0.02) |
+| `MpscRing` `TryPublish_Full` | 64 | 0.398 | 0.395 | 1.006 | 1.01 (0.03) | PASS | 1.024 | 1.03 (0.10) |
+| `MpscRing` `TryPublish_Full` | 1024 | 0.406 | 0.400 | 1.014 | 1.01 (0.01) | PASS | 0.898 | 0.91 (0.10) |
+| `MpscRing` `TryPublish_Full` | 65536 | 0.411 | 0.396 | 1.037 | 1.04 (0.03) | PASS | 1.055 | 1.06 (0.05) |
 
 - `SpscRing` `RoundTrip_Batch32` 64 (0.446): the Relay comparator moved +72 % since `1ae2fbf` (41.14 to 70.87 ns) while Prim moved +9 %. The PASS holds (0.77 against the S2.5 Relay value), but 0.446 is not evidence of the real ratio.
-- **FAIL row:** `net9.0` `SpscRing` `RoundTrip` 64, 1.842 ns against 1.444 ns. `net10.0` shows 1.211 on the same row (record only).
-- The S2.5 full run gave 0.97 (`net9.0`) and 0.64 (`net10.0`) on this row (BDN column). Ring code is the same apart from XML docs, so the ratio is not stable run to run.
-- **Noise rule: not applied.**
-  - Two full runs, one above 1.05: available (0.97 at `1ae2fbf`, 1.28 at `b9e277e`).
-  - Asm identical to Relay except displacements: **not verified**. No report in `docs/reports` holds a `SpscRing` `RoundTrip` listing.
+- **WARN-only row:** `net9.0` `SpscRing` `RoundTrip` 64, 1.842 ns against 1.444 ns, ratio 1.275 (FAIL tier by the number). `net10.0` shows 1.211 (record only).
+- **Noise rule: applied.**
+  - "Swings above 1.05 between two full runs" is read as one full run above and one below: 1.275 (`b9e277e`) and 0.97 (S2.5, `1ae2fbf`). `SpscRing` differs only in XML docs between them. Read as "both above", the rule would not be met and the row would be FAIL.
+  - Asm identical to Relay except field displacements: verified below.
+  - The row is recorded and never blocks `pack`.
 - `SpscRing` `RoundTrip` 1024 (1.0489) passes at the line.
-- `net9.0` `MpscRing` `RoundTrip_NoContention` 65536, the S2.5 WARN (1.12), reads 0.995 here.
+- `net9.0` `MpscRing` `RoundTrip_NoContention` 65536 reads 0.933 with zeroing. Without it: 0.995 (`b9e277e`), 1.12 (S2.5).
 - A first `net9.0` ring attempt started at 14:27 and was restarted at 14:41; it left an empty results folder. All numbers come from the 14:41 run.
+- The first `net10.0` run with zeroing (18:47) also left an empty results folder; the numbers come from the 19:01 run.
+
+### `SpscRing` `RoundTrip` disassembly
+
+Run: `net9.0`, `--disasm --disasmDepth 2`, only `Prim_RoundTrip` and `Relay_RoundTrip`, after the zeroing restore, not ingested. `SpscRing` and its bench are unchanged since `b9e277e`.
+
+| capacity | Prim ns | Relay ns | ratio | code bytes Prim / Relay | instructions | lines that differ | differ after removing displacements |
+|---|---|---|---|---|---|---|---|
+| 64 | 2.530 | 2.675 | 0.946 | 194 / 194 | 53 | 14 | 0 |
+| 1024 | 1.605 | 2.618 | 0.613 | 194 / 194 | 53 | 14 | 0 |
+| 65536 | 2.093 | 2.364 | 0.885 | 196 / 196 | 52 | 15 | 0 |
+
+- No `call` and no `lock`, `mfence` or `xchg` in any listing. The 64 and 1024 listings are the same per side.
+- Absolute values are high against the full run (Relay 2.675 ns against 1.444 ns at 64), so these ratios give no verdict. The same source read 0.61 to 0.95 here and 1.03 to 1.28 in the full run.
+- Limit: the listing comes from a separate process, not from the one that measured 1.275.
+
+Lines that differ at capacity 64 (each distinct pair once):
+
+| Relay | Prim |
+|---|---|
+| `mov rax,[rcx+8]` | `mov rax,[rcx+18]` |
+| `mov r9,[rax+160]` | `mov r9,[rax+168]` |
+| `movsxd r11,dword ptr [rax+18]` | `movsxd r11,dword ptr [rax+1C]` |
+| `cmp [rax+1E0],rbx` | `cmp [rax+1E8],rbx` |
+| `movsxd rbx,dword ptr [rax+10]` | `movsxd rbx,dword ptr [rax+18]` |
+| `mov [rax+160],r9` | `mov [rax+168],r9` |
+| `mov r10,[rax+60]` | `mov r10,[rax+68]` |
+| `cmp r10,[rax+0E0]` | `cmp r10,[rax+0E8]` |
+| `mov [rax+0E0],r9` | `mov [rax+0E8],r9` |
+| `movsxd r11,dword ptr [rax+10]` | `movsxd r11,dword ptr [rax+18]` |
+| `mov [rax+60],r10` | `mov [rax+68],r10` |
+| `mov r11,[rax+60]` | `mov r11,[rax+68]` |
+| `mov [rax+1E0],r11` | `mov [rax+1E8],r11` |
+
+Full listing, `Prim_RoundTrip` capacity 64 (`Relay_RoundTrip` is the same with the Relay side of each pair above):
+
+```assembly
+; Prim.Benchmarks.Buffers.SpscRingBench.Prim_RoundTrip()
+       push      rbx
+       mov       rax,[rcx+18]
+       xor       edx,edx
+       mov       r8d,400
+M00_L00:
+       lea       r10,[rcx+40]
+       mov       r9,[rax+168]
+       movsxd    r11,dword ptr [rax+1C]
+       mov       rbx,r9
+       sub       rbx,r11
+       cmp       [rax+1E8],rbx
+       jle       near ptr M00_L05
+M00_L01:
+       mov       r11,[rax+8]
+       movsxd    rbx,dword ptr [rax+18]
+       and       rbx,r9
+       shl       rbx,6
+       vmovdqu   ymm0,ymmword ptr [r10]
+       vmovdqu   ymmword ptr [r11+rbx],ymm0
+       vmovdqu   ymm0,ymmword ptr [r10+20]
+       vmovdqu   ymmword ptr [r11+rbx+20],ymm0
+       inc       r9
+       mov       [rax+168],r9
+M00_L02:
+       mov       r10,[rax+68]
+       cmp       r10,[rax+0E8]
+       jl        short M00_L03
+       mov       r9,[rax+168]
+       mov       [rax+0E8],r9
+       cmp       r10,r9
+       jge       short M00_L04
+M00_L03:
+       mov       r9,[rax+8]
+       movsxd    r11,dword ptr [rax+18]
+       and       r11,r10
+       shl       r11,6
+       movsx     r9,byte ptr [r9+r11]
+       inc       r10
+       mov       [rax+68],r10
+       inc       edx
+M00_L04:
+       dec       r8d
+       jne       near ptr M00_L00
+       mov       eax,edx
+       vzeroupper
+       pop       rbx
+       ret
+M00_L05:
+       mov       r11,[rax+68]
+       mov       [rax+1E8],r11
+       cmp       r11,rbx
+       jle       short M00_L02
+       jmp       near ptr M00_L01
+; Total bytes of code 194
+```
 
 ## Payload zeroing A/B
 
-Job for every number in this section: `net9.0`, `--launchCount 3 --affinity 4` (logical CPU 2), runs interleaved `nozero-1`, `zero-1`, `nozero-2`, `zero-2`. `nozero` is the shipped `MpscRing.cs` (`b9e277e`, Option A). `zero` adds the two `Unsafe.InitBlockUnaligned` lines in `TryConsume` and `TryConsumeBatch`.
+Job for every number in this section: `net9.0`, `--launchCount 3 --affinity 4` (logical CPU 2), runs interleaved `nozero-1`, `zero-1`, `nozero-2`, `zero-2`. `nozero` is `MpscRing.cs` at `b9e277e` (Option A, since reverted). `zero` adds the two `Unsafe.InitBlockUnaligned` lines in `TryConsume` and `TryConsumeBatch`; `ecec32e` restores the same code (only the XML docs differ from the arm). This is the evidence for that decision.
 
 Means in ns. The last column is nozero - zero on 6 launch means per arm (both runs pooled), Welch 95 % CI.
 
@@ -189,7 +298,7 @@ Means in ns. The last column is nozero - zero on 6 launch means per arm (both ru
 
 | Prim / Relay, `NoContention` 65536 | run 1 | run 2 |
 |---|---|---|
-| nozero (shipped) | 1.195 | 1.175 |
+| nozero (`b9e277e`) | 1.195 | 1.175 |
 | zero | 1.013 | 0.988 |
 
 By the parity tiers, `nozero` falls above 1.15 (FAIL tier) and `zero` within 1.05 (PASS tier). This is not the gated job (pinned, 3 launches), so neither is a gate verdict.
@@ -201,13 +310,63 @@ By the parity tiers, `nozero` falls above 1.15 (FAIL tier) and `zero` within 1.0
 
 Limits:
 - Single-thread round trip: no producer and consumer on separate cores.
-- One host, one TFM, one pinned CPU. Not comparable with the unpinned ring run, which puts the shipped code at 0.995 on the 65536 `NoContention` row (S2.5: 1.12).
+- One host, one TFM, one pinned CPU. Not comparable with the unpinned ring run, which puts the `nozero` code at 0.995 on the 65536 `NoContention` row (S2.5: 1.12).
 - The cause of the difference was not investigated.
 - Host load was not equal across pairs; the queue waited for load before `nozero-2`.
 
-## Gate breaches
+### Contended A/B
 
-`bench-history-cli.py gate` exits 2. Before the clock re-run it listed 4 breaches; after it, 3 remain (the ring rows). The CLI compares with the previous ingested run of the same (env, bench id): `1ae2fbf` for rings, `22c06c4` for the clock (a 3x30 run; the current one is 10x30).
+Job: `net9.0`, `--launchCount 3`, no affinity pin, `MpscRingContendedBench` only, interleaved `nozero-1`, `zero-1`, `nozero-2`, `zero-2`, 2026-12-17, CPU at most 11 % at the end of each run. Same scratch arms as above. Ns per item; the difference uses 6 launch means per arm.
+
+| Producers | nozero-1 | zero-1 | nozero-2 | zero-2 | zero - nozero, approx. 95 % |
+|---|---|---|---|---|---|
+| 2 | 35.20 | 35.58 | 34.72 | 35.89 | +0.54 (+1.5 %) [-0.39, 1.46] |
+| 4 | 36.85 | 36.04 | 35.86 | 34.52 | -1.02 (-2.8 %) [-2.34, 0.29] |
+
+- No difference above noise with producers and consumer on separate cores.
+- A single ingested run at `474b0a4` read slower (45.03 / 51.51 ns on `net9.0`, 44.33 / 39.51 ns on `net10.0`). It was not controlled, and this A/B does not reproduce it.
+
+### Unpinned runs with and without zeroing
+
+Separate `DefaultJob` runs: not an A/B. `PrimOnly_RoundTrip_Batch32`, record only. The two runs without zeroing (S2.5 `1ae2fbf`, S2.6 `b9e277e`) have the same ring code apart from XML docs, so their spread is a noise indication.
+
+| TFM | capacity | without, `1ae2fbf` ns | without, `b9e277e` ns | with zeroing ns | spread without | with zeroing vs without |
+|---|---|---|---|---|---|---|
+| `net9.0` | 64 | 53.22 | 47.24 | 54.05 | 12.7 % | +1.6 to +14.4 % |
+| `net9.0` | 1024 | 89.17 | 87.98 | 96.19 | 1.4 % | +7.9 to +9.3 % |
+| `net9.0` | 65536 | 138.86 | 140.65 | 133.76 | 1.3 % | -4.9 to -3.7 % |
+| `net10.0` | 64 | 51.00 | 51.75 | 56.36 | 1.5 % | +8.9 to +10.5 % |
+| `net10.0` | 1024 | 87.44 | 90.40 | 92.39 | 3.3 % | +2.2 to +5.7 % |
+| `net10.0` | 65536 | 142.13 | 139.48 | 155.63 | 1.9 % | +9.5 to +11.6 % |
+
+Above the spread:
+- Slower with zeroing: `net9.0` 1024 (+8 to 9 %), `net10.0` 64 (+9 to 10 %) and `net10.0` 65536 (+10 to 12 %, but StdDev 10.5 ns in the zeroing run).
+- Faster with zeroing: `net9.0` 65536 (4 to 5 %).
+- Not separable: `net9.0` 64 and `net10.0` 1024.
+
+Host drift indicator. Relay has no MPSC batch, so these `NoContention` rows are not a control for the rows above.
+
+| TFM | Relay `NoContention` capacity | `b9e277e` run ns | zeroing run ns | change |
+|---|---|---|---|---|
+| `net9.0` | 64 | 7.988 | 7.959 | -0.4 % |
+| `net9.0` | 1024 | 8.435 | 7.840 | -7.1 % |
+| `net9.0` | 65536 | 8.944 | 8.911 | -0.4 % |
+| `net10.0` | 64 | 7.813 | 8.076 | +3.4 % |
+| `net10.0` | 1024 | 8.014 | 7.860 | -1.9 % |
+| `net10.0` | 65536 | 8.810 | 9.181 | +4.2 % |
+
+## Drift gate
+
+`gate` exits 0: "12 gated bench(es), none beyond 15%". Ring suites left the gate in `03c19b5`. That result is narrower than it reads:
+- Only 4 of the 12 rows are compared: `NowTicks` and `UtcNanos` on two TFMs. `PrimRead` and `Length16` (8 rows) have one ingested run each.
+- The `net9.0` clock rows compare the re-run with the contaminated first run (`NowTicks` +2.7 %, `UtcNanos` +10.6 %, WARN). This proves nothing for them.
+- `net10.0` against `22c06c4`: `NowTicks` -2.3 %, `UtcNanos` -0.4 %.
+- `net9.0` `NowTicks` by hand against the 0.1 baseline: 12.164 to 14.779 ns, +21.5 %, above the 15 % line. The identical-code control moved 12.523 to 15.001 ns, +19.8 %, so the host moved and not the code. `UtcNanos` by hand: 13.721 to 15.132 ns, +10.3 %.
+- **The next `net9.0` clock drift check is by hand against `22c06c4`** (`NowTicks` 12.164, `UtcNanos` 13.721 ns). The CLI's previous run is the contaminated re-run, so a regression of about 20 % could pass `gate`.
+
+### Breaches behind the ring decision
+
+At `b9e277e` `gate` exited 2. Rings compared with `1ae2fbf`, the clock with `22c06c4` (3x30; the gate run is 10x30).
 
 | TFM | breached row | previous ns | current ns | drift | control | control previous to current | control drift |
 |---|---|---|---|---|---|---|---|
@@ -216,13 +375,10 @@ Limits:
 | `net9.0` | `MpscRing` `Prim_TryPublish_Full` 65536 | 0.393 | 0.500 | +27.4 % | `Relay_TryPublish_Full` 65536 | 0.389 to 0.478 | +22.9 % |
 | `net9.0` | `HfClockBench.NowTicks` (first run; unresolved, host) | 12.164 | 14.396 | +18.4 % | `StopwatchGetTimestamp` | 12.523 to 12.243 | -2.2 % |
 
-- Ring rows: between `1ae2fbf` and `b9e277e`, `src/Prim/Buffers` and `src/Prim/Time` differ only in XML docs and one test-only accessor in `UtcAnchor`. These breaches compare the same hot code. The bench bodies of all breached rows are unchanged too (`HfClockBench` gained only a job attribute since `22c06c4`, overridden by the 10x30 command line).
-- Only the `TryPublish_Full` control moved with its Prim row. The two `RoundTrip` controls did not; the evidence there is that Relay rows are unstable too (decision 3), not that they moved together.
-- `NowTicks`: the contaminated run of [Clock CI](#clock-ci). After the re-run the CLI compares 14.779 with 14.396 ns and passes, which proves nothing for this row. By hand against the 0.1 baseline: 12.164 to 14.779 ns, +21.5 %, above the 15 % line; the identical-code control moved 12.523 to 15.001 ns, +19.8 %, so the host moved and not the code.
-- **Next `net9.0` clock drift check is by hand against `22c06c4`** (`NowTicks` 12.164, `UtcNanos` 13.721 ns). The contaminated re-run (14.779, 15.132) is now the CLI's previous run, so a regression of about 20 % could pass `gate`.
-- **Baseline flags.** The four `b9e277e` ring runs were ingested with `--baseline`, although the rings already had a baseline (plan Task 13 Step 3 allows the flag only where none exists). They hold the parity FAIL and the drift breaches, so the by-hand `pack` check must use `1ae2fbf` for the rings and `22c06c4` for the clock, not the latest flagged run.
-- A further 10 gated `net9.0` rows are in the WARN tier (5 to 15 %), `UtcNanos` of the clock re-run among them; none on `net10.0`.
-- `SeqLockBench.PrimRead` and `FixedStringBench.Length16` were not re-run, so their drift is not evaluated.
+- Ring rows: between `1ae2fbf` and `b9e277e`, `src/Prim/Buffers` and `src/Prim/Time` differ only in XML docs and one test-only accessor in `UtcAnchor`. The bench bodies of the breached rows are unchanged too.
+- Only the `TryPublish_Full` control moved with its Prim row. The two `RoundTrip` controls did not.
+- Between those two commits, 8 of 42 frozen Relay ring rows moved more than 15 % (7 on `net9.0`, 1 on `net10.0`; 6 of the 8 upward).
+- The `b9e277e` ring runs were ingested with `--baseline` although the rings already had one. With ring suites out of the drift gate, this affects no gate.
 
 ## Record-only rows
 
@@ -241,7 +397,7 @@ All read 0 B/op under `MemoryDiagnoser`. No verdict.
 | `FixedPoint` `Divide` fast path | `363da0a` | 2.22 | 2.53 |
 | `FixedPoint` `Divide` `Int128` path | `363da0a` | 55.33 | 8.18 |
 
-`src/Prim/Identity` and `src/Prim/Numerics` differ only in comments between `363da0a` and `b9e277e`.
+`src/Prim/Identity` and `src/Prim/Numerics` differ only in comments between `363da0a` and `b9e277e`. The `MpscRingContendedBench` rows at `1ae2fbf` were measured without zeroing and are stale. `PrimOnly_RoundTrip_Batch32` with zeroing is in [the comparison](#unpinned-runs-with-and-without-zeroing).
 
 ## Percentiles
 
@@ -300,6 +456,34 @@ TFM is taken from each file's runtime field. `s2-5/after/net9.0` holds copies of
 | `MpscRingBench.Prim_TryPublish_Full` 1024 | 0.392 / 0.398 / 0.398 | 0.420 / 0.455 / 0.461 | 0.412 / 0.437 / 0.441 | 0.407 / 0.430 / 0.444 |
 | `MpscRingBench.Relay_TryPublish_Full` 65536 | 0.388 / 0.393 / 0.395 | 0.407 / 0.407 / 0.408 | 0.450 / 0.625 / 0.678 | 0.407 / 0.461 / 0.474 |
 | `MpscRingBench.Prim_TryPublish_Full` 65536 | 0.392 / 0.402 / 0.402 | 0.417 / 0.419 / 0.420 | 0.484 / 0.645 / 0.669 | 0.403 / 0.418 / 0.419 |
+
+### `MpscRing` with zeroing restored
+
+The S2.6 `MpscRing` cells in the table above are the code without zeroing, kept as history.
+
+| row, capacity | `net9.0` (`03c19b5`) | `net10.0` (`4a0d257`) |
+|---|---|---|
+| `MpscRingBench.PrimOnly_RoundTrip_Batch32` 64 | 54.22 / 55.96 / 56.62 | 56.63 / 57.67 / 57.85 |
+| `MpscRingBench.PrimOnly_RoundTrip_Batch32` 1024 | 96.01 / 99.14 / 99.42 | 91.93 / 94.13 / 94.24 |
+| `MpscRingBench.PrimOnly_RoundTrip_Batch32` 65536 | 132.91 / 138.87 / 139.08 | 155.41 / 173.28 / 179.09 |
+| `MpscRingBench.Relay_RoundTrip_NoContention` 64 | 7.969 / 8.037 / 8.066 | 8.079 / 8.304 / 8.350 |
+| `MpscRingBench.Prim_RoundTrip_NoContention` 64 | 7.693 / 7.866 / 7.918 | 7.942 / 8.577 / 8.750 |
+| `MpscRingBench.Relay_RoundTrip_NoContention` 1024 | 7.767 / 8.134 / 8.198 | 7.833 / 7.996 / 7.998 |
+| `MpscRingBench.Prim_RoundTrip_NoContention` 1024 | 7.815 / 7.995 / 8.039 | 7.842 / 8.011 / 8.052 |
+| `MpscRingBench.Relay_RoundTrip_NoContention` 65536 | 8.899 / 9.220 / 9.346 | 9.142 / 9.523 / 9.956 |
+| `MpscRingBench.Prim_RoundTrip_NoContention` 65536 | 8.261 / 8.742 / 8.900 | 9.095 / 11.41 / 12.15 |
+| `MpscRingBench.Relay_TryConsume_Empty` 64 | 0.456 / 0.469 / 0.469 | 0.457 / 0.467 / 0.472 |
+| `MpscRingBench.Prim_TryConsume_Empty` 64 | 0.364 / 0.370 / 0.372 | 0.370 / 0.393 / 0.394 |
+| `MpscRingBench.Relay_TryConsume_Empty` 1024 | 0.436 / 0.446 / 0.449 | 0.454 / 0.458 / 0.460 |
+| `MpscRingBench.Prim_TryConsume_Empty` 1024 | 0.360 / 0.365 / 0.366 | 0.390 / 0.416 / 0.424 |
+| `MpscRingBench.Relay_TryConsume_Empty` 65536 | 0.443 / 0.449 / 0.450 | 0.460 / 0.470 / 0.471 |
+| `MpscRingBench.Prim_TryConsume_Empty` 65536 | 0.363 / 0.365 / 0.367 | 0.371 / 0.377 / 0.378 |
+| `MpscRingBench.Relay_TryPublish_Full` 64 | 0.399 / 0.406 / 0.406 | 0.427 / 0.476 / 0.481 |
+| `MpscRingBench.Prim_TryPublish_Full` 64 | 0.398 / 0.405 / 0.408 | 0.436 / 0.521 / 0.532 |
+| `MpscRingBench.Relay_TryPublish_Full` 1024 | 0.400 / 0.403 / 0.404 | 0.471 / 0.586 / 0.647 |
+| `MpscRingBench.Prim_TryPublish_Full` 1024 | 0.406 / 0.410 / 0.411 | 0.426 / 0.484 / 0.497 |
+| `MpscRingBench.Relay_TryPublish_Full` 65536 | 0.396 / 0.401 / 0.403 | 0.420 / 0.431 / 0.434 |
+| `MpscRingBench.Prim_TryPublish_Full` 65536 | 0.410 / 0.426 / 0.428 | 0.438 / 0.490 / 0.492 |
 
 ### `MpscRing` `Batch32` before and after the S2.5 edits (`--launchCount 3`)
 
