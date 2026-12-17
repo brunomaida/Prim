@@ -21,10 +21,10 @@ solution: Prim
 | Gate | `net9.0` | `net10.0` |
 |---|---|---|
 | Endurance, 60 min | PASS | PASS |
-| `UtcNanos` <= `NowTicks` + 2 ns | PASS (re-run, host not quiet) | PASS-with-noise |
-| `NowTicks` <= 1.05 x `Stopwatch` | PASS (0.986, re-run, host not quiet) | PASS (0.996) |
+| `UtcNanos` <= `NowTicks` + 2 ns | INCONCLUSIVE (no quiet-host run) | PASS-with-noise |
+| `NowTicks` <= 1.05 x `Stopwatch` | INCONCLUSIVE (no quiet-host run) | PASS (0.996) |
 | Ring parity vs Relay, 21 rows | **FAIL** (20 PASS, 0 WARN, 1 FAIL) | record only |
-| Drift CLI (`gate`, rc=2) | **FAIL**, 2 breaches | **FAIL**, 1 breach |
+| Drift CLI (`gate`, rc=2) | **FAIL**, 2 breaches, plus `NowTicks` by hand (host) | **FAIL**, 1 breach |
 | Allocation, rows with `MemoryDiagnoser` | PASS, 0 B/op | PASS, 0 B/op |
 | `SeqLock` read <= 2 ns (carried, S2.2) | PASS (0.440 ns) | PASS (0.453 ns) |
 | `FixedString16.Length` <= 3 ns (carried, S2.2) | PASS (max 1.601 ns) | PASS (max 1.789 ns) |
@@ -71,10 +71,10 @@ Job: `--launchCount 10 --iterationCount 30`, no affinity pin. Each launch mean i
 | TFM | difference | d ns | 95 % CI | df | verdict |
 |---|---|---|---|---|---|
 | `net9.0` (first run) | `UtcNanos` - `NowTicks` | -0.658 | [-2.327, 1.012] | 9.22 | INCONCLUSIVE |
-| `net9.0` (re-run) | `UtcNanos` - `NowTicks` | 0.339 | [-0.348, 1.026] | 13.89 | **PASS** |
+| `net9.0` (re-run) | `UtcNanos` - `NowTicks` | 0.339 | [-0.348, 1.026] | 13.89 | INCONCLUSIVE |
 | `net10.0` | `UtcNanos` - `NowTicks` | 1.986 | [1.785, 2.186] | 11.86 | PASS-with-noise |
 | `net9.0` (first run) | `NowTicks` - `Stopwatch` (control) | 2.093 | [0.426, 3.761] | 9.07 | ratio 1.171, INCONCLUSIVE |
-| `net9.0` (re-run) | `NowTicks` - `Stopwatch` (control) | -0.203 | [-1.045, 0.640] | 18.00 | ratio 0.986, **PASS** |
+| `net9.0` (re-run) | `NowTicks` - `Stopwatch` (control) | -0.203 | [-1.045, 0.640] | 18.00 | ratio 0.986, INCONCLUSIVE |
 | `net10.0` | `NowTicks` - `Stopwatch` (control) | -0.048 | [-0.145, 0.049] | 17.77 | ratio 0.996, PASS |
 
 Why the first `net9.0` run is rejected:
@@ -83,11 +83,13 @@ Why the first `net9.0` run is rejected:
 - Read literally, the rules give PASS for `UtcNanos` (CI upper bound below 2 ns) and FAIL for the `NowTicks` ratio. Neither holds: `UtcNanos` reads the timer and then does more work, so it cannot be cheaper than `NowTicks`.
 - Likely cause, not proven: another session's browser test run was using memory and CPU in that window.
 
-`net9.0` re-run (same job, 2026-12-17, ended 17:32):
-- Both gates pass: the mean is inside the budget and the launch-level CI is inside it.
-- The host was **not quiet**, against the methodology rule: CPU read 43 % at the end of the run, and all three rows are about 23 % slower than in the first run, the identical-code control included. The control moved between 12.47 and 15.52 ns across launches.
-- The verdicts rest on in-run differences, which the slowdown hits on both sides. The absolute values are not a baseline.
-- The re-run was done because the first run is rejected; both runs are kept in the bench history.
+`net9.0` re-run (same job, 2026-12-17, ended 17:32): **INCONCLUSIVE**, not admissible.
+- The host was not quiet, against the methodology Host rule. `pace.log` read 71 % CPU before the run and 43 % at its end.
+- BDN runs all launches of one method, then all of the next, each in its own window of about 4 minutes. A change in load therefore does **not** cancel between rows.
+- The slowdown is uneven: against the first run `Stopwatch` is +22.3 % (12.243 to 14.977), `UtcNanos` +10.5 % (13.679 to 15.113), `NowTicks` +3.1 % (+21 % against its quiet launches at 12.20).
+- That unevenness shrinks `UtcNanos` - `NowTicks` to 0.339 ns. The cleaner measurements of the same hot code give 1.5 to 2.0 ns (0.1: 1.557 `net9.0`, 1.750 `net10.0`; this run `net10.0`: 1.986).
+- Read literally the numbers give PASS for both gates; neither is claimed. Both `net9.0` clock gates stay open until a quiet-host 10x30 run exists.
+- Both runs are kept in the bench history.
 
 `net10.0`: the mean passes and the CI straddles 2.0 ns. `ReadUtcNanos` is not changed to meet the budget.
 
@@ -120,9 +122,11 @@ def welch(a, b):
     se = math.sqrt(va+vb); df = (va+vb)**2 / (va**2/(len(a)-1) + vb**2/(len(b)-1)); h = tq(df)*se
     return d, d-h, d+h, df
 
-for t in ['net9.0', 'net10.0']:
-    j = json.load(open(f'{S}/s2-6/{t}-hfclock/Prim.Benchmarks.Time.HfClockBench-report-full.json', encoding='utf-8-sig'))
+for t, d in [('net9.0', 'net9.0-hfclock'), ('net9.0 re-run', 'net9.0-hfclock-rerun'), ('net10.0', 'net10.0-hfclock')]:
+    j = json.load(open(f'{S}/s2-6/{d}/Prim.Benchmarks.Time.HfClockBench-report-full.json', encoding='utf-8-sig'))
     L = {b['Method']: launches(b) for b in j['Benchmarks']}
+    for m, v in L.items():
+        print(t, m, st.mean(v), st.stdev(v))
     for a, c in [('UtcNanos', 'NowTicks'), ('NowTicks', 'StopwatchGetTimestamp')]:
         print(t, a, c, welch(L[a], L[c]))
 ```
@@ -155,6 +159,7 @@ Job: `DefaultJob`, one run per TFM, no affinity pin. Ratio = Prim mean / Relay m
 | `MpscRing` `TryPublish_Full` | 1024 | 0.415 | 0.414 | 1.002 | 1.00 (0.05) | PASS | 1.043 | 1.04 (0.03) |
 | `MpscRing` `TryPublish_Full` | 65536 | 0.500 | 0.478 | 1.046 | 1.07 (0.21) | PASS | 0.981 | 0.98 (0.04) |
 
+- `SpscRing` `RoundTrip_Batch32` 64 (0.446): the Relay comparator moved +72 % since `1ae2fbf` (41.14 to 70.87 ns) while Prim moved +9 %. The PASS holds (0.77 against the S2.5 Relay value), but 0.446 is not evidence of the real ratio.
 - **FAIL row:** `net9.0` `SpscRing` `RoundTrip` 64, 1.842 ns against 1.444 ns. `net10.0` shows 1.211 on the same row (record only).
 - The S2.5 full run gave 0.97 (`net9.0`) and 0.64 (`net10.0`) on this row (BDN column). Ring code is the same apart from XML docs, so the ratio is not stable run to run.
 - **Noise rule: not applied.**
@@ -209,11 +214,13 @@ Limits:
 | `net9.0` | `SpscRing` `Prim_RoundTrip` 64 | 1.285 | 1.842 | +43.3 % | `Relay_RoundTrip` 64 | 1.330 to 1.444 | +8.6 % |
 | `net10.0` | `SpscRing` `Prim_RoundTrip` 64 | 1.341 | 1.625 | +21.2 % | `Relay_RoundTrip` 64 | 2.097 to 1.342 | -36.0 % |
 | `net9.0` | `MpscRing` `Prim_TryPublish_Full` 65536 | 0.393 | 0.500 | +27.4 % | `Relay_TryPublish_Full` 65536 | 0.389 to 0.478 | +22.9 % |
-| `net9.0` | `HfClockBench.NowTicks` (first run, cleared) | 12.164 | 14.396 | +18.4 % | `StopwatchGetTimestamp` | 12.523 to 12.243 | -2.2 % |
+| `net9.0` | `HfClockBench.NowTicks` (first run; unresolved, host) | 12.164 | 14.396 | +18.4 % | `StopwatchGetTimestamp` | 12.523 to 12.243 | -2.2 % |
 
 - Ring rows: between `1ae2fbf` and `b9e277e`, `src/Prim/Buffers` and `src/Prim/Time` differ only in XML docs and one test-only accessor in `UtcAnchor`. These breaches compare the same hot code. The bench bodies of all breached rows are unchanged too (`HfClockBench` gained only a job attribute since `22c06c4`, overridden by the 10x30 command line).
 - Only the `TryPublish_Full` control moved with its Prim row. The two `RoundTrip` controls did not; the evidence there is that Relay rows are unstable too (decision 3), not that they moved together.
 - `NowTicks`: the contaminated run of [Clock CI](#clock-ci). After the re-run the CLI compares 14.779 with 14.396 ns and passes, which proves nothing for this row. By hand against the 0.1 baseline: 12.164 to 14.779 ns, +21.5 %, above the 15 % line; the identical-code control moved 12.523 to 15.001 ns, +19.8 %, so the host moved and not the code.
+- **Next `net9.0` clock drift check is by hand against `22c06c4`** (`NowTicks` 12.164, `UtcNanos` 13.721 ns). The contaminated re-run (14.779, 15.132) is now the CLI's previous run, so a regression of about 20 % could pass `gate`.
+- **Baseline flags.** The four `b9e277e` ring runs were ingested with `--baseline`, although the rings already had a baseline (plan Task 13 Step 3 allows the flag only where none exists). They hold the parity FAIL and the drift breaches, so the by-hand `pack` check must use `1ae2fbf` for the rings and `22c06c4` for the clock, not the latest flagged run.
 - A further 10 gated `net9.0` rows are in the WARN tier (5 to 15 %), `UtcNanos` of the clock re-run among them; none on `net10.0`.
 - `SeqLockBench.PrimRead` and `FixedStringBench.Length16` were not re-run, so their drift is not evaluated.
 
@@ -304,7 +311,7 @@ TFM is taken from each file's runtime field. `s2-5/after/net9.0` holds copies of
 
 ### Other suites
 
-The `net9.0` `HfClockBench` rows come from the re-run on a host that was not quiet ([Clock CI](#clock-ci)).
+The `net9.0` `HfClockBench` rows come from the inadmissible re-run ([Clock CI](#clock-ci)); do not use them as reference values.
 
 | row, parameter | SHA | `net9.0` | `net10.0` |
 |---|---|---|---|

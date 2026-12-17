@@ -23,7 +23,7 @@ Gate method for the BenchmarkDotNet suites: `HfClockBench` (S1.3) and the ring s
 |---|---|
 | Harness | BDN 0.15.8, out-of-process, High performance power plan |
 | Host | quiet: no other benchmark or test process running; TFMs run sequentially |
-| Job | 3 launches x 30 iterations (`--launchCount 3 --iterationCount 30`) |
+| Job | 3 launches x 30 iterations (`--launchCount 3 --iterationCount 30`); the 0.2 gate run uses 10 launches (`--launchCount 10`, [S2.6 evidence](reports/2026-12-17-s2-6-gate-evidence.md)) |
 | Statistic | mean per method |
 | Budget evaluation | `UtcNanos` − `NowTicks` is computed on the means of the 3x30 run |
 | Uncertainty | launch-level 95 % CI: each launch mean is one sample |
