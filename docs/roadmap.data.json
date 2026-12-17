@@ -429,6 +429,7 @@
         "status": "wip",
         "statusLabel": "In Progress",
         "tags": [
+          "analysis",
           "bug",
           "docs",
           "hot-path",
@@ -595,6 +596,7 @@
             "status": "wip",
             "statusLabel": "In Progress",
             "tags": [
+              "analysis",
               "bug",
               "perf",
               "scaffold"
@@ -612,6 +614,12 @@
                 "type": "spec",
                 "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
                 "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              },
+              {
+                "name": "2026-12-16-s2-5-ring-residuals.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-16-s2-5-ring-residuals.md",
+                "title": "S2.5 ring residuals: parity, R7 and slot addressing"
               }
             ],
             "reason": "0.1 cost map defers MPSC addressing and SPSC batch loops to 0.2; SPSC RoundTrip is noise-bound",
