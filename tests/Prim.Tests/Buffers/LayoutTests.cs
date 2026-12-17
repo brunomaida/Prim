@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using FluentAssertions;
 using Prim.Buffers;
+using Prim.Identity;
 using Prim.Sync;
 using Prim.Text;
 using Xunit;
@@ -33,4 +34,11 @@ public sealed class LayoutTests
     [Fact]
     [Trait("Category", "Architecture")]
     public void A8_FixedString32_Is64Bytes() => Unsafe.SizeOf<FixedString32>().Should().Be(64);
+
+    [Fact]
+    [Trait("Category", "Architecture")]
+    public void A8_Unid_Is8Bytes()
+    {
+        Unsafe.SizeOf<Unid>().Should().Be(8);
+    }
 }

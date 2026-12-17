@@ -106,6 +106,49 @@ public sealed unsafe class SpscRingTests
     }
 
     [Fact]
+    public void SpscRing_TryConsumeBatch_AcrossWrap_PreservesOrder()
+    {
+        using var ring = new SpscRing<long>(8);
+        for (long i = 0; i < 6; i++)
+            ring.TryPublish(i).Should().BeTrue();
+        for (int i = 0; i < 6; i++)
+            ring.TryConsume(out _).Should().BeTrue();
+        for (long i = 1; i <= 8; i++)
+            ring.TryPublish(i).Should().BeTrue();
+
+        Span<long> dest = stackalloc long[8];
+        ring.TryConsumeBatch(dest).Should().Be(8);
+        for (int i = 0; i < 8; i++)
+            dest[i].Should().Be(i + 1);
+    }
+
+    [Fact]
+    public void SpscRing_Batch_ExactlyAtEnd_NoSecondSegment()
+    {
+        using var ring = new SpscRing<long>(8);
+        for (long i = 0; i < 4; i++)
+            ring.TryPublish(i).Should().BeTrue();
+        for (int i = 0; i < 4; i++)
+            ring.TryConsume(out _).Should().BeTrue();
+
+        ReadOnlySpan<long> batch = [10, 11, 12, 13];
+        ring.TryPublishBatch(batch).Should().Be(4);
+
+        // Consume does not clear slots, so slots 0-3 still hold 0-3 unless a second segment wrote them.
+        long* basePtr = ring.BasePtrForTests;
+        for (int i = 0; i < 4; i++)
+        {
+            basePtr[i].Should().Be(i, "slot {0} is outside the batch", i);
+            basePtr[4 + i].Should().Be(10 + i, "slot {0} holds batch item {1}", 4 + i, i);
+        }
+
+        Span<long> dest = stackalloc long[8];
+        ring.TryConsumeBatch(dest).Should().Be(4);
+        for (int i = 0; i < 4; i++)
+            dest[i].Should().Be(10 + i);
+    }
+
+    [Fact]
     public void SpscRing_TryConsumeBatch_EmptyDest_ReturnsZero()
     {
         using var ring = new SpscRing<long>(4);
@@ -204,6 +247,22 @@ public sealed unsafe class SpscRingTests
 
         publish.Should().Throw<NullReferenceException>();
         consume.Should().Throw<NullReferenceException>();
+    }
+
+    [Fact]
+    public void SpscRing_BatchAfterDisposeOfLargeRing_ThrowsNullReferenceException()
+    {
+        // Memmove raises its own NRE at a null base, so only the throw site proves the ring's check ran.
+        var ring = new SpscRing<long>(65536);
+        long[] items = new long[1024];
+        ring.TryPublishBatch(items).Should().Be(1024);
+        ring.Dispose();
+
+        Action publish = () => ring.TryPublishBatch(items);
+        Action consume = () => ring.TryConsumeBatch(new long[1024]);
+
+        publish.Should().Throw<NullReferenceException>().Which.TargetSite!.Name.Should().Be("ThrowDisposed");
+        consume.Should().Throw<NullReferenceException>().Which.TargetSite!.Name.Should().Be("ThrowDisposed");
     }
 
     [Fact]
