@@ -1,11 +1,83 @@
 # Benchmark History
 
-_generated 2026-12-16T00:52:54Z · env `611b0e15` · 12th Gen Intel Core i7-12700 · .NET 10.0.13 (10.0.13, 10.0.1326.50504) · 12 cores · BDN 0.15.8_
+_generated 2026-12-17T12:45:17Z · env `90bb59c2` · 12th Gen Intel Core i7-12700 2.10GHz · .NET 10.0.13 · 12 cores · BDN 0.15.8_
 
 > Derived file — **do not edit by hand**. Regenerate with `/bench-report ingest`.
 > Interactive view: Atlas Bench tab (`http://127.0.0.1:5190/`), reads `bench-history.json`.
 
+## 2026-12-17
+
+### Prim.Benchmarks.Sync.WaveSeqLockReadDisasm — 12:45:16Z  ·  _micro · env 90bb59c2 · 227dfe1 · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Sync.WaveSeqLockReadDisasm.Read` | 11.59 ns | 0.82 ns | — | — | new |
+
+### Prim.Benchmarks.Sync.PrimSeqLockReadDisasm — 12:43:30Z  ·  _micro · env 90bb59c2 · 227dfe1 · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Sync.PrimSeqLockReadDisasm.Read` | 0.61 ns | 0.09 ns | — | — | new |
+
+### Prim.Benchmarks.Text.FixedStringBench — 12:42:21Z  ·  _micro · env 611b0e15 · 227dfe1 · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Text.FixedStringBench.Length16(Chars: 0)` | 1.77 ns | 0.16 ns | 2.19 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Length32(Chars: 0)` | 1.77 ns | 0.09 ns | 1.95 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Equals16(Chars: 0)` | 1.01 ns | 0.12 ns | 1.25 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Length16(Chars: 8)` | 1.79 ns | 0.16 ns | 2.12 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Length32(Chars: 8)` | 1.70 ns | 0.05 ns | 1.79 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Equals16(Chars: 8)` | 0.92 ns | 0.07 ns | 1.05 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Length16(Chars: 16)` | 1.54 ns | 0.05 ns | 1.64 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Length32(Chars: 16)` | 2.02 ns | 0.19 ns | 2.39 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Equals16(Chars: 16)` | 1.00 ns | 0.07 ns | 1.12 ns | 0 | new |
+
+### Prim.Benchmarks.Sync.SeqLockBench — 12:27:31Z  ·  _micro · env 611b0e15 · 227dfe1 · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Sync.SeqLockBench.PlainRead` | 0.42 ns | 0.01 ns | 0.44 ns | 0 | new |
+| `Prim.Benchmarks.Sync.SeqLockBench.PrimRead` | 0.45 ns | 0.01 ns | 0.48 ns | 0 | new |
+| `Prim.Benchmarks.Sync.SeqLockBench.WaveRead` | 9.66 ns | 0.29 ns | 10.22 ns | 0 | new |
+| `Prim.Benchmarks.Sync.SeqLockBench.WriteRound` | 13.32 ns | 0.29 ns | 13.78 ns | 0 | new |
+
 ## 2026-12-16
+
+### Prim.Benchmarks.Sync.WaveSeqLockReadDisasm — 19:11:52Z  ·  _micro · env 7d34cb9a · 227dfe1 · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Sync.WaveSeqLockReadDisasm.Read` | 7.71 ns | 0.09 ns | — | — | new |
+
+### Prim.Benchmarks.Sync.PrimSeqLockReadDisasm — 19:11:33Z  ·  _micro · env 7d34cb9a · 227dfe1 · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Sync.PrimSeqLockReadDisasm.Read` | 0.02 ns | 0.02 ns | — | — | new |
+
+### Prim.Benchmarks.Text.FixedStringBench — 19:10:38Z  ·  _micro · env 596650fb · 227dfe1 · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Text.FixedStringBench.Length16(Chars: 0)` | 1.60 ns | 0.07 ns | 1.73 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Length32(Chars: 0)` | 1.59 ns | 0.03 ns | 1.65 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Equals16(Chars: 0)` | 0.97 ns | 0.02 ns | 1.00 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Length16(Chars: 8)` | 1.55 ns | 0.03 ns | 1.60 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Length32(Chars: 8)` | 1.49 ns | 0.01 ns | 1.50 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Equals16(Chars: 8)` | 0.93 ns | 0.03 ns | 0.99 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Length16(Chars: 16)` | 1.43 ns | 0.02 ns | 1.48 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Length32(Chars: 16)` | 1.93 ns | 0.04 ns | 2.00 ns | 0 | new |
+| `Prim.Benchmarks.Text.FixedStringBench.Equals16(Chars: 16)` | 0.91 ns | 0.03 ns | 0.96 ns | 0 | new |
+
+### Prim.Benchmarks.Sync.SeqLockBench — 18:56:40Z  ·  _micro · env 596650fb · 227dfe1 · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Sync.SeqLockBench.PlainRead` | 0.42 ns | 0.01 ns | 0.43 ns | 0 | new |
+| `Prim.Benchmarks.Sync.SeqLockBench.PrimRead` | 0.44 ns | 0.01 ns | 0.45 ns | 0 | new |
+| `Prim.Benchmarks.Sync.SeqLockBench.WaveRead` | 9.36 ns | 0.18 ns | 9.65 ns | 0 | new |
+| `Prim.Benchmarks.Sync.SeqLockBench.WriteRound` | 12.76 ns | 0.23 ns | 13.14 ns | 0 | new |
 
 ### Prim.Benchmarks.Buffers.SpscRingBench — 00:28:41Z  ·  _comparison · env 611b0e15 · 61fc658 · baseline_
 

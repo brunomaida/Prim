@@ -1,0 +1,39 @@
+{
+  "timestamp_utc": "2026-12-17T12:43:30Z",
+  "suite": "Prim.Benchmarks.Sync.PrimSeqLockReadDisasm",
+  "tag": "micro",
+  "env_key": "90bb59c2",
+  "env": {
+    "bdn_version": "0.15.8",
+    "os": "Windows 11 (10.0.26300.10251)",
+    "cpu": "12th Gen Intel Core i7-12700 2.10GHz",
+    "cores": 12,
+    "runtime": ".NET 10.0.13"
+  },
+  "git_sha": "227dfe1",
+  "git_dirty": true,
+  "source": "ingest",
+  "confidence": "high",
+  "baseline": true,
+  "records": [
+    {
+      "bench_id": "Prim.Benchmarks.Sync.PrimSeqLockReadDisasm.Read",
+      "suite": "Prim.Benchmarks.Sync.PrimSeqLockReadDisasm",
+      "unit": "ns",
+      "mean": 0.6126,
+      "median": null,
+      "stddev": 0.0908,
+      "min": null,
+      "max": null,
+      "p95": null,
+      "p99": null,
+      "alloc_bytes": null,
+      "gen0": null,
+      "gen1": null,
+      "gen2": null,
+      "extra": {}
+    }
+  ],
+  "run_id": "43b42f67ef8ee8c0",
+  "methodology_version": ""
+}
