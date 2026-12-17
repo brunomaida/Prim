@@ -1,6 +1,6 @@
 # Benchmark History
 
-_generated 2026-12-16T18:42:59Z · env `611b0e15` · 12th Gen Intel Core i7-12700 · .NET 10.0.13 (10.0.13, 10.0.1326.50504) · 12 cores · BDN 0.15.8_
+_generated 2026-12-17T13:35:41Z · env `611b0e15` · 12th Gen Intel Core i7-12700 · .NET 10.0.13 (10.0.13, 10.0.1326.50504) · 12 cores · BDN 0.15.8_
 
 > Derived file — **do not edit by hand**. Regenerate with `/bench-report ingest`.
 > Interactive view: Atlas Bench tab (`http://127.0.0.1:5190/`), reads `bench-history.json`.
@@ -35,6 +35,40 @@ _generated 2026-12-16T18:42:59Z · env `611b0e15` · 12th Gen Intel Core i7-1270
 | `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 64)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +12.9% |
 | `Prim.Benchmarks.Buffers.MpscRingBench.Relay_RoundTrip_NoContention(Capacity: 1024)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +9.9% |
 | `Prim.Benchmarks.Buffers.MpscRingBench.Prim_RoundTrip_NoContention(Capacity: 65536)` | Prim.Benchmarks.Buffers.MpscRingBench | 2026-12-16 | +27.9% |
+
+## 2026-12-17
+
+### Prim.Benchmarks.Numerics.FixedPointBench — 13:05:15Z  ·  _micro · env 611b0e15 · 363da0a · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Numerics.FixedPointBench.Multiply_FastPath` | 2.74 ns | 0.07 ns | 2.87 ns | 0 | new |
+| `Prim.Benchmarks.Numerics.FixedPointBench.Multiply_Int128Path` | 7.42 ns | 0.94 ns | 8.76 ns | 0 | new |
+| `Prim.Benchmarks.Numerics.FixedPointBench.Divide_FastPath` | 2.53 ns | 0.14 ns | 2.76 ns | 0 | new |
+| `Prim.Benchmarks.Numerics.FixedPointBench.Divide_Int128Path` | 8.18 ns | 0.84 ns | 9.06 ns | 0 | new |
+
+### Prim.Benchmarks.Identity.UnidBench — 12:59:36Z  ·  _micro · env 611b0e15 · 363da0a · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Identity.UnidBench.NewId_SystemClock` | 24.00 ns | 0.94 ns | 24.76 ns | 0 | new |
+| `Prim.Benchmarks.Identity.UnidBench.NewId_ManualClock` | 7.18 ns | 0.08 ns | 7.33 ns | 0 | new |
+
+### Prim.Benchmarks.Numerics.FixedPointBench — 12:55:38Z  ·  _micro · env 596650fb · 363da0a · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Numerics.FixedPointBench.Multiply_FastPath` | 2.35 ns | 0.10 ns | 2.59 ns | 0 | new |
+| `Prim.Benchmarks.Numerics.FixedPointBench.Multiply_Int128Path` | 38.27 ns | 1.21 ns | 40.88 ns | 0 | new |
+| `Prim.Benchmarks.Numerics.FixedPointBench.Divide_FastPath` | 2.22 ns | 0.03 ns | 2.29 ns | 0 | new |
+| `Prim.Benchmarks.Numerics.FixedPointBench.Divide_Int128Path` | 55.33 ns | 10.47 ns | 65.10 ns | 0 | new |
+
+### Prim.Benchmarks.Identity.UnidBench — 12:50:13Z  ·  _micro · env 596650fb · 363da0a · baseline_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Identity.UnidBench.NewId_SystemClock` | 24.54 ns | 0.36 ns | 25.15 ns | 0 | new |
+| `Prim.Benchmarks.Identity.UnidBench.NewId_ManualClock` | 6.84 ns | 0.26 ns | 7.17 ns | 0 | new |
 
 ## 2026-12-16
 

@@ -1,0 +1,96 @@
+using System;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using FluentAssertions;
+using Prim.Identity;
+using Prim.Time;
+using Xunit;
+
+namespace Prim.Tests.Identity;
+
+public sealed class UnidTests
+{
+    private const int CounterBits = 22;
+    private const long CounterMask = 0x3FFFFF;
+
+    [Fact]
+    public void UnidGenerator_UsesInjectedClock()
+    {
+        var clock = new ManualClock();
+        clock.SetUtcNanos(1_700_000_000_123_456_789);
+
+        long first = Unid.NewId(clock).Raw;
+        long second = Unid.NewId(clock).Raw;
+
+        (first >> CounterBits).Should().Be(1_700_000_000_123);
+        (second >> CounterBits).Should().Be(1_700_000_000_123);
+        (second & CounterMask).Should().NotBe(first & CounterMask);
+    }
+
+    [Fact]
+    public void Unid_NewId_NullClock_Throws()
+    {
+        Action act = () => Unid.NewId(null!);
+
+        act.Should().Throw<ArgumentNullException>().WithParameterName("clock");
+    }
+
+    [Theory]
+    [InlineData("0123456789abcdef")]
+    [InlineData("0123456789ABCDEF")]
+    public void Unid_ParseToString_RoundTrips(string input)
+    {
+        Unid id = Unid.Parse(input);
+
+        id.Raw.Should().Be(0x0123456789ABCDEF);
+        id.ToString().Should().Be("0123456789abcdef");
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("0123456789abcde")]
+    [InlineData("0123456789abcdef0")]
+    [InlineData("0123456789abcdeg")]
+    public void Unid_TryParse_BadInput_ReturnsFalse(string input)
+    {
+        Unid.TryParse(input, out Unid id).Should().BeFalse();
+        id.Should().Be(Unid.Empty);
+    }
+
+    [Fact]
+    public void Unid_CompareTo_IsUnsigned()
+    {
+        new Unid(-1).CompareTo(new Unid(1)).Should().BePositive();
+    }
+
+    [Fact(Timeout = 60_000), Trait("Category", "Stress")]
+    public async Task NewId_FourThreadsAdvancingClock_NoDuplicates()
+    {
+        // Total stays below the 2^22 wrap, so only a lost counter update can repeat an ID.
+        const int Threads = 4;
+        const int PerThread = 1_000_000;
+        const int AdvanceEvery = 100_000;
+        var clock = new ManualClock();
+        clock.SetUtcNanos(1_800_000_000_000_000_000);
+        var ids = new long[Threads * PerThread];
+        using var start = new Barrier(Threads);
+
+        var workers = Enumerable.Range(0, Threads).Select(t => Task.Factory.StartNew(() =>
+        {
+            start.SignalAndWait();
+            for (int i = 0; i < PerThread; i++)
+            {
+                if (t == 0 && i % AdvanceEvery == 0) clock.Advance(HfClock.Frequency / 1_000);
+                ids[t * PerThread + i] = Unid.NewId(clock).Raw;
+            }
+        }, TaskCreationOptions.LongRunning)).ToArray();
+        await Task.WhenAll(workers);
+
+        Array.Sort(ids);
+        int duplicates = 0;
+        for (int i = 1; i < ids.Length; i++)
+            if (ids[i] == ids[i - 1]) duplicates++;
+        duplicates.Should().Be(0);
+    }
+}
