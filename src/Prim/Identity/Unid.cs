@@ -8,8 +8,13 @@ namespace Prim.Identity;
 /// <summary>
 /// 8-byte domain identifier. Time-ordered (sortable), fast-equals, zero-allocation JSON serialization.
 /// Replaces <see cref="System.Guid"/> (16 bytes) for all domain entity identifiers on hot and warm paths.
-/// Layout: [42b unix-ms timestamp | 22b counter] — see <see cref="UnidGenerator"/>.
 /// </summary>
+/// <remarks>
+/// Layout: [42b unix-ms timestamp | 22b counter]. The counter is shared by the whole process and is not reset
+/// each millisecond; it starts at a random 16-bit offset and wraps every 4,194,304 calls.
+/// Identifiers are unique within one process only, under the conditions on <see cref="NewId"/>;
+/// there is no cross-process guarantee.
+/// </remarks>
 [StructLayout(LayoutKind.Sequential, Size = 8)]
 [JsonConverter(typeof(UnidJsonConverter))]
 public readonly struct Unid : IEquatable<Unid>, IComparable<Unid>, IFormattable
@@ -20,7 +25,7 @@ public readonly struct Unid : IEquatable<Unid>, IComparable<Unid>, IFormattable
     public static readonly Unid Empty = default;
 
     /// <summary>Constructs an <see cref="Unid"/> from a raw 64-bit value.</summary>
-    /// <param name="value">Raw long as produced by <see cref="UnidGenerator.Next"/>.</param>
+    /// <param name="value">Raw 64-bit value, as returned by <see cref="Raw"/>.</param>
     public Unid(long value) => _value = value;
 
     /// <summary>Raw 64-bit backing value. Use for IPC wire encode via <c>Unsafe.WriteUnaligned</c>.</summary>
@@ -29,8 +34,13 @@ public readonly struct Unid : IEquatable<Unid>, IComparable<Unid>, IFormattable
     /// <summary><see langword="true"/> when this instance holds the zero value (default/unassigned).</summary>
     public bool IsEmpty => _value == 0;
 
-    /// <summary>Allocates a new unique identifier using the monotonic generator.</summary>
+    /// <summary>Creates an identifier from the clock's millisecond and the process-wide counter.</summary>
     /// <param name="clock">Source of the millisecond timestamp.</param>
+    /// <remarks>
+    /// Unique only while the clock never steps back and advances at least 1 ms every 4,194,304 calls process-wide;
+    /// a frozen clock repeats identifiers. Ordered by millisecond; within one millisecond, one thread's calls stay
+    /// ordered except where the counter wraps. A clock below 1 ms (<c>UtcNanos &lt; 1_000_000</c>) can yield <see cref="Empty"/>.
+    /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="clock"/> is <see langword="null"/>.</exception>
     public static Unid NewId(IClock clock)
     {

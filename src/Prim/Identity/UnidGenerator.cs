@@ -5,30 +5,20 @@ using Prim.Time;
 namespace Prim.Identity;
 
 /// <summary>
-/// Monotonic, time-ordered 64-bit ID generator.
+/// Process-wide generator behind <see cref="Unid.NewId"/>: millisecond timestamp plus a shared 22-bit counter.
 /// </summary>
-/// <remarks>
-/// Layout: [42b unix-ms timestamp | 22b counter].
-/// <list type="bullet">
-///   <item>42 bits of milliseconds ≈ year 2109 overflow-free.</item>
-///   <item>22-bit counter wraps at ~4M IDs/ms; the counter starts at a 16-bit random
-///   offset at process startup so that two processes generating IDs in the same
-///   millisecond begin at different counter positions, reducing cross-process collision
-///   probability from 100% to ~1/65536 per ID pair.</item>
-/// </list>
-/// Thread-safe: counter incremented via <see cref="Interlocked.Increment(ref long)"/>.
-/// </remarks>
+/// <remarks>Layout, uniqueness and ordering are documented on <see cref="Unid"/> and <see cref="Unid.NewId"/>.</remarks>
 internal static class UnidGenerator
 {
     private static long _counter;
 
     static UnidGenerator()
     {
-        // 16-bit random starting offset — cross-process entropy without stealing counter bits.
+        // 16-bit random starting offset, inherited from Wave; it is not a cross-process guarantee.
         _counter = Random.Shared.NextInt64() & 0xFFFFL;
     }
 
-    /// <summary>Returns the next unique 64-bit value, time-ordered within the same process.</summary>
+    /// <summary>Returns the next value, under the conditions stated on <see cref="Unid.NewId"/>.</summary>
     /// <param name="clock">Source of the millisecond timestamp; not null-checked here.</param>
     public static long Next(IClock clock)
     {

@@ -69,6 +69,7 @@ public static class FixedPoint
     /// <param name="b">Second fixed-point operand.</param>
     /// <param name="scale">Divisor (e.g. <see cref="Scale8"/>).</param>
     /// <returns>Fixed-point result scaled by <paramref name="scale"/>.</returns>
+    /// <exception cref="DivideByZeroException"><paramref name="scale"/> is zero.</exception>
     /// <remarks>The result is truncated to 64 bits when the <see cref="Int128"/> quotient does not fit in <see langword="long"/>.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static long Multiply(long a, long b, long scale)
@@ -84,6 +85,7 @@ public static class FixedPoint
     /// <param name="b">Denominator (must not be zero).</param>
     /// <param name="scale">Multiplier applied to <paramref name="a"/> before division.</param>
     /// <returns>Fixed-point result.</returns>
+    /// <exception cref="DivideByZeroException"><paramref name="b"/> is zero.</exception>
     /// <remarks>The result is truncated to 64 bits when the <see cref="Int128"/> quotient does not fit in <see langword="long"/>.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static long Divide(long a, long b, long scale)
@@ -94,7 +96,7 @@ public static class FixedPoint
 
     /// <summary>Converts a fixed-point value to <see langword="double"/> for display purposes.</summary>
     /// <param name="value">Fixed-point value.</param>
-    /// <param name="scale">Scale factor (e.g. <see cref="Scale8"/>).</param>
+    /// <param name="scale">Scale factor, not a decimal power (e.g. <see cref="Scale8"/>).</param>
     /// <returns>Floating-point representation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double ToDouble(long value, long scale) => (double)value / scale;
@@ -109,7 +111,7 @@ public static class FixedPoint
     /// Converts a <see langword="double"/> to fixed-point using midpoint rounding.
     /// </summary>
     /// <param name="value">Floating-point value.</param>
-    /// <param name="scale">Scale factor (e.g. <see cref="Scale8"/>).</param>
+    /// <param name="scale">Scale factor, not a decimal power (e.g. <see cref="Scale8"/>).</param>
     /// <returns>Fixed-point representation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static long FromDouble(double value, long scale) =>
