@@ -70,12 +70,14 @@ Scope: x64 only. ARM64 is not disassembled and relies on the `Volatile.Write` re
 |---|---|---|
 | Clock budget | 3x30 means, launch-level CI (above) | mean exceeds the budget |
 | Ring parity | in-run ratio vs Relay `v1.2.0`, `net9.0` | ratio > 1.15 (> 1.05 is WARN) |
-| Allocation | `[MemoryDiagnoser]` | any hot row above 0 B/op |
+| Allocation | `[MemoryDiagnoser]`; `gate` covers gated ids only, ungated rows are checked by hand (Machine block) | any hot row above 0 B/op |
 | R7 | disasm grep, positive control first | Prim probe shows a full fence, or the control shows none |
-| Drift | against the stored baseline of the same (env, TFM) | above 15 % (WARN above 5 %); a FAIL blocks `pack` |
+| Drift | CLI: against the previous ingested run of the same (env, bench id), gated ids only; re-checked by hand against the baseline at `pack` | above 15 % (WARN above 5 %); a FAIL blocks `pack` |
 
 ## Machine block
-`bench-history-cli.py gate --repo .` reads the block below. It checks drift and new allocations only. It does not evaluate the clock budget or the ring parity ratio; read those from the run reports.
+`bench-history-cli.py gate --repo .` reads the block below. It checks drift and new allocations only, both on gated ids only. A new allocation is a row that was at 0 B/op in the previous run and is above 0 in the latest. It does not evaluate the clock budget or the ring parity ratio; read those from the run reports.
+
+Before `pack`, check allocations on the ungated Prim rows by hand in each run report: `UnidBench`, `FixedPointBench`, `FixedStringBench` `Length32` and `Equals16`, `SeqLockBench.WriteRound`, `MpscRingBench` `PrimOnly_*`, `MpscRingContendedBench` and `SpinWaiterBench`.
 
 | Knob | Value | Meaning |
 |---|---|---|
