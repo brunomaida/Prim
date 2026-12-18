@@ -350,13 +350,13 @@
               {
                 "name": "2026-12-15-s1-6-hot-path-audit.md",
                 "type": "report",
-                "path": "/docs/reports/2026-12-15-s1-6-hot-path-audit.md",
+                "path": "/docs/reports/archive/2026-12-15-s1-6-hot-path-audit.md",
                 "title": "Hot-Path Audit — src/Prim (Time, Threading, Buffers)"
               },
               {
                 "name": "2026-12-15-s1-6-resource-cost-map.md",
                 "type": "report",
-                "path": "/docs/reports/2026-12-15-s1-6-resource-cost-map.md",
+                "path": "/docs/reports/archive/2026-12-15-s1-6-resource-cost-map.md",
                 "title": "Resource Cost Map — src/Prim"
               },
               {

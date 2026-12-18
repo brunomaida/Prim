@@ -161,7 +161,7 @@ The full runs are ingested with `--tag comparison --baseline` in [bench history]
 
 ### Before (inferred, not measured)
 
-No before listing exists: `PrimMpscRoundTripDisasm` was created with the edit, and the `918ebab` run had no disassembler. The [S1.6 cost map](2026-12-15-s1-6-resource-cost-map.md) finding #1 infers, per slot address, three field loads (`_basePtr`, `_mask`, `_stride`), two `movsxd` and one `imul`.
+No before listing exists: `PrimMpscRoundTripDisasm` was created with the edit, and the `918ebab` run had no disassembler. The [S1.6 cost map](archive/2026-12-15-s1-6-resource-cost-map.md) finding #1 infers, per slot address, three field loads (`_basePtr`, `_mask`, `_stride`), two `movsxd` and one `imul`.
 
 ### After, `net9.0`
 
