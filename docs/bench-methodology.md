@@ -7,7 +7,7 @@ created: 2026-12-15
 
 # Prim — Benchmark Methodology
 
-Gate method for the BenchmarkDotNet suites: `HfClockBench` (S1.3) and the ring suites `SpscRingBench`, `MpscRingBench` plus the R7 disasm probes (S1.5). Budgets and the drift gate are set in the [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.5 and mirrored in `CLAUDE.md`. Results: [bench history](reports/bench-history/bench-history.md).
+Gate method for these suites: `HfClockBench` (S1.3), the ring suites `SpscRingBench`, `MpscRingBench` plus the R7 disasm probes (S1.5), `SeqLockBench` and `FixedStringBench` (S2.2), and the clock [Endurance test](#clock-endurance) (S2.6, xUnit, not BenchmarkDotNet). Record only, no budget: `UnidBench` and `FixedPointBench` (S2.3), `MpscRingContendedBench` (S2.5), `SpinWaiterBench` (S2.6). Budgets and the drift gate are set in the [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.5 and mirrored in `CLAUDE.md`. Results: [bench history](reports/bench-history/bench-history.md).
 
 Since 2026-12-17 the ring suites `SpscRingBench` and `MpscRingBench` are not in the drift gate: their only gate is the in-run Prim/Relay ratio, checked by hand. Sub-2 ns rows moved more than 15 % between runs of identical hot code, frozen Relay rows included. The spec § 5.5 amendment is pending at Libs S1.5.
 
@@ -57,6 +57,40 @@ Since 2026-12-17 the ring suites `SpscRingBench` and `MpscRingBench` are not in 
 | Noise | A `SpscRing` `RoundTrip` or `MpscRing` `RoundTrip_NoContention` row that still swings above 1.05 between two full runs, with asm identical to Relay except displacements, is WARN-only: it is recorded and never blocks `pack` |
 
 The Noise rule applies to `MpscRing` rows again: Prim zeroes the consumed payload, as Relay does (restored 2026-12-17, [A/B](reports/2026-12-17-s2-6-gate-evidence.md#payload-zeroing-ab)). Its conditions are unchanged, so the asm condition must still be shown per row: Prim's stride and slot addressing differ from Relay's in source.
+
+## SeqLock and FixedString method
+| Rule | Value |
+|---|---|
+| Loop | `PlainRead`, `PrimRead`, `WaveRead` and every `FixedStringBench` row loop x1024 with `OperationsPerInvoke`; `SeqLockBench.WriteRound` is one write per invoke, record only |
+| Job | `--launchCount 3 --iterationCount 30` for budget rows, one run per TFM |
+| Uncertainty | launch-level 95 % CI, as for the clock |
+| Verdicts | PASS, PASS-with-noise, FAIL, as in the clock [Verdicts](#verdicts) |
+| Budget: `SeqLock` read | `SeqLockBench.PrimRead` mean ≤ 2 ns x64 (uncontended) |
+| Budget: `FixedString16.Length` | `FixedStringBench.Length16` mean ≤ 3 ns for every `Chars` (0, 8, 16) |
+| Fence probe | `PrimSeqLockReadDisasm`: the R7 grep (below) must print `0`, per TFM |
+| Positive control | `WaveSeqLockReadDisasm`: the same grep must print `1` or more; a `0` voids the proof |
+
+R7 grep:
+
+```bash
+grep -cE 'lock or +dword|mfence' <asm file>
+```
+
+The disasm probes are not a timing source; time the read with the looped `PrimRead`. Results, listings and load order: [S2.2 report](reports/2026-12-16-s2-2-seqlock-reader-disasm.md).
+
+## Clock Endurance
+`HfClock_UtcNanos_NeverDecreases_LongRun` (`tests/Prim.Tests/Time/HfClockEnduranceTests.cs`, `Category=Endurance`) reads `HfClock.UtcNanos` from up to 4 threads while the resync thread publishes.
+
+| Rule | Value |
+|---|---|
+| Run | manual, one TFM at a time: `dotnet test Prim.sln -c Release -f net9.0 --filter "Category=Endurance" --logger "console;verbosity=detailed"`, then the same with `-f net10.0` |
+| Duration | `PRIM_ENDURANCE_MINUTES`, default 60 |
+| Policy | the sealed policy must be `Periodic`; the interval is its `IntervalMs` |
+| Fails on | any decrease of `UtcNanos`; a version delta below duration / interval (each publish adds 2, so the floor is half the expected publishes); a flat run above interval + 100 ms |
+| Record only | maximum deviation from `DateTime.UtcNow` |
+| Re-run | on the 1.0.0 candidate |
+
+First run: [S2.6 evidence](reports/2026-12-17-s2-6-gate-evidence.md#endurance).
 
 ## Disassembly proof (R7)
 Batch-publish fence removal needs `DisassemblyDiagnoser` proof. Probes: `PrimSpscBatchDisasm` and `RelaySpscBatchDisasm`, one method each (`PublishBatch32`), `[DisassemblyDiagnoser(maxDepth: 2, printSource: true)]`.

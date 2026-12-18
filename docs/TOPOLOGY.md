@@ -13,11 +13,11 @@ Prim is the hot base of the Libs framework. It depends on the BCL only and will 
 
 | Assembly | Role | Latency tier | Key types |
 |---|---|---|---|
-| `Prim` | Hot base package: clock, affinity, rings, padding, native buffers. BCL only. SeqLock and the value types land in later releases | hot (ultra-low-latency), zero-alloc on hot paths | `IClock`, `HfClock`, `SystemClock`, `ManualClock`, `ThreadAffinity`, `SpinWaiter`, `NativeBuffer`, `PaddedLong`, `SpscRing<T>`, `MpscRing<T>` |
+| `Prim` | Hot base package: clock, affinity, topology, rings, padding, native buffers, sequence lock, fixed strings, ids and fixed-point math. BCL only | hot (ultra-low-latency), zero-alloc on hot paths | `IClock`, `HfClock`, `SystemClock`, `ManualClock`, `ThreadAffinity`, `SpinWaiter`, `NativeBuffer`, `PaddedLong`, `SpscRing<T>`, `MpscRing<T>`, `CpuTopology`, `SeqLock`, `FixedString16`, `FixedString32`, `Unid`, `UnidJsonConverter`, `FixedPoint` |
 
 `tests/Prim.Tests` (xUnit, FluentAssertions) and `benchmarks/Prim.Benchmarks` (BenchmarkDotNet entry point) are cold and not listed as assemblies.
 
-Package metadata: `Prim` version 0.1.0, `PackageLicenseExpression` MIT, targets `net9.0;net10.0`. No dependency edge changed in 0.1.0.
+Package metadata: `Prim` version 0.1.0, `PackageLicenseExpression` MIT, targets `net9.0;net10.0`. No dependency edge changed in 0.1.0 or 0.2.0.
 
 ## Dependency Direction Graph
 
