@@ -21,7 +21,7 @@
 | 3a | Build succeeds (zero warnings) | PASS | `dotnet build Prim.sln -c Release -warnaserror --no-incremental`: 0 warnings, 0 errors. |
 | 3b | No banned patterns | PASS | No `DateTime.Now/Today/UtcNow` or `System.Linq` in `src/` outside `UtcAnchor.cs`; A3-A6 tests pass. |
 | 4 | Tests pass | PASS | 252/252 passed, 0 failed, 0 skipped on net9.0 and net10.0 (filter `Category!=Endurance&Category!=Stress&Category!=Perf`). |
-| 4a | Security test coverage | N/A | Owner approved the S2.8 plan with decision `security-gate-4a` Option A (2026-12-18): no auth/PII/financial/public-internet surface. |
+| 4a | Security test coverage | N/A | Owner confirmed when asked on 2026-12-18 (release-1 gate 4a): Prim has no auth/PII/financial/public-internet surface (BCL-only in-process library). |
 | 4b | Web surface | N/A | No `web-surface:` declaration. |
 | 5.0 | changelog.d fragments consolidated | PASS | 8 fragments folded into `[0.2.0] - 2026-12-18`, archived to `changelog.d/archived/0.2.0/`. The S1.7 publish fragment folds here by design (D6). |
 | 5a | CHANGELOG versioned | PASS | `[0.2.0] - 2026-12-18` present; empty `[Unreleased]` above it. |
