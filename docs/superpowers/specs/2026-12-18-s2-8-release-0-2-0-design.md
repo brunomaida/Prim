@@ -48,7 +48,7 @@ This design replaces Tasks 15-17 of the [Prim 0.2 plan](../plans/2026-12-16-s2-1
 | 4 | `release-3` writes `release-notes.md` at the repo root, and nothing ignores it | Dirty tree after the release |
 | 5 | Methodology asks for hand checks at `pack` (clock drift, allocation on ungated rows). Task 15 runs only `gate` | A required check is skipped |
 | 6 | Task 16 checks the `<Version>` in the tag, not the commit inside the package | A package from another commit passes |
-| 7 | `release-3` accepts `WARN` only on 5f, and 5e-bis warns while the ADR log is empty | The run stalls |
+| 7 | `release-3` accepts `WARN` only on 5f, and 5e-bis warns on manifest changes since the last ADR commit | The run stalls |
 | 8 | `release-3` tests with `Category!=Endurance` | Stress and Perf suites run inside the release |
 
 ## Approaches
