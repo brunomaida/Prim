@@ -44,8 +44,8 @@ This design replaces Task 14 of the [Prim 0.2 plan](../plans/2026-12-16-s2-1-pri
 
 | Id | Decision | Source |
 |---|---|---|
-| D1 | The three S1.6 audit files move to `docs/reports/archive/` with their links fixed. Nothing is deleted. Gate 5h then sees only the 0.2 reports | owner, 2026-12-18 |
-| D2 | README and TOPOLOGY keep the `0.1.0` literals in S2.7. The S2.8 version-bump commit moves them: the tag packs the README, and gate 5m needs TOPOLOGY committed after `Directory.Build.props` | design |
+| D1 | The three S1.6 audit files move to `docs/reports/archive/`. Links in live docs are fixed; point-in-time records (archived fragments, implementation reports) keep the old paths. Nothing is deleted. Gate 5h then sees only the 0.2 reports | owner, 2026-12-18 |
+| D2 | README and TOPOLOGY keep the `0.1.0` literals in S2.7. At S2.8 the README moves in the version-bump commit (the tag packs it) and TOPOLOGY in a separate later commit: gate 5m counts a commit that touches both as stale | design |
 | D3 | `Prim.csproj` `<Description>` lists the 0.2 surface | design |
 | D4 | The changelog fold is rehearsed on a scratch copy; the real fold stays in `release-1-checklist` | design |
 
