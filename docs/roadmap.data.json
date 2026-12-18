@@ -6,22 +6,77 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2026-12-18",
+    "end": "2026-12-20",
     "status": "todo",
     "statusLabel": "Planned",
     "tags": [
       "bdn",
+      "bug",
+      "review",
       "scaffold"
     ],
     "progress": 0,
     "docs": [],
     "children": [
       {
+        "id": "S3",
+        "type": "phase",
+        "name": "Prim 0.3: hot-path ADRs and S2 follow-ups",
+        "start": "2026-12-18",
+        "end": "2026-12-20",
+        "status": "todo",
+        "statusLabel": "Registered",
+        "tags": [
+          "bug",
+          "review",
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [],
+        "children": [
+          {
+            "id": "S3.1",
+            "type": "spec",
+            "name": "ADRs D3-D5 and S2 phase-review doc fixes",
+            "start": "2026-12-18",
+            "end": "2026-12-20",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "bug",
+              "review",
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-18-s2-8-release-0-2-0-design.md)",
+                "type": "spec",
+                "path": "/[](superpowers/specs/2026-12-18-s2-8-release-0-2-0-design.md)",
+                "title": "2026-12-18-s2-8-release-0-2-0-design.md)"
+              },
+              {
+                "name": "docs-261218-0-s2-as-built.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/docs-261218-0-s2-as-built.md)",
+                "title": "docs-261218-0-s2-as-built.md)"
+              }
+            ],
+            "reason": "items listed in the As-built section of the S2.8 design",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          }
+        ]
+      },
+      {
         "id": "PRJ",
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2026-12-18",
+        "end": "2026-12-20",
         "statusLabel": "Reference",
         "tags": [
           "bdn",
