@@ -129,7 +129,7 @@ From the S2 phase review. None changes `v0.2.0` or the feed package.
 
 | Severity | Where | Problem | Fix |
 |---|---|---|---|
-| major | [ADR log](../../architecture-decisions.md) | S2 shipped lasting hot-path and API decisions with `adr: none`; `release-action.md` 5e-bis says "no new decision" | ADR D3 (SeqLock reader takes no fence), D4 (MPSC payload zeroing), D5 (`Unid` unique within one process) |
+| major | [ADR log](../../architecture-decisions.md) | S2 shipped lasting hot-path and API decisions with `adr: none`; `release-action.md` 5e-bis says "no new decision" | ADR D3 (SeqLock reader takes no full fence: `ReadBarrier` on `net10.0`, full fence on `net9.0` off x86/x64, no barrier on `net9.0` x86/x64, which relies on RyuJIT load order), ADR D4 (MPSC payload zeroing), ADR D5 (`Unid` unique within one process) |
 | minor | `CHANGELOG.md` `[0.2.0]` | The `MpscRing` zeroing line reads as a change from 0.1.0 | Say "no change from 0.1.0" in the 0.3.0 entry |
 | minor | [S2.5 residuals report](../../reports/2026-12-16-s2-5-ring-residuals.md) | Says payloads are no longer zeroed | Add "Superseded by S2.6 (`ecec32e`)" |
 | minor | [Prim 0.2 plan](../plans/2026-12-16-s2-1-prim-0-2-plan.md), `mpsc-payload-zeroing` callout | Still recommends the reverted option | Point to S2.6 |
