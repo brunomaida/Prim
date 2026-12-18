@@ -4,6 +4,39 @@ All notable changes to Prim are documented here. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
+### Added
+
+- Publish evidence for Prim `0.1.0` on the local feed: `docs/reports/2026-12-16-s1-7-publish-0-1-0.md` (S1.7). ([docs-261216-0-s1-7-publish-0-1-0](changelog.d/archived/0.2.0/docs-261216-0-s1-7-publish-0-1-0.md))
+- Prim 0.2 implementation plan: 17 tasks for `Prim.Sync.SeqLock`, `Prim.Text.FixedString16/32`, `Prim.Identity.Unid`, `Prim.Numerics.FixedPoint` and `Prim.Threading.CpuTopology`, the 0.1 ring and bench residuals, the clock Endurance evidence, and the 0.2.0 release and local feed publish. ([docs-261216-0-s2-1-prim-0-2-plan](changelog.d/archived/0.2.0/docs-261216-0-s2-1-prim-0-2-plan.md))
+- Roadmap macro `S2` with leaves S2.1 to S2.8 (plan, sync and text, identity and numerics, threading, buffers residuals, gate evidence, release preparation, release and feed publish). ([docs-261216-0-s2-1-prim-0-2-plan](changelog.d/archived/0.2.0/docs-261216-0-s2-1-prim-0-2-plan.md))
+- `Prim.Sync.SeqLock`: single-writer sequence lock, 128 B, with a reader that takes no full fence (S2.2). ([feature-261216-0-s2-2-sync-text](changelog.d/archived/0.2.0/feature-261216-0-s2-2-sync-text.md))
+- `Prim.Text.FixedString16` and `FixedString32`: inline fixed-capacity strings (32 B and 64 B). ([feature-261216-0-s2-2-sync-text](changelog.d/archived/0.2.0/feature-261216-0-s2-2-sync-text.md))
+- `SeqLockBench`, `FixedStringBench` and the reader fence probes; proof in `docs/reports/2026-12-16-s2-2-seqlock-reader-disasm.md`. ([feature-261216-0-s2-2-sync-text](changelog.d/archived/0.2.0/feature-261216-0-s2-2-sync-text.md))
+- `Prim.Identity.Unid`: 8-byte time-ordered identifier with an injected `IClock` and JSON converter; unique within one process only, under the clock conditions documented on `NewId`. ([feature-261216-0-s2-3-identity-numerics](changelog.d/archived/0.2.0/feature-261216-0-s2-3-identity-numerics.md))
+- `Prim.Numerics.FixedPoint`: scale constants, `ScaleOf`, `Multiply`, `Divide`, `ToDouble`, `FromDouble`, `ToDoubleByPower`, `FromDoubleByPower`. ([feature-261216-0-s2-3-identity-numerics](changelog.d/archived/0.2.0/feature-261216-0-s2-3-identity-numerics.md))
+- `Prim.Threading.CpuTopology.LogicalCount`: online logical processors across all groups, falling back to `Environment.ProcessorCount`. ([feature-261216-0-s2-4-threading-topology](changelog.d/archived/0.2.0/feature-261216-0-s2-4-threading-topology.md))
+- Linux affinity evidence for `ThreadAffinity` from the hosted ubuntu run. ([feature-261216-0-s2-4-threading-topology](changelog.d/archived/0.2.0/feature-261216-0-s2-4-threading-topology.md))
+- `MpscRingContendedBench` (2 and 4 producers) and the `PrimMpscRoundTripDisasm` probe. ([feature-261216-0-s2-5-buffers-residuals](changelog.d/archived/0.2.0/feature-261216-0-s2-5-buffers-residuals.md))
+- Ring residuals report: `docs/reports/2026-12-16-s2-5-ring-residuals.md`. ([feature-261216-0-s2-5-buffers-residuals](changelog.d/archived/0.2.0/feature-261216-0-s2-5-buffers-residuals.md))
+- `HfClock.UtcNanos` endurance test (60 min per TFM, both passed) and `SpinWaiterBench` record-only rows. ([test-261217-0-s2-6-gate-evidence](changelog.d/archived/0.2.0/test-261217-0-s2-6-gate-evidence.md))
+- S2.6 gate evidence report: gate passes on `net9.0` and `net10.0` (1 WARN-only ring row; `net10.0` `UtcNanos` PASS-with-noise). ([test-261217-0-s2-6-gate-evidence](changelog.d/archived/0.2.0/test-261217-0-s2-6-gate-evidence.md))
+
+### Changed
+
+- Public API snapshot: the 0.2 lines moved to `PublicAPI.Shipped.txt`; package description names the 0.2 surface. ([chore-261218-0-s2-7-release-0-2-0](changelog.d/archived/0.2.0/chore-261218-0-s2-7-release-0-2-0.md))
+- README, `TOPOLOGY.md`, `CLAUDE.md` and bench methodology (SeqLock, FixedString and clock Endurance) describe 0.2. ([chore-261218-0-s2-7-release-0-2-0](changelog.d/archived/0.2.0/chore-261218-0-s2-7-release-0-2-0.md))
+- The 0.1 hot-path audit and cost map moved to `docs/reports/archive/`; 0.2 delta reports added (0 block, 1 warn: `FixedPoint` `Int128` path). ([chore-261218-0-s2-7-release-0-2-0](changelog.d/archived/0.2.0/chore-261218-0-s2-7-release-0-2-0.md))
+- `SeqLock.BeginWrite` and `EndWrite` are `AggressiveInlining`. ([feature-261216-0-s2-2-sync-text](changelog.d/archived/0.2.0/feature-261216-0-s2-2-sync-text.md))
+- XML docs: `FixedString*` zero-tail guarantee excludes sources with an embedded `\0`; the `net9.0` load-order note names its evidence. ([feature-261216-0-s2-2-sync-text](changelog.d/archived/0.2.0/feature-261216-0-s2-2-sync-text.md))
+- `MpscRing` computes the slot stride per type and hoists slot addressing in batches. ([feature-261216-0-s2-5-buffers-residuals](changelog.d/archived/0.2.0/feature-261216-0-s2-5-buffers-residuals.md))
+- `SpscRing` batches copy at most two contiguous segments. On a disposed ring that still holds items, `TryConsumeBatch` with an empty destination now throws `NullReferenceException` (0.1 returned 0). ([feature-261216-0-s2-5-buffers-residuals](changelog.d/archived/0.2.0/feature-261216-0-s2-5-buffers-residuals.md))
+- Sub-ns ring round-trip rows loop x1024; their 0.1 history is not comparable. ([feature-261216-0-s2-5-buffers-residuals](changelog.d/archived/0.2.0/feature-261216-0-s2-5-buffers-residuals.md))
+- `MpscRing` `TryConsume` / `TryConsumeBatch` zero the consumed payload again (reverses `mpsc-payload-zeroing` Option A). ([test-261217-0-s2-6-gate-evidence](changelog.d/archived/0.2.0/test-261217-0-s2-6-gate-evidence.md))
+- Bench drift gate covers budgeted Prim rows outside the ring suites (15 % fail, 5 % warn, no noise band). Ring suites: in-run Prim/Relay ratio only, by hand. ([test-261217-0-s2-6-gate-evidence](changelog.d/archived/0.2.0/test-261217-0-s2-6-gate-evidence.md))
+- Methodology: the noise rule applies to `MpscRing` rows again. ([test-261217-0-s2-6-gate-evidence](changelog.d/archived/0.2.0/test-261217-0-s2-6-gate-evidence.md))
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
