@@ -48,8 +48,8 @@
     "released": true,
     "start": "2026-12-15",
     "end": "2026-12-18",
-    "status": "wip",
-    "statusLabel": "In Progress",
+    "status": "done",
+    "statusLabel": "Released",
     "tags": [
       "analysis",
       "bug",
@@ -60,7 +60,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 98,
+    "progress": 100,
     "docs": [],
     "children": [
       {
@@ -466,8 +466,8 @@
         "name": "Prim 0.2: SeqLock, FixedString16/32, Unid, FixedPoint, CpuTopology",
         "start": "2026-12-15",
         "end": "2026-12-18",
-        "status": "wip",
-        "statusLabel": "In Progress",
+        "status": "done",
+        "statusLabel": "Completed",
         "tags": [
           "analysis",
           "bug",
@@ -478,7 +478,7 @@
           "scaffold",
           "tests"
         ],
-        "progress": 95,
+        "progress": 100,
         "docs": [],
         "children": [
           {
@@ -819,12 +819,12 @@
             "name": "Prim 0.2.0 release and local feed publish",
             "start": "2026-12-15",
             "end": "2026-12-18",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "scaffold"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
                 "name": "2026-12-15-libs-framework-v1-design.md)",
@@ -837,6 +837,24 @@
                 "type": "spec",
                 "path": "/[](superpowers/plans/2026-12-18-s2-8-release-0-2-0.md)",
                 "title": "2026-12-18-s2-8-release-0-2-0.md)"
+              },
+              {
+                "name": "chore-261218-0-s2-8-release-0-2-0.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/chore-261218-0-s2-8-release-0-2-0.md)",
+                "title": "chore-261218-0-s2-8-release-0-2-0.md)"
+              },
+              {
+                "name": "2026-12-18-s2-8-publish-0-2-0.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-18-s2-8-publish-0-2-0.md",
+                "title": "Prim 0.2.0 release and local feed publish (S2.8)"
+              },
+              {
+                "name": "2026-12-18-s2-8-release-0-2-0.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-18-s2-8-release-0-2-0.md",
+                "title": "Implementation Report — s2-8-release-0-2-0"
               }
             ],
             "reason": "Libs S1.8 gate needs Prim 0.2 on the feed",
