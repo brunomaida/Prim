@@ -3,7 +3,7 @@
     <PackageId>Prim</PackageId>
     <AssemblyName>Prim</AssemblyName>
     <RootNamespace>Prim</RootNamespace>
-    <Description>Hot-path primitives: clock, CPU affinity, SPSC/MPSC rings, padding and native buffers. BCL only, zero dependencies.</Description>
+    <Description>Hot-path primitives: clock, CPU affinity and topology, SPSC/MPSC rings, padding, native buffers, SeqLock, fixed strings, Unid and fixed-point math. BCL only, zero dependencies.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>

@@ -1,0 +1,57 @@
+{
+  "timestamp_utc": "2026-12-16T18:30:12Z",
+  "suite": "Prim.Benchmarks.Buffers.MpscRingContendedBench",
+  "tag": "comparison",
+  "env_key": "611b0e15",
+  "env": {
+    "cpu": "12th Gen Intel Core i7-12700",
+    "cores": 12,
+    "os": "Windows 11 (10.0.26300.10251)",
+    "runtime": ".NET 10.0.13 (10.0.13, 10.0.1326.50504)",
+    "bdn_version": "0.15.8",
+    "arch": "X64"
+  },
+  "git_sha": "1ae2fbf",
+  "git_dirty": true,
+  "source": "ingest",
+  "confidence": "high",
+  "baseline": true,
+  "records": [
+    {
+      "bench_id": "Prim.Benchmarks.Buffers.MpscRingContendedBench.Drain(Producers: 2)",
+      "suite": "Prim.Benchmarks.Buffers.MpscRingContendedBench",
+      "unit": "ns",
+      "mean": 38.04049869791667,
+      "median": 38.22008203125,
+      "stddev": 0.6887018875699589,
+      "min": 36.15165625,
+      "max": 38.66616015625,
+      "p95": 38.627594531250004,
+      "p99": 38.627594531250004,
+      "alloc_bytes": 0,
+      "gen0": 0,
+      "gen1": 0,
+      "gen2": 0,
+      "extra": {}
+    },
+    {
+      "bench_id": "Prim.Benchmarks.Buffers.MpscRingContendedBench.Drain(Producers: 4)",
+      "suite": "Prim.Benchmarks.Buffers.MpscRingContendedBench",
+      "unit": "ns",
+      "mean": 37.41905208333333,
+      "median": 37.369,
+      "stddev": 0.49998187383148335,
+      "min": 36.3726484375,
+      "max": 38.208078125,
+      "p95": 38.122732812500004,
+      "p99": 38.122732812500004,
+      "alloc_bytes": 0,
+      "gen0": 0,
+      "gen1": 0,
+      "gen2": 0,
+      "extra": {}
+    }
+  ],
+  "run_id": "4a2fed4e4866b3ca",
+  "methodology_version": ""
+}

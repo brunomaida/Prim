@@ -22,7 +22,7 @@ Hot base of the Libs framework: clock, CPU affinity, SPSC/MPSC rings, padding, n
 `src/Prim/` is hot. Tests and benchmarks are cold. Source: `.claude/config/path-tiers.json`. Opt-out markers: `// [cold-path]`, `// [warm-ok]`.
 
 ## Architecture invariants
-Declared `Architecture | Commit gate | included`. Enforced in `tests/Prim.Tests/Architecture/ArchitectureTests.cs` (A2-A7, A10, A11; source-scan helper `SourceScan.cs`), `tests/Prim.Tests/Buffers/LayoutTests.cs` (A8, `PaddedLong` only until `SeqLock` and the string types land) and `tests/Prim.Tests/Buffers/RingConstraintTests.cs` (A9).
+Declared `Architecture | Commit gate | included`. Enforced in `tests/Prim.Tests/Architecture/ArchitectureTests.cs` (A2-A7, A10, A11; source-scan helper `SourceScan.cs`), `tests/Prim.Tests/Buffers/LayoutTests.cs` (A8) and `tests/Prim.Tests/Buffers/RingConstraintTests.cs` (A9).
 
 | Id | Invariant |
 |---|---|
@@ -52,7 +52,7 @@ Every hot path is 0 B/op (`[MemoryDiagnoser]`). Baselines are keyed by (env, TFM
 bench-drift-tiers: pass=5, warn=15
 bench-hot-path-globs: src/Prim
 
-Gate: drift ≤ 5 % PASS, ≤ 15 % WARN, above FAIL. A FAIL blocks `pack`. Batch-publish fence removal needs `DisassemblyDiagnoser` proof (R7).
+Gate: drift ≤ 5 % PASS, ≤ 15 % WARN, above FAIL; ring suites (`SpscRing`, `MpscRing`) are judged by the in-run Prim/Relay ratio instead of drift. A FAIL blocks `pack`. Batch-publish fence removal needs `DisassemblyDiagnoser` proof (R7).
 
 ## Testing
 Frameworks: xUnit, FluentAssertions `6.12.1` (v8 changed license), BenchmarkDotNet. Method naming `Method_Scenario_Expected`.
