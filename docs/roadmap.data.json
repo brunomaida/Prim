@@ -7,11 +7,51 @@
     "released": false,
     "start": "2026-12-15",
     "end": "2026-12-18",
+    "status": "todo",
+    "statusLabel": "Planned",
+    "tags": [
+      "bdn",
+      "scaffold"
+    ],
+    "progress": 0,
+    "docs": [],
+    "children": [
+      {
+        "id": "PRJ",
+        "type": "phase",
+        "name": "Project & Cross-cutting Docs",
+        "start": "2026-12-15",
+        "end": "2026-12-18",
+        "statusLabel": "Reference",
+        "tags": [
+          "bdn",
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [
+          {
+            "name": "bench-history.md",
+            "type": "report",
+            "path": "/docs/reports/bench-history/bench-history.md",
+            "title": "Benchmark History"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "REL:0.2.0",
+    "type": "release",
+    "name": "0.2.0 · 2026-12-18",
+    "version": "0.2.0",
+    "released": true,
+    "start": "2026-12-15",
+    "end": "2026-12-18",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
       "analysis",
-      "bdn",
       "bug",
       "docs",
       "hot-path",
@@ -20,7 +60,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 72,
+    "progress": 96,
     "docs": [],
     "children": [
       {
@@ -73,7 +113,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           }
         ]
@@ -139,7 +179,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -185,7 +225,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -225,7 +265,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -264,7 +304,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -310,7 +350,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -370,7 +410,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -401,7 +441,7 @@
               {
                 "name": "docs-261216-0-s1-7-publish-0-1-0.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/docs-261216-0-s1-7-publish-0-1-0.md)",
+                "path": "/[](../changelog.d/archived/0.2.0/docs-261216-0-s1-7-publish-0-1-0.md)",
                 "title": "docs-261216-0-s1-7-publish-0-1-0.md)"
               },
               {
@@ -415,7 +455,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           }
         ]
@@ -469,7 +509,7 @@
               {
                 "name": "docs-261216-0-s2-1-prim-0-2-plan.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/docs-261216-0-s2-1-prim-0-2-plan.md)",
+                "path": "/[](../changelog.d/archived/0.2.0/docs-261216-0-s2-1-prim-0-2-plan.md)",
                 "title": "docs-261216-0-s2-1-prim-0-2-plan.md)"
               },
               {
@@ -483,7 +523,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -516,7 +556,7 @@
               {
                 "name": "feature-261216-0-s2-2-sync-text.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/feature-261216-0-s2-2-sync-text.md)",
+                "path": "/[](../changelog.d/archived/0.2.0/feature-261216-0-s2-2-sync-text.md)",
                 "title": "feature-261216-0-s2-2-sync-text.md)"
               },
               {
@@ -530,7 +570,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -562,7 +602,7 @@
               {
                 "name": "feature-261216-0-s2-3-identity-numerics.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/feature-261216-0-s2-3-identity-numerics.md)",
+                "path": "/[](../changelog.d/archived/0.2.0/feature-261216-0-s2-3-identity-numerics.md)",
                 "title": "feature-261216-0-s2-3-identity-numerics.md)"
               }
             ],
@@ -570,7 +610,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -602,7 +642,7 @@
               {
                 "name": "feature-261216-0-s2-4-threading-topology.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/feature-261216-0-s2-4-threading-topology.md)",
+                "path": "/[](../changelog.d/archived/0.2.0/feature-261216-0-s2-4-threading-topology.md)",
                 "title": "feature-261216-0-s2-4-threading-topology.md)"
               },
               {
@@ -616,7 +656,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -650,7 +690,7 @@
               {
                 "name": "feature-261216-0-s2-5-buffers-residuals.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/feature-261216-0-s2-5-buffers-residuals.md)",
+                "path": "/[](../changelog.d/archived/0.2.0/feature-261216-0-s2-5-buffers-residuals.md)",
                 "title": "feature-261216-0-s2-5-buffers-residuals.md)"
               },
               {
@@ -664,7 +704,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -696,7 +736,7 @@
               {
                 "name": "test-261217-0-s2-6-gate-evidence.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/test-261217-0-s2-6-gate-evidence.md)",
+                "path": "/[](../changelog.d/archived/0.2.0/test-261217-0-s2-6-gate-evidence.md)",
                 "title": "test-261217-0-s2-6-gate-evidence.md)"
               },
               {
@@ -710,7 +750,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -744,7 +784,7 @@
               {
                 "name": "chore-261218-0-s2-7-release-0-2-0.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/chore-261218-0-s2-7-release-0-2-0.md)",
+                "path": "/[](../changelog.d/archived/0.2.0/chore-261218-0-s2-7-release-0-2-0.md)",
                 "title": "chore-261218-0-s2-7-release-0-2-0.md)"
               },
               {
@@ -770,7 +810,7 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           },
           {
@@ -803,32 +843,10 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.0",
             "verBadge": null
           }
         ]
-      },
-      {
-        "id": "PRJ",
-        "type": "phase",
-        "name": "Project & Cross-cutting Docs",
-        "start": "2026-12-15",
-        "end": "2026-12-18",
-        "statusLabel": "Reference",
-        "tags": [
-          "bdn",
-          "scaffold"
-        ],
-        "progress": 0,
-        "docs": [
-          {
-            "name": "bench-history.md",
-            "type": "report",
-            "path": "/docs/reports/bench-history/bench-history.md",
-            "title": "Benchmark History"
-          }
-        ],
-        "children": []
       }
     ]
   }
