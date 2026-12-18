@@ -1,0 +1,57 @@
+{
+  "timestamp_utc": "2026-12-17T17:25:56Z",
+  "suite": "Prim.Benchmarks.Threading.SpinWaiterBench",
+  "tag": "micro",
+  "env_key": "596650fb",
+  "env": {
+    "cpu": "12th Gen Intel Core i7-12700",
+    "cores": 12,
+    "os": "Windows 11 (10.0.26300.10251)",
+    "runtime": ".NET 9.0.19 (9.0.19, 9.0.1926.36724)",
+    "bdn_version": "0.15.8",
+    "arch": "X64"
+  },
+  "git_sha": "b9e277e",
+  "git_dirty": true,
+  "source": "ingest",
+  "confidence": "high",
+  "baseline": true,
+  "records": [
+    {
+      "bench_id": "Prim.Benchmarks.Threading.SpinWaiterBench.BusySpin_Wait",
+      "suite": "Prim.Benchmarks.Threading.SpinWaiterBench",
+      "unit": "ns",
+      "mean": 40.706119367054534,
+      "median": 40.627285838127136,
+      "stddev": 0.6089515701191406,
+      "min": 39.86425995826721,
+      "max": 41.642385721206665,
+      "p95": 41.59581273794174,
+      "p99": 41.59581273794174,
+      "alloc_bytes": 0,
+      "gen0": 0,
+      "gen1": 0,
+      "gen2": 0,
+      "extra": {}
+    },
+    {
+      "bench_id": "Prim.Benchmarks.Threading.SpinWaiterBench.SpinThenYield_Wait",
+      "suite": "Prim.Benchmarks.Threading.SpinWaiterBench",
+      "unit": "ns",
+      "mean": 288.2339859008789,
+      "median": 287.81232833862305,
+      "stddev": 2.1956460424625175,
+      "min": 284.7938537597656,
+      "max": 293.3253765106201,
+      "p95": 291.77250385284424,
+      "p99": 291.77250385284424,
+      "alloc_bytes": 0,
+      "gen0": 0,
+      "gen1": 0,
+      "gen2": 0,
+      "extra": {}
+    }
+  ],
+  "run_id": "b831e1b185c3ab87",
+  "methodology_version": "1"
+}

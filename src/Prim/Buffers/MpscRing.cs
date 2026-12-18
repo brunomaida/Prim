@@ -160,7 +160,7 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
     }
 
     /// <summary>Attempts to consume an item. Returns false when the head slot is not yet flagged. Consumer thread only.</summary>
-    /// <remarks>Consumed payload bytes are not zeroed: they stay in native memory until overwritten. Dispose does not clear them.</remarks>
+    /// <remarks>Consumed payload bytes are zeroed before the slot is released. Dispose does not clear unconsumed payloads.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool TryConsume(out T item)
     {
@@ -174,6 +174,7 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
         }
 
         item = Unsafe.AsRef<T>(slot + 64);
+        Unsafe.InitBlockUnaligned(ref Unsafe.As<T, byte>(ref Unsafe.AsRef<T>(slot + 64)), 0, (uint)sizeof(T));
         Volatile.Write(ref Unsafe.AsRef<int>(slot), 0);
         Volatile.Write(ref _head.Value, pos + 1);
         return true;
@@ -184,7 +185,7 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
     /// <see cref="Volatile.Read(ref int)"/> and one <see cref="Volatile.Write(ref int, int)"/> per slot, one
     /// <see cref="Volatile.Write(ref long, long)"/> of the head at the end. Returns the item count written. Consumer thread only.
     /// </summary>
-    /// <remarks>Consumed payload bytes are not zeroed: they stay in native memory until overwritten. Dispose does not clear them.</remarks>
+    /// <remarks>Consumed payload bytes are zeroed before each slot is released. Dispose does not clear unconsumed payloads.</remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int TryConsumeBatch(Span<T> dest)
     {
@@ -198,6 +199,7 @@ public sealed unsafe class MpscRing<T> : IDisposable where T : unmanaged
             byte* slot = basePtr + ((pos + n) & mask) * Stride;
             if (Volatile.Read(ref Unsafe.AsRef<int>(slot)) == 0) break;
             dest[n] = Unsafe.AsRef<T>(slot + 64);
+            Unsafe.InitBlockUnaligned(ref Unsafe.As<T, byte>(ref Unsafe.AsRef<T>(slot + 64)), 0, (uint)sizeof(T));
             Volatile.Write(ref Unsafe.AsRef<int>(slot), 0);
             n++;
         }

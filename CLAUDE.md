@@ -52,7 +52,7 @@ Every hot path is 0 B/op (`[MemoryDiagnoser]`). Baselines are keyed by (env, TFM
 bench-drift-tiers: pass=5, warn=15
 bench-hot-path-globs: src/Prim
 
-Gate: drift ≤ 5 % PASS, ≤ 15 % WARN, above FAIL. A FAIL blocks `pack`. Batch-publish fence removal needs `DisassemblyDiagnoser` proof (R7).
+Gate: drift ≤ 5 % PASS, ≤ 15 % WARN, above FAIL; ring suites (`SpscRing`, `MpscRing`) are judged by the in-run Prim/Relay ratio instead of drift. A FAIL blocks `pack`. Batch-publish fence removal needs `DisassemblyDiagnoser` proof (R7).
 
 ## Testing
 Frameworks: xUnit, FluentAssertions `6.12.1` (v8 changed license), BenchmarkDotNet. Method naming `Method_Scenario_Expected`.

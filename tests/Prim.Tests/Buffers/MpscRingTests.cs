@@ -173,6 +173,72 @@ public sealed unsafe class MpscRingTests
     }
 
     [Fact]
+    public void MpscRing_TryConsume_ZeroesSlotForReuse()
+    {
+        using var ring = new MpscRing<Entry64>(4);
+        Entry64 filled = FilledEntry();
+        ring.TryPublish(filled).Should().BeTrue();
+        byte* basePtr = ring.BasePtrForTests;
+
+        ring.TryConsume(out Entry64 item).Should().BeTrue();
+
+        Bytes(item).ToArray().Should().OnlyContain(b => b == 0xAB);
+        Payload(basePtr, 0).ToArray().Should().OnlyContain(b => b == 0);
+    }
+
+    [Fact]
+    public void MpscRing_TryConsumeBatch_ZeroesConsumedSlotsOnly()
+    {
+        using var ring = new MpscRing<Entry64>(4);
+        Entry64 filled = FilledEntry();
+        for (int i = 0; i < 3; i++)
+            ring.TryPublish(filled).Should().BeTrue();
+        byte* basePtr = ring.BasePtrForTests;
+        Span<Entry64> dest = stackalloc Entry64[2];
+
+        ring.TryConsumeBatch(dest).Should().Be(2);
+
+        Bytes(dest[1]).ToArray().Should().OnlyContain(b => b == 0xAB);
+        Payload(basePtr, 0).ToArray().Should().OnlyContain(b => b == 0);
+        Payload(basePtr, 1).ToArray().Should().OnlyContain(b => b == 0);
+        Payload(basePtr, 2).ToArray().Should().OnlyContain(b => b == 0xAB);
+    }
+
+    [Fact]
+    public void MpscRing_TryConsumeBatch_AcrossWrap_ZeroesWrappedSlots()
+    {
+        using var ring = new MpscRing<Entry64>(4);
+        Entry64 filled = FilledEntry();
+        Span<Entry64> dest = stackalloc Entry64[4];
+        for (int i = 0; i < 3; i++)
+            ring.TryPublish(filled).Should().BeTrue();
+        ring.TryConsumeBatch(dest).Should().Be(3);
+        for (int i = 0; i < 3; i++)
+            ring.TryPublish(filled).Should().BeTrue();          // slots 3, 0, 1
+        byte* basePtr = ring.BasePtrForTests;
+
+        ring.TryConsumeBatch(dest).Should().Be(3);
+
+        Payload(basePtr, 3).ToArray().Should().OnlyContain(b => b == 0);
+        Payload(basePtr, 0).ToArray().Should().OnlyContain(b => b == 0);
+        Payload(basePtr, 1).ToArray().Should().OnlyContain(b => b == 0);
+    }
+
+    [Fact]
+    public void MpscRing_TryConsumeBatch_StopsAtUnflaggedSlot_LeavesItsPayload()
+    {
+        using var ring = new MpscRing<Entry64>(4);
+        ring.TryPublish(FilledEntry()).Should().BeTrue();
+        byte* basePtr = ring.BasePtrForTests;
+        new Span<byte>(basePtr + 128 + 64, sizeof(Entry64)).Fill(0xAB);   // slot 1: payload written, flag not set
+        Span<Entry64> dest = stackalloc Entry64[4];
+
+        ring.TryConsumeBatch(dest).Should().Be(1);
+
+        Payload(basePtr, 1).ToArray().Should().OnlyContain(b => b == 0xAB);
+    }
+
+    [Fact]
     public void MpscRing_Reset_ClearsFlagsAndEmptiesRing()
     {
         using var ring = new MpscRing<long>(4);
@@ -320,6 +386,19 @@ public sealed unsafe class MpscRingTests
         public byte B;
         public byte C;
     }
+
+    // Every one of the 64 bytes is non-zero, so a short zeroing length cannot pass.
+    private static Entry64 FilledEntry()
+    {
+        Entry64 e = default;
+        new Span<byte>(&e, sizeof(Entry64)).Fill(0xAB);
+        return e;
+    }
+
+    private static ReadOnlySpan<byte> Bytes(in Entry64 e) => MemoryMarshal.AsBytes(new ReadOnlySpan<Entry64>(in e));
+
+    // Entry64 slot: 128 B stride, payload at offset 64.
+    private static ReadOnlySpan<byte> Payload(byte* basePtr, int slot) => new(basePtr + slot * 128 + 64, sizeof(Entry64));
 
     private static void AssertSlotOffsets<T>(int stride, T first, T second) where T : unmanaged
     {
