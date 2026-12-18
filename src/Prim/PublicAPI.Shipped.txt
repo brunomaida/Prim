@@ -88,3 +88,70 @@ Prim.Buffers.SpscRing<T>.WriteSlot(long tail, in T item) -> void
 static Prim.Buffers.NativeBuffer.AllocZeroedAligned(nuint bytes, nuint alignment = 64) -> void*
 static Prim.Buffers.NativeBuffer.BytesOutstanding -> long
 static Prim.Buffers.NativeBuffer.FreeAligned(void* p, nuint bytes) -> void
+Prim.Sync.SeqLock
+Prim.Sync.SeqLock.BeginRead() -> long
+Prim.Sync.SeqLock.BeginWrite() -> void
+Prim.Sync.SeqLock.EndWrite() -> void
+Prim.Sync.SeqLock.SeqLock() -> void
+Prim.Sync.SeqLock.TryEndRead(long sequence) -> bool
+Prim.Text.FixedString16
+Prim.Text.FixedString16.AsSpan() -> System.ReadOnlySpan<char>
+Prim.Text.FixedString16.Equals(Prim.Text.FixedString16 other) -> bool
+Prim.Text.FixedString16.FixedString16() -> void
+Prim.Text.FixedString16.Length.get -> int
+Prim.Text.FixedString16.Write(System.ReadOnlySpan<char> source) -> int
+Prim.Text.FixedString32
+Prim.Text.FixedString32.AsSpan() -> System.ReadOnlySpan<char>
+Prim.Text.FixedString32.Equals(Prim.Text.FixedString32 other) -> bool
+Prim.Text.FixedString32.FixedString32() -> void
+Prim.Text.FixedString32.Length.get -> int
+Prim.Text.FixedString32.Write(System.ReadOnlySpan<char> source) -> int
+const Prim.Text.FixedString16.Capacity = 16 -> int
+const Prim.Text.FixedString32.Capacity = 32 -> int
+override Prim.Text.FixedString16.Equals(object? obj) -> bool
+override Prim.Text.FixedString16.GetHashCode() -> int
+override Prim.Text.FixedString16.ToString() -> string!
+override Prim.Text.FixedString32.Equals(object? obj) -> bool
+override Prim.Text.FixedString32.GetHashCode() -> int
+override Prim.Text.FixedString32.ToString() -> string!
+static Prim.Text.FixedString16.operator !=(Prim.Text.FixedString16 left, Prim.Text.FixedString16 right) -> bool
+static Prim.Text.FixedString16.operator ==(Prim.Text.FixedString16 left, Prim.Text.FixedString16 right) -> bool
+static Prim.Text.FixedString32.operator !=(Prim.Text.FixedString32 left, Prim.Text.FixedString32 right) -> bool
+static Prim.Text.FixedString32.operator ==(Prim.Text.FixedString32 left, Prim.Text.FixedString32 right) -> bool
+Prim.Identity.Unid
+Prim.Identity.Unid.CompareTo(Prim.Identity.Unid other) -> int
+Prim.Identity.Unid.Equals(Prim.Identity.Unid other) -> bool
+Prim.Identity.Unid.IsEmpty.get -> bool
+Prim.Identity.Unid.Raw.get -> long
+Prim.Identity.Unid.ToString(string? format, System.IFormatProvider? fp) -> string!
+Prim.Identity.Unid.Unid() -> void
+Prim.Identity.Unid.Unid(long value) -> void
+Prim.Identity.UnidJsonConverter
+Prim.Identity.UnidJsonConverter.UnidJsonConverter() -> void
+Prim.Numerics.FixedPoint
+const Prim.Numerics.FixedPoint.Scale10 = 10000000000 -> long
+const Prim.Numerics.FixedPoint.Scale2 = 100 -> long
+const Prim.Numerics.FixedPoint.Scale4 = 10000 -> long
+const Prim.Numerics.FixedPoint.Scale6 = 1000000 -> long
+const Prim.Numerics.FixedPoint.Scale8 = 100000000 -> long
+override Prim.Identity.Unid.Equals(object? obj) -> bool
+override Prim.Identity.Unid.GetHashCode() -> int
+override Prim.Identity.Unid.ToString() -> string!
+override Prim.Identity.UnidJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Prim.Identity.Unid
+override Prim.Identity.UnidJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Prim.Identity.Unid value, System.Text.Json.JsonSerializerOptions! options) -> void
+static Prim.Identity.Unid.FromGuidHash(System.Guid guid) -> Prim.Identity.Unid
+static Prim.Identity.Unid.NewId(Prim.Time.IClock! clock) -> Prim.Identity.Unid
+static Prim.Identity.Unid.Parse(System.ReadOnlySpan<char> hex) -> Prim.Identity.Unid
+static Prim.Identity.Unid.TryParse(System.ReadOnlySpan<char> hex, out Prim.Identity.Unid id) -> bool
+static Prim.Identity.Unid.operator !=(Prim.Identity.Unid a, Prim.Identity.Unid b) -> bool
+static Prim.Identity.Unid.operator ==(Prim.Identity.Unid a, Prim.Identity.Unid b) -> bool
+static Prim.Numerics.FixedPoint.Divide(long a, long b, long scale) -> long
+static Prim.Numerics.FixedPoint.FromDouble(double value, long scale) -> long
+static Prim.Numerics.FixedPoint.FromDoubleByPower(double value, byte decimalPower) -> long
+static Prim.Numerics.FixedPoint.Multiply(long a, long b, long scale) -> long
+static Prim.Numerics.FixedPoint.ScaleOf(byte decimalPower) -> long
+static Prim.Numerics.FixedPoint.ToDouble(long value, long scale) -> double
+static Prim.Numerics.FixedPoint.ToDoubleByPower(long value, byte decimalPower) -> double
+static readonly Prim.Identity.Unid.Empty -> Prim.Identity.Unid
+Prim.Threading.CpuTopology
+static Prim.Threading.CpuTopology.LogicalCount.get -> int
