@@ -56,10 +56,10 @@
                 "title": "2026-12-18-s2-8-release-0-2-0-design.md)"
               },
               {
-                "name": "docs-261218-0-s3-1-s2-as-built.md",
+                "name": "docs-261218-0-s2-as-built.md)",
                 "type": "report",
-                "path": "/changelog.d/docs-261218-0-s3-1-s2-as-built.md",
-                "title": "docs-261218-0-s3-1-s2-as-built.md"
+                "path": "/[](../changelog.d/docs-261218-0-s2-as-built.md)",
+                "title": "docs-261218-0-s2-as-built.md)"
               }
             ],
             "reason": "items listed in the As-built section of the S2.8 design",
