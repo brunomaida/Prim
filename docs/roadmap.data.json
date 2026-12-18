@@ -717,7 +717,7 @@
             "type": "spec",
             "name": "Prim 0.2.0 release preparation",
             "start": "2026-12-15",
-            "end": "2026-12-17",
+            "end": "2026-12-18",
             "status": "wip",
             "statusLabel": "In Progress",
             "tags": [
@@ -732,10 +732,10 @@
                 "title": "2026-12-15-libs-framework-v1-design.md)"
               },
               {
-                "name": "2026-12-16-s2-1-prim-0-2-plan.md)",
+                "name": "2026-12-18-s2-7-release-prep.md)",
                 "type": "spec",
-                "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
-                "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+                "path": "/[](superpowers/plans/2026-12-18-s2-7-release-prep.md)",
+                "title": "2026-12-18-s2-7-release-prep.md)"
               }
             ],
             "reason": "docs, API snapshot, cost-map and hot-path deltas ready before the version bump and tag",
