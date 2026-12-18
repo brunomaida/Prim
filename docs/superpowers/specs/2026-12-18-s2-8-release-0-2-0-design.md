@@ -34,7 +34,7 @@ This design replaces Tasks 15-17 of the [Prim 0.2 plan](../plans/2026-12-16-s2-1
 ## Constraints
 
 - Feed versions are immutable. The push is the Libs D2 chain, never `--skip-duplicate`.
-- Merge, push, tag push and `gh` writes each need the owner's explicit answer.
+- Merge, push, tag push, `gh` writes and the feed push each need the owner's explicit answer.
 - Gate 5m compares commit dates: the TOPOLOGY version line moves in a commit after the `Directory.Build.props` commit.
 - The tag packs the README, so the README moves in the version-bump commit.
 
@@ -65,9 +65,9 @@ This design replaces Tasks 15-17 of the [Prim 0.2 plan](../plans/2026-12-16-s2-1
 |---|---|---|
 | D1 | The leaf branch `chore/261218-0-s2-8-release-0-2-0` lives in worktree `Libs/Prim-s2-8` and stays unmerged during the release. The release runs on `release/v0.2.0` in the main checkout. After the publish, `develop` merges into the leaf branch, which adds the report and closes the leaf | my call, plan callout |
 | D2 | `release-3` answers: publish target 1 (none), CI monitor 2 (no); the `release.yml` run is checked by hand. Phase 2 writes nothing | design |
-| D3 | No benchmark re-run. `git diff f7115fa..v0.2.0` over `src/Prim` and `benchmarks` must show only `Prim.csproj` and `PublicAPI.*`. Then the S2.6 evidence holds for the tagged code | my call, plan callout |
+| D3 | No benchmark re-run. `git diff f7115fa..v0.2.0` over `src/Prim` and `benchmarks` must show only `Prim.csproj` and `PublicAPI.*` (checked before the merge and again on the tag). Then the S2.6 evidence holds for the tagged code | my call, plan callout |
 | D4 | Gate 4a is N/A, as for 0.1.0, after the owner confirms it | owner at run time |
-| D5 | Before the tag, `master` is packed to scratch and checked | design |
+| D5 | Before `master` moves, `develop` is packed to scratch and checked. After the merge, `master` must carry the same tree | design |
 | D6 | The S1.7 publish fragment folds into `[0.2.0]`. The S2.8 fragment folds into 0.3.0 | design |
 
 ## Flow
