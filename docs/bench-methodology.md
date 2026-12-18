@@ -69,6 +69,7 @@ The Noise rule applies to `MpscRing` rows again: Prim zeroes the consumed payloa
 | Budget: `FixedString16.Length` | `FixedStringBench.Length16` mean ≤ 3 ns for every `Chars` (0, 8, 16) |
 | Fence probe | `PrimSeqLockReadDisasm`: the R7 grep (below) must print `0`, per TFM |
 | Positive control | `WaveSeqLockReadDisasm`: the same grep must print `2` or more (a full fence in both `BeginRead` and `TryEndRead`); fewer voids the proof |
+| Looped read | the `SeqLockBench.PrimRead` listing must also grep `0`, and both data loads must sit between the two `_sequence` loads, per TFM |
 
 R7 grep:
 
@@ -107,7 +108,7 @@ Scope: x64 only. ARM64 is not disassembled and relies on the `Volatile.Write` re
 | Clock budget | gate-run means (3x30, or 10x30 for 0.2), launch-level CI (above) | mean exceeds the budget |
 | Ring parity | in-run ratio vs Relay `v1.2.0`, `net9.0`, by hand; only timing gate of the ring suites | ratio > 1.15 (> 1.05 is WARN) |
 | Allocation | `[MemoryDiagnoser]`; `gate` covers gated ids only; ungated rows, ring rows included, are checked by hand (Machine block) | any hot row above 0 B/op |
-| R7 | disasm grep, positive control first | Prim probe shows a full fence, or the control shows none |
+| R7 | disasm grep, positive control first | Prim probe shows a full fence, or the control shows fewer fences than its rule requires (Relay 1, Wave 2) |
 | Drift | CLI: against the previous ingested run of the same (env, bench id), gated ids only (no ring row); re-checked by hand against the baseline at `pack`, ring rows excluded from both | above 15 % (WARN above 5 %); a FAIL blocks `pack` |
 
 ## Machine block
