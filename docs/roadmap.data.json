@@ -20,7 +20,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 70,
+    "progress": 72,
     "docs": [],
     "children": [
       {
@@ -434,10 +434,11 @@
           "docs",
           "hot-path",
           "perf",
+          "review",
           "scaffold",
           "tests"
         ],
-        "progress": 82,
+        "progress": 88,
         "docs": [],
         "children": [
           {
@@ -718,12 +719,15 @@
             "name": "Prim 0.2.0 release preparation",
             "start": "2026-12-15",
             "end": "2026-12-18",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
+              "hot-path",
+              "perf",
+              "review",
               "scaffold"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
                 "name": "2026-12-15-libs-framework-v1-design.md)",
@@ -736,6 +740,30 @@
                 "type": "spec",
                 "path": "/[](superpowers/plans/2026-12-18-s2-7-release-prep.md)",
                 "title": "2026-12-18-s2-7-release-prep.md)"
+              },
+              {
+                "name": "chore-261218-0-s2-7-release-0-2-0.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/chore-261218-0-s2-7-release-0-2-0.md)",
+                "title": "chore-261218-0-s2-7-release-0-2-0.md)"
+              },
+              {
+                "name": "2026-12-18-s2-7-hot-path-audit-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-18-s2-7-hot-path-audit-delta.md",
+                "title": "Hot-Path Audit — Prim 0.2 (delta vs 0.1)"
+              },
+              {
+                "name": "2026-12-18-s2-7-resource-cost-map-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-18-s2-7-resource-cost-map-delta.md",
+                "title": "Resource Cost Map — Prim 0.2 (delta vs 0.1)"
+              },
+              {
+                "name": "2026-12-18-s2-7-release-0-2-0.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-18-s2-7-release-0-2-0.md",
+                "title": "Implementation Report — s2-7-release-0-2-0"
               }
             ],
             "reason": "docs, API snapshot, cost-map and hot-path deltas ready before the version bump and tag",
