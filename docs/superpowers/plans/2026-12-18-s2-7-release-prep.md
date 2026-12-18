@@ -22,7 +22,7 @@ Updates docs, package metadata, the public API snapshot and the hot-path reports
 
 S2.2-S2.6 are merged into `develop` (`6d671f5`). Measured on 2026-12-18: commit gate 252 per TFM, `Category=Architecture` 19 per TFM, `-warnaserror` build with 0 warnings, 0 broken doc links. `<Version>` is `0.1.0`; tag `v0.1.0` is `ae0a97b`. `PublicAPI.Shipped.txt` has 90 lines; `PublicAPI.Unshipped.txt` has 68 (the first is `#nullable enable`).
 
-Reuses: `docs/reports/2026-12-17-s2-6-gate-evidence.md` (all 0.2 numbers), `docs/reports/2026-12-15-resource-cost-map-prim.json` (delta base, model `x64-zen4 v1`), `~/.claude/scripts/changelog_fold.py`, `docs-linkcheck.py`, `retrofit_docs.py`.
+Reuses: `docs/reports/2026-12-17-s2-6-gate-evidence.md` (all 0.2 numbers), `docs/reports/archive/2026-12-15-resource-cost-map-prim.json` (delta base, model `x64-zen4 v1`), `~/.claude/scripts/changelog_fold.py`, `docs-linkcheck.py`, `retrofit_docs.py`.
 ADRs: none.
 Out of scope: version bump, tag, pack for the feed, publish (S2.8); Libs spec amendments; `security-surface:` declaration (gate 4a prompt at S2.8).
 
