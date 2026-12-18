@@ -1,6 +1,6 @@
 ---
 type: spec
-status: approved
+status: implemented
 solution: Prim
 ---
 
@@ -51,6 +51,8 @@ This design replaces Tasks 15-17 of the [Prim 0.2 plan](../plans/2026-12-16-s2-1
 | 7 | `release-3` accepts `WARN` only on 5f, and 5e-bis warns on manifest changes since the last ADR commit | The run stalls |
 | 8 | `release-3` tests with `Category!=Endurance` | Stress and Perf suites run inside the release |
 
+> As-built: see AB1.
+
 ## Approaches
 
 | Option | Trade-off |
@@ -69,6 +71,8 @@ This design replaces Tasks 15-17 of the [Prim 0.2 plan](../plans/2026-12-16-s2-1
 | D4 | Gate 4a is N/A, as for 0.1.0, after the owner confirms it | owner at run time |
 | D5 | Before `master` moves, `develop` is packed to scratch and checked. After the merge, `master` must carry the same tree | design |
 | D6 | The S1.7 publish fragment folds into `[0.2.0]`. The S2.8 fragment folds into 0.3.0 | design |
+
+> As-built: see AB2 (D4).
 
 ## Flow
 
@@ -105,3 +109,31 @@ This design replaces Tasks 15-17 of the [Prim 0.2 plan](../plans/2026-12-16-s2-1
 ## Left to the implementer
 
 Release summary text and report prose.
+
+> As-built: see AB4.
+
+## As-built deviations
+
+Every goal was met: tag `v0.2.0` at `96adea1`, the GitHub Release, the feed package and the [publish report](../../reports/2026-12-18-s2-8-publish-0-2-0.md). `AB` ids avoid a clash with the Decisions table. The plan's executor and per-task review routing also changed: Task 1 was redone at the Workhorse, and the reviews of Tasks 2, 4, 5 and 6 folded into later reviews.
+
+| ID | Spec ref | Spec said | As built | Cause | Found by | Commit |
+|---|---|---|---|---|---|---|
+| AB1 | What Tasks 15-17 miss, #7 | 5e-bis warns while the ADR log is empty | The log holds D1 and D2; the WARN comes from manifest changes since the last ADR commit. Text corrected in place | spec-error | impl | `53a56b5` |
+| AB2 | Decisions D4 | Gate 4a is N/A after the owner confirms it | First recorded from the plan approval; the owner confirmed at run time, before `master` moved | review-finding | review | `8c3e128` |
+| AB3 | Plan Task 6 | Scripts run as written | Run inline with literal paths: a delete guard blocks `rm` on a variable path | env-constraint | real-run | none |
+| AB4 | Left to the implementer | Release summary text | A wrong `MpscRing` performance line was published (`v0.1.0` already zeroed payloads) and then removed from the GitHub Release body | review-finding | review | none |
+
+### Open items, owned by S3.1
+
+From the S2 phase review. None changes `v0.2.0` or the feed package.
+
+| Severity | Where | Problem | Fix |
+|---|---|---|---|
+| major | [ADR log](../../architecture-decisions.md) | S2 shipped lasting hot-path and API decisions with `adr: none`; `release-action.md` 5e-bis says "no new decision" | ADR D3 (SeqLock reader takes no fence), D4 (MPSC payload zeroing), D5 (`Unid` unique within one process) |
+| minor | `CHANGELOG.md` `[0.2.0]` | The `MpscRing` zeroing line reads as a change from 0.1.0 | Say "no change from 0.1.0" in the 0.3.0 entry |
+| minor | [S2.5 residuals report](../../reports/2026-12-16-s2-5-ring-residuals.md) | Says payloads are no longer zeroed | Add "Superseded by S2.6 (`ecec32e`)" |
+| minor | [Prim 0.2 plan](../plans/2026-12-16-s2-1-prim-0-2-plan.md), `mpsc-payload-zeroing` callout | Still recommends the reverted option | Point to S2.6 |
+| minor | [Roadmap](../../roadmap.md), row S2.6 | Reason omits the `src/` change | Add "restores MpscRing payload zeroing" |
+| minor | [TOPOLOGY](../../TOPOLOGY.md) | "No dependency edge changed" is true for packages only | Name the in-box `System.Text.Json` and `System.Security.Cryptography` references |
+| minor | `CLAUDE.md`, Purpose | Omits CpuTopology | Add it |
+| minor | `docs/roadmap.data.json` | S0.1 and S1.x show under `REL:0.2.0` | Add a `releases` override to `docs/roadmap.config.json` |
