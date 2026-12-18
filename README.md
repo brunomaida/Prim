@@ -134,7 +134,7 @@ Benchmarks run with BenchmarkDotNet on both TFMs, one run per TFM, and are never
 |---|---|---|
 | Ring parity against Relay `v1.2.0`, 21 rows | 20 PASS, 1 WARN-only | recorded only |
 | `SeqLock` uncontended read (budget 2 ns) | 0.440 ns | 0.453 ns |
-| `FixedString16.Length` (budget 3 ns) | at most 1.601 ns | at most 1.789 ns |
+| `FixedString16.Length` (budget 3 ns) | 1.601 ns (largest mean) | 1.789 ns (largest mean) |
 | `HfClock.UtcNanos` − `NowTicks` (budget 2 ns) | PASS (+1.656 ns) | PASS-with-noise |
 
 The WARN-only row is `SpscRing<T>` `RoundTrip` at capacity 64 (ratio 1.275); its disassembly matches Relay except for field displacements. The `SeqLock` and `FixedString16` values are carried from the S2.2 run, not measured again.
