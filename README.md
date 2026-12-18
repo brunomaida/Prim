@@ -10,7 +10,7 @@ created: 2026-12-15
 
 Hot-path primitives for the Libs framework: clock, CPU affinity and topology, SPSC/MPSC rings, padding, native buffers, sequence lock, fixed strings, process-local ids and fixed-point math.
 
-![.NET](https://img.shields.io/badge/.NET-9.0%20%7C%2010.0-512BD4) ![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![.NET](https://img.shields.io/badge/.NET-9.0%20%7C%2010.0-512BD4) ![Version](https://img.shields.io/badge/version-0.2.0-blue)
 <!-- /auto:header -->
 
 <!-- auto:overview -->
@@ -98,7 +98,7 @@ dotnet build Prim.sln -c Release
 dotnet test Prim.sln -c Release --filter "Category!=Endurance&Category!=Stress&Category!=Perf"
 ```
 
-Consumers pin Prim by exact version from the local feed (`[0.1.0]`), and versions are immutable. There is no application to run: Prim is a library.
+Consumers pin Prim by exact version from the local feed (`[0.2.0]`), and versions are immutable. There is no application to run: Prim is a library.
 
 ```csharp
 using Prim.Buffers;
@@ -165,7 +165,7 @@ Conceitos: as linhas de benchmark com diagnóstico de memória têm 0 B/op (`ToS
 - `FixedPoint`: intermediário de 128 bits; um resultado fora de `long` é truncado sem erro. Só produto não negativo abaixo de 2^63 com divisor positivo usa o caminho rápido de 64 bits; o resto vai por `Int128`, mais lento.
 - `CpuTopology.LogicalCount`: processadores lógicos ativos no sistema, não os disponíveis ao processo.
 
-Para começar: `dotnet build Prim.sln -c Release`, depois o commit gate com `dotnet test Prim.sln -c Release --filter "Category!=Endurance&Category!=Stress&Category!=Perf"`. Os consumidores fixam a versão exata (`[0.1.0]`) a partir do feed local.
+Para começar: `dotnet build Prim.sln -c Release`, depois o commit gate com `dotnet test Prim.sln -c Release --filter "Category!=Endurance&Category!=Stress&Category!=Perf"`. Os consumidores fixam a versão exata (`[0.2.0]`) a partir do feed local.
 
 Desempenho (S2.6): paridade com o Relay `v1.2.0` em `net9.0` com 20 linhas PASS e 1 apenas WARN (`SpscRing<T>` `RoundTrip`, capacidade 64, razão 1,275); `net10.0` é apenas registrado. Leitura do `SeqLock`: 0,440 / 0,453 ns (`net9.0` / `net10.0`). `FixedString16.Length`: no máximo 1,601 / 1,789 ns. `HfClock.UtcNanos` − `NowTicks`: PASS em `net9.0` (+1,656 ns) e PASS-with-noise em `net10.0`. Escopo verificado: as provas R7 (disassembly) e os testes de estresse rodaram só em x64, ARM64 não foi desassemblado e 32-bit não foi testado.
 <!-- /auto:resumo-ptbr -->

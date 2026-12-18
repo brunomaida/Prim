@@ -1,10 +1,10 @@
-# Release Action — v0.1.0
+# Release Action — v0.2.0
 
-**Date:** 2026-12-16
-**Version:** 0.1.0 (confirmed by the owner via `version-bump`; `<Version>0.1.0</Version>` in `Directory.Build.props`, commit 957d666)
-**Branch:** release/v0.1.0 (cut from develop @ 34d7a44) -> master
+**Date:** 2026-12-18
+**Version:** 0.2.0 (confirmed by the owner via `version-bump`; commit 056f0a7)
+**Branch:** release/v0.2.0 (cut from develop @ 76d91fe) -> master
 **Stack:** .NET `net9.0;net10.0` / Prim.sln (Prim, Prim.Tests, Prim.Benchmarks)
-**Summary:** First Prim release: `Prim.Time` (`IClock`, `HfClock`, `SystemClock`, `ManualClock`), `Prim.Threading` (`ThreadAffinity`, `SpinWaiter`) and `Prim.Buffers` (`NativeBuffer`, `PaddedLong`, `SpscRing<T>`, `MpscRing<T>`). BCL only, MIT, full 0.1.0 public API in `PublicAPI.Shipped.txt`. Packages go to the local feed only.
+**Summary:** Prim 0.2.0: SeqLock, FixedString16/32, Unid, FixedPoint, CpuTopology and ring residuals.
 
 ---
 
@@ -12,58 +12,58 @@
 
 | # | Gate | Status | Notes |
 |---|------|--------|-------|
-| 2a | Correct branch | PASS (deviation) | Work on `release/v0.1.0` cut from develop @ 34d7a44; develop is never modified (branch-protection rule). Content identical to develop at the cut. |
+| 2a | Correct branch | PASS (deviation) | Work on `release/v0.2.0` cut from develop @ 76d91fe; develop is never edited directly. |
 | 2b | Working tree clean | PASS | Clean at start; only release-prep edits afterwards, all committed. |
-| 2c | Synced with remote | PASS | develop == origin/develop == 34d7a44 (0/0 after fetch). `release/v0.1.0` is local only. |
-| 2d | No pending branches | PASS | No `feature/*`, `fix/*` or `refactor/*` branches; only develop, master, release/v0.1.0. |
-| 2e | Commit log reviewed | PASS | 79 commits master..release/v0.1.0 |
-| 2f | CI green on develop | PASS | Run https://github.com/brunomaida/Prim/actions/runs/49778429189 = success on develop 34d7a44. Hosted CI is non-gating until O1 (C2); the local commit gate is the merge gate. |
-| 3a | Build succeeds (zero warnings) | PASS | `dotnet build Prim.sln -c Release -warnaserror --no-incremental`: 0 warnings, 0 errors. `Prim.dll` FileVersion 0.1.0.0. |
-| 3b | No banned patterns | PASS | Invariants A3-A6 are enforced by the Architecture tests (148/148 pass). Manual grep: no `DateTime.Now/Today/UtcNow` in `src/` outside `UtcAnchor.cs`. |
-| 4 | Tests pass | PASS | 148/148 passed, 0 failed, 0 skipped on net9.0 and on net10.0 (filter `Category!=Endurance&Category!=Stress&Category!=Perf`). |
-| 4a | Security test coverage | N/A | Owner decision (2026-12-16, recorded in this session): Prim has no auth/PII/financial/public-internet surface. BCL-only in-process library; no `security-surface:` added to CLAUDE.md. |
+| 2c | Synced with remote | PASS | develop == origin/develop == 76d91fe after fetch. `release/v0.2.0` is local only. |
+| 2d | No pending branches | PASS | No `feature/*`, `fix/*` or `refactor/*` branches. The S2.8 leaf branch `chore/261218-0-s2-8-release-0-2-0` is excluded: it closes after the publish. |
+| 2e | Commit log reviewed | PASS | 121 commits master..release/v0.2.0 before the consolidation commit. |
+| 2f | CI green on develop | PASS | https://github.com/brunomaida/Prim/actions/runs/50319444927 = success on 76d91fe. |
+| 3a | Build succeeds (zero warnings) | PASS | `dotnet build Prim.sln -c Release -warnaserror --no-incremental`: 0 warnings, 0 errors. |
+| 3b | No banned patterns | PASS | No `DateTime.Now/Today/UtcNow` or `System.Linq` in `src/` outside `UtcAnchor.cs`; A3-A6 tests pass. |
+| 4 | Tests pass | PASS | 252/252 passed, 0 failed, 0 skipped on net9.0 and net10.0 (filter `Category!=Endurance&Category!=Stress&Category!=Perf`). |
+| 4a | Security test coverage | N/A | Owner confirmed when asked on 2026-12-18 (release-1 gate 4a): Prim has no auth/PII/financial/public-internet surface (BCL-only in-process library). |
 | 4b | Web surface | N/A | No `web-surface:` declaration. |
-| 5.0 | changelog.d fragments consolidated | PASS | 7 fragments folded into `[0.1.0] - 2026-12-16`, archived to `changelog.d/archived/0.1.0/` (commit 55f90fc). `changelog_fold` dropped 2 bullets under the non-standard heading "Audit verdicts"; restored by hand under `### Changed`. |
-| 5a | CHANGELOG versioned | PASS | `[0.1.0] - 2026-12-16` present; empty `[Unreleased]` above it. |
-| 5b | Project docs up-to-date | PASS | TOPOLOGY and ADR log present; no assembly or dependency-edge change. ADR log records no decisions yet (definition only per CLAUDE.md). |
-| 5c | CLAUDE.md consistent | PASS | Modified 2026-12-16; invariants and perf lines match the code. |
-| 5d | README.md current | PASS | Project table lists the 3 `.sln` projects; README regenerated via `create-readme` in S1.6 (2026-12-16). |
-| 5e | TOPOLOGY.md updated | PASS | Updated in commit 2339678 (this release). |
-| 5e-bis | ADR freshness | WARN | 5 manifest files (`Prim.sln`, 3 `.csproj`, `docs/TOPOLOGY.md`) changed since the last ADR entry (2026-12-15). The ADR log has no entries; design decisions live in the framework spec. Advisory, accepted. |
-| 5f | Benchmark report present | PASS | Bench-history runs dated 2026-12-16 under `docs/reports/bench-history/runs/`. BDN gate (`bench-history-cli gate`): ok, 100 benches, none beyond 5%. |
-| 5g | README API references valid | PASS | No `Prim.*` fully-qualified call reference missing in `src/`. |
-| 5h | Hot-path reports fresh | PASS (owner waiver) | Waived by the owner (2026-12-16, recorded in this session). Audit reports are dated 2026-12-15 on develop 1624ea6. The only later change in `src/Prim/**/*.cs` is two trailing `// [cold-path]` comment markers in `UtcAnchor.cs`, recommended by the hot-path audit itself; the rest is `PublicAPI.*.txt` and `Prim.csproj` metadata. |
+| 5.0 | changelog.d fragments consolidated | PASS | 8 fragments folded into `[0.2.0] - 2026-12-18`, archived to `changelog.d/archived/0.2.0/`. The S1.7 publish fragment folds here by design (D6). |
+| 5a | CHANGELOG versioned | PASS | `[0.2.0] - 2026-12-18` present; empty `[Unreleased]` above it. |
+| 5b | Project docs up-to-date | PASS | TOPOLOGY, bench methodology and README describe 0.2. |
+| 5c | CLAUDE.md consistent | PASS | Modified 2026-12-18; referenced paths exist. |
+| 5d | README.md current | PASS | Project table lists the 3 `.sln` projects. |
+| 5e | TOPOLOGY.md updated | PASS | In the master..release diff. |
+| 5e-bis | ADR freshness | WARN | `docs/TOPOLOGY.md` and `Prim.csproj` changed since the last ADR commit (2026-12-16); metadata and key types only, no new decision. Advisory, accepted as for 0.1.0. |
+| 5f | Benchmark report present | PASS | `docs/reports/bench-history/`; `bench-history-cli gate`: 12 gated benches, none beyond 15 %. |
+| 5g | README API references valid | PASS | No missing `Prim.*` call reference. |
+| 5h | Hot-path reports fresh | PASS | S2.7 reports dated 2026-12-18; scoped paths last changed 2026-12-17. |
 | 5i | Bench history fresh | N/A | No `docs/perf/bench-history.csv`. |
 | 5j | README baseline drift | N/A | No CSV, no markers. |
 | 5k | Bench refs inventory | N/A | No CSV data row. |
 | 5l | README auto-update | N/A | 5j not triggered. |
-| 5m | Declared docs freshness | PASS | `doc-scopes:` has the `docs/TOPOLOGY.md:` row. TOPOLOGY was stale against `Prim.csproj` and `Directory.Build.props` metadata edits; patched in 2339678 (one line: version 0.1.0, MIT, TFMs). |
-| 5n | README quality audit | PASS | 5n.1 Overview, Architecture, Getting Started present; 5n.2 ASCII diagram in Architecture; 5n.3 Performance heading present. |
-| 5o | Doc-taxonomy completeness | PASS | `docs-doctor --strict` exit 0, all required files present (archetype lib-hotpath). |
-| 5p | Doc-index freshness | PASS | `retrofit_docs.py --check`: `docs/_index.md` current. |
+| 5m | Declared docs freshness | PASS | `docs/TOPOLOGY.md` committed after `Directory.Build.props` (013a8ef after 056f0a7). |
+| 5n | README quality audit | PASS | Overview, Architecture, Getting Started and Performance present; one ASCII diagram. |
+| 5o | Doc-taxonomy completeness | PASS | `docs-doctor`: all required files present. |
+| 5p | Doc-index freshness | PASS | `retrofit_docs.py --check`: current. |
 | 5q | External lib DLL freshness | N/A | No `.claude/config/libs-manifest.json`. |
 | 5r | Flow-graph sync check | N/A | No `flow-graph:` declaration. |
-| 6 | Version tags set | PASS | `Directory.Build.props` `<Version>0.1.0</Version>`; `Prim.dll` FileVersion 0.1.0.0. |
-| 7 | No sensitive files | PASS | No match in master..HEAD diff. |
+| 6 | Version tags set | PASS | `Directory.Build.props` `<Version>0.2.0</Version>`. |
+| 7 | No sensitive files | PASS | No match in master..HEAD. |
 
-Additional checks run: `docs-linkcheck` 0 broken links (13 docs; roadmap links repointed to `changelog.d/archived/0.1.0/`); `docs-doctor --strict` exit 0.
+Additional checks: `docs-linkcheck` 0 broken links (roadmap report links repointed to `changelog.d/archived/0.2.0/`). No benchmark re-run (design D3): `git diff f7115fa..develop -- src/Prim benchmarks` shows only `Prim.csproj` and `PublicAPI.*`, so the S2.6 gate evidence holds.
 
 ## Commits in this Release
 
-79 commits master..release/v0.1.0. Roadmap leaves S0.1 (repo scaffold), S1.1 (plan), S1.2 (architecture tests), S1.3 (time/clock), S1.4 (threading), S1.5 (buffers, rings), S1.6 (release preparation). Release prep on `release/v0.1.0`:
+121 commits master..release/v0.2.0 before consolidation: roadmap leaves S1.7 (0.1.0 publish evidence) and S2.1-S2.7. Release prep on `release/v0.2.0`:
 
-- 957d666 chore: prepare release v0.1.0
-- 55f90fc chore(changelog): consolidate fragments into 0.1.0
-- 2339678 docs(topology): record 0.1.0 package metadata
+- 056f0a7 chore: prepare release v0.2.0
+- 013a8ef docs(topology): record 0.2.0 package metadata
+- chore(release): consolidate 0.2.0 fragments and record the gates
 
 ## Next Step
 
 All gates are PASS or N/A, except 5e-bis (WARN, advisory: accepted per the Gate index). Nothing blocks.
 
-1. `/release-2-merge-master` (merge to master, push), with the owner's explicit consent.
-2. `/release-3-execute` (pack into the local feed, tag, GitHub Release). Packages go to the local feed only; NuGet.org and GitHub Packages gates are N/A.
+1. Merge `release/v0.2.0` into develop, then `/release-2-merge-master`, with the owner's explicit consent.
+2. `/release-3-execute` (tag and GitHub Release, no external publish), then the local feed publish (plan Task 6).
 
 ## Post-release
 
-- [ ] Verify CI/CD pipeline (if applicable)
-- [ ] Notify stakeholders
+- [ ] Verify the `release.yml` run on tag `v0.2.0`
+- [ ] Publish to the local feed
