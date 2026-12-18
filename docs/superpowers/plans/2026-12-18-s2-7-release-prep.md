@@ -171,7 +171,7 @@ The cost map's `- scope:` header lists the same seven directories, never `src/Pr
 - [ ] **Step 1: `/resource-cost-mapping` in delta mode** against the base above. If the skill's model id is no longer `x64-zen4 v1`, run a full map of the same scope and say so in the header.
 - [ ] **Step 2: `/hot-path-audit delta`** on `git diff ae0a97b..HEAD -- src/Prim`. Record the state of the three 0.1 warn rules: `field-reload-in-loop` and `bounds-check-net9` (`SpscRing.TryPublishBatch`, `TryConsumeBatch`) and `slot-address-recompute` (`MpscRing.TryPublish`, `TryConsume`, `TryPublishBatch`, `TryConsumeBatch`). The new JSON holds the full node set, unchanged nodes included: it is the 0.3 delta base. A `block` finding in either report stops the leaf: report it, change no code.
 - [ ] **Step 3: Verify.**
-  - The block below prints `2`, then one `scope:` line per report header, each with the seven directories.
+  - The block below prints `2`, then every `- scope:` and `**Scope:**` line: each lists the seven directories.
 
 ```bash
 grep -l '^\*\*Scope:\*\* `src/Prim/Time`' docs/reports/*s2-7-*delta.md | wc -l
@@ -226,6 +226,7 @@ Workhorse = `claude-sonnet-5-5` (high), Architect = `claude-opus-5-5` (high), Ex
 | 5 | gen | Architectural | Architect | perf analysis of ULTRA-HOT code |
 | 6.1 | gen | Standard | Workhorse | changelog prose |
 | 6.2 | gen | Mechanical | Executor | run and summarize with expected values |
+| Leaf close (post-push CI check) | gen | Mechanical | Executor | run and compare with expected values |
 | 1-6 (per task) | review | Architectural | Architect | `adversarial-reviewer`; verifier ≥ generator |
 | Pre-merge review | review | Architectural | Architect | verifier ≥ generator |
 
