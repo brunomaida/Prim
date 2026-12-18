@@ -68,7 +68,7 @@ The Noise rule applies to `MpscRing` rows again: Prim zeroes the consumed payloa
 | Budget: `SeqLock` read | `SeqLockBench.PrimRead` mean ≤ 2 ns x64 (uncontended) |
 | Budget: `FixedString16.Length` | `FixedStringBench.Length16` mean ≤ 3 ns for every `Chars` (0, 8, 16) |
 | Fence probe | `PrimSeqLockReadDisasm`: the R7 grep (below) must print `0`, per TFM |
-| Positive control | `WaveSeqLockReadDisasm`: the same grep must print `1` or more; a `0` voids the proof |
+| Positive control | `WaveSeqLockReadDisasm`: the same grep must print `2` or more (a full fence in both `BeginRead` and `TryEndRead`); fewer voids the proof |
 
 R7 grep:
 
