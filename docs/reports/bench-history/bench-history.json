@@ -1,42 +1,33 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-17T22:42:20Z",
+  "generated_utc": "2026-12-18T04:19:16Z",
   "repo": "Prim",
   "current_env": {
-    "env_key": "611b0e15",
+    "env_key": "596650fb",
     "env": {
       "cpu": "12th Gen Intel Core i7-12700",
       "cores": 12,
       "os": "Windows 11 (10.0.26300.10251)",
-      "runtime": ".NET 10.0.13 (10.0.13, 10.0.1326.50504)",
+      "runtime": ".NET 9.0.19 (9.0.19, 9.0.1926.36724)",
       "bdn_version": "0.15.8",
       "arch": "X64"
     }
   },
-  "open_regressions": [
-    {
-      "bench_id": "Prim.Benchmarks.Time.HfClockBench.UtcNanos",
-      "suite": "Prim.Benchmarks.Time.HfClockBench",
-      "timestamp_utc": "2026-12-17T20:32:08Z",
-      "pct": 0.1059062129046869,
-      "alloc_flag": false,
-      "significant": true
-    }
-  ],
+  "open_regressions": [],
   "gate_candidates": [
     {
       "bench_id": "Prim.Benchmarks.Time.HfClockBench.NowTicks",
       "suite": "Prim.Benchmarks.Time.HfClockBench",
-      "timestamp_utc": "2026-12-17T20:32:08Z",
-      "pct": 0.026598780938796432,
+      "timestamp_utc": "2026-12-18T04:19:15Z",
+      "pct": -0.2096578202799241,
       "alloc_flag": false,
       "significant": true
     },
     {
       "bench_id": "Prim.Benchmarks.Time.HfClockBench.UtcNanos",
       "suite": "Prim.Benchmarks.Time.HfClockBench",
-      "timestamp_utc": "2026-12-17T20:32:08Z",
-      "pct": 0.1059062129046869,
+      "timestamp_utc": "2026-12-18T04:19:15Z",
+      "pct": -0.11858591264401815,
       "alloc_flag": false,
       "significant": true
     },
@@ -122,6 +113,102 @@
     }
   ],
   "runs": [
+    {
+      "timestamp_utc": "2026-12-18T04:19:15Z",
+      "suite": "Prim.Benchmarks.Time.HfClockBench",
+      "tag": "micro",
+      "env_key": "596650fb",
+      "env": {
+        "cpu": "12th Gen Intel Core i7-12700",
+        "cores": 12,
+        "os": "Windows 11 (10.0.26300.10251)",
+        "runtime": ".NET 9.0.19 (9.0.19, 9.0.1926.36724)",
+        "bdn_version": "0.15.8",
+        "arch": "X64"
+      },
+      "git_sha": "f7115fa",
+      "git_dirty": false,
+      "source": "ingest",
+      "confidence": "high",
+      "baseline": false,
+      "records": [
+        {
+          "bench_id": "Prim.Benchmarks.Time.HfClockBench.StopwatchGetTimestamp",
+          "suite": "Prim.Benchmarks.Time.HfClockBench",
+          "unit": "ns",
+          "mean": 11.738120957093985,
+          "median": 11.724578589200974,
+          "stddev": 0.13448362912386533,
+          "min": 11.512812972068787,
+          "max": 12.227341532707214,
+          "p95": 12.055619582533836,
+          "p99": 12.055619582533836,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "improvement",
+            "pct": -0.21748614174145237,
+            "prev_mean": 15.000527892524088,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Time.HfClockBench.NowTicks",
+          "suite": "Prim.Benchmarks.Time.HfClockBench",
+          "unit": "ns",
+          "mean": 11.68067106573852,
+          "median": 11.66827380657196,
+          "stddev": 0.09128326547160598,
+          "min": 11.50822639465332,
+          "max": 11.973237991333008,
+          "p95": 11.839230358600616,
+          "p99": 11.839230358600616,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "improvement",
+            "pct": -0.2096578202799241,
+            "prev_mean": 14.779258105489943,
+            "alloc_flag": false,
+            "significant": true
+          }
+        },
+        {
+          "bench_id": "Prim.Benchmarks.Time.HfClockBench.UtcNanos",
+          "suite": "Prim.Benchmarks.Time.HfClockBench",
+          "unit": "ns",
+          "mean": 13.337526985050477,
+          "median": 13.326366245746613,
+          "stddev": 0.08569200194528352,
+          "min": 13.139608502388,
+          "max": 13.597327470779419,
+          "p95": 13.494014739990234,
+          "p99": 13.494014739990234,
+          "alloc_bytes": 0,
+          "gen0": 0,
+          "gen1": 0,
+          "gen2": 0,
+          "extra": {},
+          "delta": {
+            "verdict": "improvement",
+            "pct": -0.11858591264401815,
+            "prev_mean": 15.131964846465827,
+            "alloc_flag": false,
+            "significant": true
+          }
+        }
+      ],
+      "run_id": "dbf70f901b845c59",
+      "methodology_version": "1",
+      "date": "2026-12-18"
+    },
     {
       "timestamp_utc": "2026-12-17T22:42:19Z",
       "suite": "Prim.Benchmarks.Buffers.RelaySpscBatchDisasm",

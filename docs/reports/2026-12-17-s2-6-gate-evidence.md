@@ -8,7 +8,7 @@ solution: Prim
 
 | Item | Value |
 |---|---|
-| Code measured | `b9e277e`: endurance, clock, `SpscRing`, SpinWaiter, zeroing A/B. `MpscRing` parity: `03c19b5` (`net9.0`), `4a0d257` (`net10.0`), with zeroing restored by `ecec32e`. Carried rows name their own SHA |
+| Code measured | `b9e277e`: endurance, clock, `SpscRing`, SpinWaiter, zeroing A/B. `MpscRing` parity: `03c19b5` (`net9.0`), `4a0d257` (`net10.0`), with zeroing restored by `ecec32e`. `net9.0` clock gate run: `f7115fa` (2026-12-18; `src/Prim/Time` and `benchmarks` unchanged since `b9e277e`). Carried rows name their own SHA |
 | Commit gate | 252/252 per TFM |
 | Host | Intel Core i7-12700 (12 physical / 20 logical), Windows 11 10.0.26300.10251 |
 | Runtimes | `net9.0` = 9.0.19, `net10.0` = 10.0.13, X64 RyuJIT x86-64-v3, SDK 10.0.402, BDN 0.15.8 |
@@ -17,24 +17,24 @@ solution: Prim
 
 ## Summary
 
-**Read first: the gate is OPEN, not passed.** No gate fails on a blocking tier. One thing has no result and blocks `pack`: the `net9.0` clock (both budgets and the `NowTicks` by-hand drift, no quiet-host run).
+**Read first: the gate passes on both TFMs; no row fails a blocking tier.** Two rows are not clean: `net9.0` `SpscRing` `RoundTrip` 64 is WARN-only and `net10.0` `UtcNanos` is PASS-with-noise. The `net9.0` clock was closed by a quiet-host run on 2026-12-18.
 
 MPSC payload zeroing was restored after the [A/B](#payload-zeroing-ab) (owner, 2026-12-17).
 
 | Gate | `net9.0` | `net10.0` |
 |---|---|---|
 | Endurance, 60 min | PASS | PASS |
-| `UtcNanos` <= `NowTicks` + 2 ns | **INCONCLUSIVE** (no quiet-host run) | PASS-with-noise |
-| `NowTicks` <= 1.05 x `Stopwatch` | **INCONCLUSIVE** (no quiet-host run) | PASS (0.996) |
+| `UtcNanos` <= `NowTicks` + 2 ns | PASS (+1.656 ns) | PASS-with-noise |
+| `NowTicks` <= 1.05 x `Stopwatch` | PASS (0.995) | PASS (0.996) |
 | Ring parity vs Relay, 21 rows | WARN (20 PASS, 1 WARN-only by the Noise rule under the one-above-one-below reading, ratio 1.275) | record only |
-| Drift CLI (`gate`, exit 0; ring suites excluded) | **OPEN**: `NowTicks` by hand +21.5 % | exit 0; clock rows PASS |
+| Drift CLI (`gate`, exit 0; ring suites excluded) | PASS: `NowTicks` by hand -4.0 %, `UtcNanos` -2.8 % | exit 0; clock rows PASS |
 | Allocation, rows with `MemoryDiagnoser` | PASS, 0 B/op | PASS, 0 B/op |
 | `SeqLock` read <= 2 ns (carried, S2.2) | PASS (0.440 ns) | PASS (0.453 ns) |
 | `FixedString16.Length` <= 3 ns (carried, S2.2) | PASS (max 1.601 ns) | PASS (max 1.789 ns) |
 | R7 fences: `SeqLock`, SPSC (carried, S2.2 and S2.5) | PASS | PASS |
 | R7 fences: MPSC probe after the zeroing restore (`474b0a4`) | PASS (Prim 0, control 1) | PASS (Prim 0, control 1) |
 | `metron coverage` | N/A | N/A |
-| **Overall** | **OPEN** | **OPEN** |
+| **Overall** | **PASS** (1 WARN-only row) | **PASS** (`UtcNanos` with noise) |
 
 Carried or reported, not re-run for this report:
 - `SeqLock` and `FixedString`: measured at `227dfe1` ([S2.2](2026-12-16-s2-2-seqlock-reader-disasm.md)). Since then `src/Prim/Sync` and `src/Prim/Text` gained comments and `AggressiveInlining` on the two writer methods.
@@ -50,17 +50,16 @@ Decided by the owner, 2026-12-17:
 | MPSC payload zeroing | Restored on consume (reverses Option A) | `ecec32e`; tests `8fcb0c2` |
 | Ring rows in the drift gate | Ring suites leave the CLI gate; in-run Prim/Relay ratio only. Spec § 5.5 amendment pending at Libs S1.5 | `03c19b5` |
 | `net9.0` `SpscRing` `RoundTrip` 64 | Compare the asm. Done: identical except displacements, so the row is WARN-only ([asm](#spscring-roundtrip-disassembly)) | none |
-| `net9.0` clock re-run | Only when the owner says the machine is free | none |
+| `net9.0` clock re-run | Only when the owner says the machine is free; later scheduled by the owner at 01:00. Done, admissible ([Clock CI](#clock-ci)) | none |
 
 With zeroing back, the Noise rule can apply to `MpscRing` rows again ([methodology](../bench-methodology.md)).
 
-Still open:
-1. **Blocks `pack`:** both `net9.0` clock gates, and the `net9.0` `NowTicks` drift by hand against `22c06c4`.
-2. Contended MPSC with zeroing: no difference in a controlled A/B ([contended A/B](#contended-ab)).
-3. The `net9.0` `PrimMpscRoundTripDisasm.PublishConsume` probe reads 10.19 ns against 6.64 ns at `1ae2fbf` (`net10.0`: 6.97 against 6.59). Record-only, single uncontrolled run; the `net9.0` `RoundTrip_NoContention` bench with zeroing reads 7.7 to 8.3 ns.
-4. Unpinned `Batch32` with zeroing reads slower than both runs without it at `net9.0` 1024 (+8 to 9 %), `net10.0` 64 (+9 to 10 %) and `net10.0` 65536 (+10 to 12 %, noisy), and faster at `net9.0` 65536 ([comparison](#unpinned-runs-with-and-without-zeroing)). Record-only and not controlled. The pinned `net9.0` A/B showed a tie at 1024.
-5. `net10.0` `UtcNanos` PASS-with-noise: an owner item for Libs S1.8 (plan Step 2b).
-6. Ratio definition: the methodology says Prim mean / Relay mean; S2.5 used the BDN `Ratio` column. No tier differs in the current `net9.0` table. This report uses means.
+Still open (none blocks `pack`):
+1. Contended MPSC with zeroing: no difference in a controlled A/B ([contended A/B](#contended-ab)).
+2. `PrimMpscRoundTripDisasm.PublishConsume`: a quiet-host `net9.0` run at `f7115fa` reads 7.03 ns against 6.64 ns at `1ae2fbf` (+6 %). The earlier uncontrolled 10.19 ns did not reproduce. `net10.0`: 6.97 against 6.59, uncontrolled. Record-only, single runs.
+3. Unpinned `Batch32` with zeroing reads slower than both runs without it at `net9.0` 1024 (+8 to 9 %), `net10.0` 64 (+9 to 10 %) and `net10.0` 65536 (+10 to 12 %, noisy), and faster at `net9.0` 65536 ([comparison](#unpinned-runs-with-and-without-zeroing)). Record-only and not controlled. The pinned `net9.0` A/B showed a tie at 1024.
+4. `net10.0` `UtcNanos` PASS-with-noise: an owner item for Libs S1.8 (plan Step 2b).
+5. Ratio definition: the methodology says Prim mean / Relay mean; S2.5 used the BDN `Ratio` column. No tier differs in the current `net9.0` table. This report uses means.
 
 ## Endurance
 
@@ -82,16 +81,23 @@ Job: `--launchCount 10 --iterationCount 30`, no affinity pin. Each launch mean i
 |---|---|---|---|
 | `net9.0` (first run, rejected) | 12.243 (0.145) | 14.336 (2.329) | 13.679 (0.256) |
 | `net9.0` (re-run) | 14.977 (0.904) | 14.774 (0.889) | 15.113 (0.483) |
+| `net9.0` (quiet run, gate) | 11.737 (0.105) | 11.681 (0.069) | 13.337 (0.058) |
 | `net10.0` | 12.082 (0.097) | 12.035 (0.109) | 14.020 (0.270) |
 
 | TFM | difference | d ns | 95 % CI | df | verdict |
 |---|---|---|---|---|---|
 | `net9.0` (first run) | `UtcNanos` - `NowTicks` | -0.658 | [-2.327, 1.012] | 9.22 | INCONCLUSIVE |
 | `net9.0` (re-run) | `UtcNanos` - `NowTicks` | 0.339 | [-0.348, 1.026] | 13.89 | INCONCLUSIVE |
+| `net9.0` (quiet run) | `UtcNanos` - `NowTicks` | 1.656 | [1.596, 1.716] | 17.45 | PASS |
 | `net10.0` | `UtcNanos` - `NowTicks` | 1.986 | [1.785, 2.186] | 11.86 | PASS-with-noise |
 | `net9.0` (first run) | `NowTicks` - `Stopwatch` (control) | 2.093 | [0.426, 3.761] | 9.07 | ratio 1.171, INCONCLUSIVE |
 | `net9.0` (re-run) | `NowTicks` - `Stopwatch` (control) | -0.203 | [-1.045, 0.640] | 18.00 | ratio 0.986, INCONCLUSIVE |
+| `net9.0` (quiet run) | `NowTicks` - `Stopwatch` (control) | -0.056 | [-0.141, 0.028] | 15.57 | ratio 0.995, PASS |
 | `net10.0` | `NowTicks` - `Stopwatch` (control) | -0.048 | [-0.145, 0.049] | 17.77 | ratio 0.996, PASS |
+
+`net9.0` quiet run (same job, `f7115fa`, 2026-12-18 00:59 to 01:19): **PASS** on both gates.
+- Admissibility, fixed before the results were read: every host CPU sample <= 30 % total (32 samples, max 12 %) and `StopwatchGetTimestamp` launch-mean sd <= 0.2 ns (0.105).
+- Two earlier attempts (2026-12-17, 20:41 and 22:18) were stopped for low memory; none of their data is used.
 
 Why the first `net9.0` run is rejected:
 - `NowTicks` launch means are bimodal: 12.29, 12.23, 12.06, 12.15, 14.84, 16.74, 16.86, 17.04, 16.85, 12.28.
@@ -104,8 +110,8 @@ Why the first `net9.0` run is rejected:
 - BDN runs all launches of one method, then all of the next, each in its own window of about 4 minutes. A change in load therefore does **not** cancel between rows.
 - The slowdown is uneven: against the first run `Stopwatch` is +22.3 % (12.243 to 14.977), `UtcNanos` +10.5 % (13.679 to 15.113), `NowTicks` +3.1 % (+21 % against its quiet launches at 12.20).
 - That unevenness shrinks `UtcNanos` - `NowTicks` to 0.339 ns. The cleaner measurements of the same hot code give 1.5 to 2.0 ns (0.1: 1.557 `net9.0`, 1.750 `net10.0`; this run `net10.0`: 1.986).
-- Read literally the numbers give PASS for both gates; neither is claimed. Both `net9.0` clock gates stay open until a quiet-host 10x30 run exists.
-- Both runs are kept in the bench history.
+- Read literally the numbers give PASS for both gates; neither is claimed. The quiet run above closes them.
+- The first run and the re-run are kept in the bench history, and so is the quiet run.
 
 `net10.0`: the mean passes and the CI straddles 2.0 ns. `ReadUtcNanos` is not changed to meet the budget.
 
@@ -138,7 +144,8 @@ def welch(a, b):
     se = math.sqrt(va+vb); df = (va+vb)**2 / (va**2/(len(a)-1) + vb**2/(len(b)-1)); h = tq(df)*se
     return d, d-h, d+h, df
 
-for t, d in [('net9.0', 'net9.0-hfclock'), ('net9.0 re-run', 'net9.0-hfclock-rerun'), ('net10.0', 'net10.0-hfclock')]:
+for t, d in [('net9.0', 'net9.0-hfclock'), ('net9.0 re-run', 'net9.0-hfclock-rerun'),
+             ('net9.0 quiet', 'net9.0-hfclock-quiet-0059'), ('net10.0', 'net10.0-hfclock')]:
     j = json.load(open(f'{S}/s2-6/{d}/Prim.Benchmarks.Time.HfClockBench-report-full.json', encoding='utf-8-sig'))
     L = {b['Method']: launches(b) for b in j['Benchmarks']}
     for m, v in L.items():
@@ -359,10 +366,10 @@ Host drift indicator. Relay has no MPSC batch, so these `NoContention` rows are 
 
 `gate` exits 0: "12 gated bench(es), none beyond 15%". Ring suites left the gate in `03c19b5`. That result is narrower than it reads:
 - Only 4 of the 12 rows are compared: `NowTicks` and `UtcNanos` on two TFMs. `PrimRead` and `Length16` (8 rows) have one ingested run each.
-- The `net9.0` clock rows compare the re-run with the contaminated first run (`NowTicks` +2.7 %, `UtcNanos` +10.6 %, WARN). This proves nothing for them.
+- The `net9.0` clock rows compare the quiet run with the contaminated re-run. An improvement against a slow run proves nothing.
 - `net10.0` against `22c06c4`: `NowTicks` -2.3 %, `UtcNanos` -0.4 %.
-- `net9.0` `NowTicks` by hand against the 0.1 baseline: 12.164 to 14.779 ns, +21.5 %, above the 15 % line. The identical-code control moved 12.523 to 15.001 ns, +19.8 %, so the host moved and not the code. `UtcNanos` by hand: 13.721 to 15.132 ns, +10.3 %.
-- **The next `net9.0` clock drift check is by hand against `22c06c4`** (`NowTicks` 12.164, `UtcNanos` 13.721 ns). The CLI's previous run is the contaminated re-run, so a regression of about 20 % could pass `gate`.
+- `net9.0` by hand against the 0.1 baseline `22c06c4`, quiet run: `NowTicks` 12.164 to 11.681 ns (-4.0 %), `UtcNanos` 13.721 to 13.337 ns (-2.8 %), identical-code control 12.523 to 11.737 ns (-6.3 %). PASS.
+- The quiet run is now the CLI's previous `net9.0` clock run, so the next check needs no by-hand step, provided no other clock run is ingested first.
 
 ### Breaches behind the ring decision
 
@@ -373,7 +380,7 @@ At `b9e277e` `gate` exited 2. Rings compared with `1ae2fbf`, the clock with `22c
 | `net9.0` | `SpscRing` `Prim_RoundTrip` 64 | 1.285 | 1.842 | +43.3 % | `Relay_RoundTrip` 64 | 1.330 to 1.444 | +8.6 % |
 | `net10.0` | `SpscRing` `Prim_RoundTrip` 64 | 1.341 | 1.625 | +21.2 % | `Relay_RoundTrip` 64 | 2.097 to 1.342 | -36.0 % |
 | `net9.0` | `MpscRing` `Prim_TryPublish_Full` 65536 | 0.393 | 0.500 | +27.4 % | `Relay_TryPublish_Full` 65536 | 0.389 to 0.478 | +22.9 % |
-| `net9.0` | `HfClockBench.NowTicks` (first run; unresolved, host) | 12.164 | 14.396 | +18.4 % | `StopwatchGetTimestamp` | 12.523 to 12.243 | -2.2 % |
+| `net9.0` | `HfClockBench.NowTicks` (first run; host, closed by the quiet run) | 12.164 | 14.396 | +18.4 % | `StopwatchGetTimestamp` | 12.523 to 12.243 | -2.2 % |
 
 - Ring rows: between `1ae2fbf` and `b9e277e`, `src/Prim/Buffers` and `src/Prim/Time` differ only in XML docs and one test-only accessor in `UtcAnchor`. The bench bodies of the breached rows are unchanged too.
 - Only the `TryPublish_Full` control moved with its Prim row. The two `RoundTrip` controls did not.
@@ -495,7 +502,7 @@ The S2.6 `MpscRing` cells in the table above are the code without zeroing, kept 
 
 ### Other suites
 
-The `net9.0` `HfClockBench` rows come from the inadmissible re-run ([Clock CI](#clock-ci)); do not use them as reference values.
+The `net9.0` `HfClockBench` cells come from the quiet run at `f7115fa` ([Clock CI](#clock-ci)); the SHA column of those rows names the `net10.0` run.
 
 | row, parameter | SHA | `net9.0` | `net10.0` |
 |---|---|---|---|
@@ -524,9 +531,9 @@ The `net9.0` `HfClockBench` rows come from the inadmissible re-run ([Clock CI](#
 | `PrimMpscRoundTripDisasm.PublishConsume` | `1ae2fbf` | 6.635 / 6.726 / 6.736 | 6.586 / 6.645 / 6.652 |
 | `PrimSpscBatchDisasm.PublishBatch32` | `1ae2fbf` | 38.75 / 39.27 / 39.29 | 37.82 / 41.83 / 44.11 |
 | `RelaySpscBatchDisasm.PublishBatch32` | `1ae2fbf` | 50.75 / 52.70 / 54.14 | 57.71 / 59.76 / 59.81 |
-| `HfClockBench.StopwatchGetTimestamp` | `b9e277e` | 15.24 / 15.75 / 16.09 | 12.07 / 12.43 / 12.91 |
-| `HfClockBench.NowTicks` | `b9e277e` | 15.03 / 15.92 / 16.50 | 12.01 / 12.42 / 12.90 |
-| `HfClockBench.UtcNanos` | `b9e277e` | 14.93 / 16.51 / 17.38 | 14.05 / 14.54 / 15.38 |
+| `HfClockBench.StopwatchGetTimestamp` | `b9e277e` | 11.72 / 12.06 / 12.23 | 12.07 / 12.43 / 12.91 |
+| `HfClockBench.NowTicks` | `b9e277e` | 11.67 / 11.84 / 11.97 | 12.01 / 12.42 / 12.90 |
+| `HfClockBench.UtcNanos` | `b9e277e` | 13.33 / 13.49 / 13.60 | 14.05 / 14.54 / 15.38 |
 | `SpinWaiterBench.BusySpin_Wait` | `b9e277e` | 40.63 / 41.60 / 41.64 | 39.40 / 41.26 / 41.39 |
 | `SpinWaiterBench.SpinThenYield_Wait` | `b9e277e` | 287.81 / 291.77 / 293.33 | 293.76 / 303.46 / 306.02 |
 

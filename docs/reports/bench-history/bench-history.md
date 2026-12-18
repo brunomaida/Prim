@@ -1,17 +1,21 @@
 # Benchmark History
 
-_generated 2026-12-17T22:42:20Z · env `611b0e15` · 12th Gen Intel Core i7-12700 · .NET 10.0.13 (10.0.13, 10.0.1326.50504) · 12 cores · BDN 0.15.8_
+_generated 2026-12-18T04:19:16Z · env `596650fb` · 12th Gen Intel Core i7-12700 · .NET 9.0.19 (9.0.19, 9.0.1926.36724) · 12 cores · BDN 0.15.8_
 
 _Methodology: `docs/bench-methodology.md` (v1)_
 
 > Derived file — **do not edit by hand**. Regenerate with `/bench-report ingest`.
 > Interactive view: Atlas Bench tab (`http://127.0.0.1:5190/`), reads `bench-history.json`.
 
-## ⚠ Open regressions
+## 2026-12-18
 
-| benchId | suite | since | Δ |
-|---|---|---|---|
-| `Prim.Benchmarks.Time.HfClockBench.UtcNanos` | Prim.Benchmarks.Time.HfClockBench | 2026-12-17 | +10.6% |
+### Prim.Benchmarks.Time.HfClockBench — 04:19:15Z  ·  _micro · env 596650fb · f7115fa_
+
+| benchId | Mean | StdDev | P99 | Alloc B/op | Δ vs prior |
+|---|---|---|---|---|---|
+| `Prim.Benchmarks.Time.HfClockBench.StopwatchGetTimestamp` | 11.74 ns | 0.13 ns | 12.06 ns | 0 | ▼ -21.7% |
+| `Prim.Benchmarks.Time.HfClockBench.NowTicks` | 11.68 ns | 0.09 ns | 11.84 ns | 0 | ▼ -21.0% |
+| `Prim.Benchmarks.Time.HfClockBench.UtcNanos` | 13.34 ns | 0.09 ns | 13.49 ns | 0 | ▼ -11.9% |
 
 ## 2026-12-17
 
