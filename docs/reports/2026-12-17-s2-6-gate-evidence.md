@@ -27,7 +27,7 @@ MPSC payload zeroing was restored after the [A/B](#payload-zeroing-ab) (owner, 2
 | `UtcNanos` <= `NowTicks` + 2 ns | PASS (+1.656 ns) | PASS-with-noise |
 | `NowTicks` <= 1.05 x `Stopwatch` | PASS (0.995) | PASS (0.996) |
 | Ring parity vs Relay, 21 rows | WARN (20 PASS, 1 WARN-only by the Noise rule under the one-above-one-below reading, ratio 1.275) | record only |
-| Drift CLI (`gate`, exit 0; ring suites excluded) | PASS: `NowTicks` by hand -4.0 %, `UtcNanos` -2.8 % | exit 0; clock rows PASS |
+| Drift CLI (`gate`, exit 0; ring suites excluded) | PASS: CLI exit 0; by hand `NowTicks` -4.0 %, `UtcNanos` -2.8 % | exit 0; clock rows PASS |
 | Allocation, rows with `MemoryDiagnoser` | PASS, 0 B/op | PASS, 0 B/op |
 | `SeqLock` read <= 2 ns (carried, S2.2) | PASS (0.440 ns) | PASS (0.453 ns) |
 | `FixedString16.Length` <= 3 ns (carried, S2.2) | PASS (max 1.601 ns) | PASS (max 1.789 ns) |
@@ -95,9 +95,9 @@ Job: `--launchCount 10 --iterationCount 30`, no affinity pin. Each launch mean i
 | `net9.0` (quiet run) | `NowTicks` - `Stopwatch` (control) | -0.056 | [-0.141, 0.028] | 15.57 | ratio 0.995, PASS |
 | `net10.0` | `NowTicks` - `Stopwatch` (control) | -0.048 | [-0.145, 0.049] | 17.77 | ratio 0.996, PASS |
 
-`net9.0` quiet run (same job, `f7115fa`, 2026-12-18 00:59 to 01:19): **PASS** on both gates.
+`net9.0` quiet run (same job, `f7115fa`, 2026-12-18 01:00 to 01:19): **PASS** on both gates.
 - Admissibility, fixed before the results were read: every host CPU sample <= 30 % total (32 samples, max 12 %) and `StopwatchGetTimestamp` launch-mean sd <= 0.2 ns (0.105).
-- Two earlier attempts (2026-12-17, 20:41 and 22:18) were stopped for low memory; none of their data is used.
+- Two earlier attempts (2026-12-17, 20:41 and 22:18) are excluded: the Claude Code memory reaper stopped both (session notices, not logged to disk), and both had a host sample above the 30 % rule (56 % and 32 %).
 
 Why the first `net9.0` run is rejected:
 - `NowTicks` launch means are bimodal: 12.29, 12.23, 12.06, 12.15, 14.84, 16.74, 16.86, 17.04, 16.85, 12.28.
@@ -364,12 +364,12 @@ Host drift indicator. Relay has no MPSC batch, so these `NoContention` rows are 
 
 ## Drift gate
 
-`gate` exits 0: "12 gated bench(es), none beyond 15%". Ring suites left the gate in `03c19b5`. That result is narrower than it reads:
+`gate` exits 0: "12 gated bench(es), none beyond 15%" (re-run after the quiet run was ingested, `s2-6/logs/gate-quiet.log`). Ring suites left the gate in `03c19b5`. That result is narrower than it reads:
 - Only 4 of the 12 rows are compared: `NowTicks` and `UtcNanos` on two TFMs. `PrimRead` and `Length16` (8 rows) have one ingested run each.
 - The `net9.0` clock rows compare the quiet run with the contaminated re-run. An improvement against a slow run proves nothing.
 - `net10.0` against `22c06c4`: `NowTicks` -2.3 %, `UtcNanos` -0.4 %.
 - `net9.0` by hand against the 0.1 baseline `22c06c4`, quiet run: `NowTicks` 12.164 to 11.681 ns (-4.0 %), `UtcNanos` 13.721 to 13.337 ns (-2.8 %), identical-code control 12.523 to 11.737 ns (-6.3 %). PASS.
-- The quiet run is now the CLI's previous `net9.0` clock run, so the next check needs no by-hand step, provided no other clock run is ingested first.
+- The quiet run is now the CLI's previous `net9.0` clock run. The by-hand check against `22c06c4` at `pack` still applies ([methodology](../bench-methodology.md) Gate summary).
 
 ### Breaches behind the ring decision
 
@@ -502,7 +502,7 @@ The S2.6 `MpscRing` cells in the table above are the code without zeroing, kept 
 
 ### Other suites
 
-The `net9.0` `HfClockBench` cells come from the quiet run at `f7115fa` ([Clock CI](#clock-ci)); the SHA column of those rows names the `net10.0` run.
+The `net9.0` `HfClockBench` cells come from the quiet run at `f7115fa` ([Clock CI](#clock-ci)); the SHA column of those rows reads `net9.0` / `net10.0`.
 
 | row, parameter | SHA | `net9.0` | `net10.0` |
 |---|---|---|---|
@@ -531,9 +531,9 @@ The `net9.0` `HfClockBench` cells come from the quiet run at `f7115fa` ([Clock C
 | `PrimMpscRoundTripDisasm.PublishConsume` | `1ae2fbf` | 6.635 / 6.726 / 6.736 | 6.586 / 6.645 / 6.652 |
 | `PrimSpscBatchDisasm.PublishBatch32` | `1ae2fbf` | 38.75 / 39.27 / 39.29 | 37.82 / 41.83 / 44.11 |
 | `RelaySpscBatchDisasm.PublishBatch32` | `1ae2fbf` | 50.75 / 52.70 / 54.14 | 57.71 / 59.76 / 59.81 |
-| `HfClockBench.StopwatchGetTimestamp` | `b9e277e` | 11.72 / 12.06 / 12.23 | 12.07 / 12.43 / 12.91 |
-| `HfClockBench.NowTicks` | `b9e277e` | 11.67 / 11.84 / 11.97 | 12.01 / 12.42 / 12.90 |
-| `HfClockBench.UtcNanos` | `b9e277e` | 13.33 / 13.49 / 13.60 | 14.05 / 14.54 / 15.38 |
+| `HfClockBench.StopwatchGetTimestamp` | `f7115fa` / `b9e277e` | 11.72 / 12.06 / 12.23 | 12.07 / 12.43 / 12.91 |
+| `HfClockBench.NowTicks` | `f7115fa` / `b9e277e` | 11.67 / 11.84 / 11.97 | 12.01 / 12.42 / 12.90 |
+| `HfClockBench.UtcNanos` | `f7115fa` / `b9e277e` | 13.33 / 13.49 / 13.60 | 14.05 / 14.54 / 15.38 |
 | `SpinWaiterBench.BusySpin_Wait` | `b9e277e` | 40.63 / 41.60 / 41.64 | 39.40 / 41.26 / 41.39 |
 | `SpinWaiterBench.SpinThenYield_Wait` | `b9e277e` | 287.81 / 291.77 / 293.33 | 293.76 / 303.46 / 306.02 |
 
