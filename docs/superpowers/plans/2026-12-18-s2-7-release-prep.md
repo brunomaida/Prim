@@ -211,7 +211,7 @@ python -X utf8 ~/.claude/scripts/changelog_fold.py "$SCR/fold" --version 0.2.0 -
 
 **Leaf close (FF):** `adversarial-reviewer` on the whole branch → fix wave → `phase-close-gate` (flips S2.7 to `done`) → `pr-precheck` → grouped menu `[HUMAN]` → `post-merge-close`.
 
-After `develop` is pushed `[HUMAN]`: `gh run list --branch develop --limit 1 --json conclusion,headSha` → `headSha` equals the merge SHA and `conclusion` is `success`. Any other value is reported to the owner as a gate 2f blocker for S2.8.
+After `develop` is pushed `[HUMAN]`: `gh run list --branch develop --limit 1 --json status,conclusion,headSha`, repeated until `status` is `completed` (or `gh run watch <id>`) → `headSha` equals the merge SHA and `conclusion` is `success`. Any other value is reported to the owner as a gate 2f blocker for S2.8.
 
 ## Model Routing
 
