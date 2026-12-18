@@ -15,7 +15,7 @@
       "review",
       "scaffold"
     ],
-    "progress": 15,
+    "progress": 25,
     "docs": [],
     "children": [
       {
@@ -31,7 +31,7 @@
           "review",
           "scaffold"
         ],
-        "progress": 30,
+        "progress": 50,
         "docs": [],
         "children": [
           {
@@ -75,12 +75,12 @@
             "name": "Metron exclusions seed (wiring W6)",
             "start": "2026-12-18",
             "end": "2026-12-20",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "scaffold"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
                 "name": "2026-12-18-s1-8-foundation-gate-design.md)",
@@ -89,10 +89,16 @@
                 "title": "2026-12-18-s1-8-foundation-gate-design.md)"
               },
               {
-                "name": "chore-261218-0-s3-2-metron-seed.md",
+                "name": "chore-261218-0-s3-2-metron-seed.md)",
                 "type": "report",
-                "path": "/changelog.d/chore-261218-0-s3-2-metron-seed.md",
-                "title": "chore-261218-0-s3-2-metron-seed.md"
+                "path": "/[](../changelog.d/chore-261218-0-s3-2-metron-seed.md)",
+                "title": "chore-261218-0-s3-2-metron-seed.md)"
+              },
+              {
+                "name": "2026-12-18-s3-2-metron-seed.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-18-s3-2-metron-seed.md",
+                "title": "Implementation Report — s3-2-metron-seed"
               }
             ],
             "reason": "wiring-audit fails Prim without metron.exclusions.json; Libs S1.8 gate",
