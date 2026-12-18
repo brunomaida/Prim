@@ -6,7 +6,7 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2026-12-17",
+    "end": "2026-12-18",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
@@ -20,7 +20,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 68,
+    "progress": 69,
     "docs": [],
     "children": [
       {
@@ -425,7 +425,7 @@
         "type": "phase",
         "name": "Prim 0.2: SeqLock, FixedString16/32, Unid, FixedPoint, CpuTopology",
         "start": "2026-12-15",
-        "end": "2026-12-17",
+        "end": "2026-12-18",
         "status": "wip",
         "statusLabel": "In Progress",
         "tags": [
@@ -434,9 +434,10 @@
           "docs",
           "hot-path",
           "perf",
-          "scaffold"
+          "scaffold",
+          "tests"
         ],
-        "progress": 70,
+        "progress": 75,
         "docs": [],
         "children": [
           {
@@ -670,13 +671,14 @@
             "type": "spec",
             "name": "Gate evidence: clock Endurance, UtcNanos CI, tail percentiles, record-only rows",
             "start": "2026-12-15",
-            "end": "2026-12-17",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "end": "2026-12-18",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
-              "scaffold"
+              "scaffold",
+              "tests"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
                 "name": "2026-12-15-libs-framework-v1-design.md)",
@@ -689,6 +691,18 @@
                 "type": "spec",
                 "path": "/[](superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md)",
                 "title": "2026-12-16-s2-1-prim-0-2-plan.md)"
+              },
+              {
+                "name": "test-261217-0-s2-6-gate-evidence.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/test-261217-0-s2-6-gate-evidence.md)",
+                "title": "test-261217-0-s2-6-gate-evidence.md)"
+              },
+              {
+                "name": "2026-12-17-s2-6-gate-evidence.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-17-s2-6-gate-evidence.md",
+                "title": "S2.6 gate evidence: Prim 0.2"
               }
             ],
             "reason": "Endurance is mandatory before 1.0.0; the 0.1 UtcNanos budget passed on the mean only",
@@ -771,7 +785,7 @@
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2026-12-17",
+        "end": "2026-12-18",
         "statusLabel": "Reference",
         "tags": [
           "bdn",
