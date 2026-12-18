@@ -78,6 +78,7 @@ git mv docs/reports/2026-12-15-s1-6-hot-path-audit.md docs/reports/2026-12-15-s1
 sed -i 's#reports/2026-12-15-s1-6-#reports/archive/2026-12-15-s1-6-#g; s#reports/2026-12-15-resource-cost-map-prim#reports/archive/2026-12-15-resource-cost-map-prim#g' CHANGELOG.md changelog.d/archived/0.1.0/chore-261215-0-s1-6-release-0-1-0.md docs/superpowers/reports/2026-12-16-s1-6-release-0-1-0.md
 sed -i 's#](2026-12-15-s1-6-resource-cost-map.md)#](archive/2026-12-15-s1-6-resource-cost-map.md)#g' docs/reports/2026-12-16-s2-5-ring-residuals.md
 python ~/.claude/scripts/retrofit_docs.py .
+git checkout -- docs/reports/bench-history/bench-history.md   # retrofit adds frontmatter to a CLI-owned file
 ```
 
 - [ ] **Step 2: Verify.**
