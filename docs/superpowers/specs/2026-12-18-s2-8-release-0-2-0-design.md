@@ -1,6 +1,6 @@
 ---
 type: spec
-status: draft
+status: approved
 solution: Prim
 ---
 
