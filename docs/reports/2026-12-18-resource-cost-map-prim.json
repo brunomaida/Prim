@@ -1,5 +1,6 @@
 {
- "schema_version": 1,
+ "schema_version": 2,
+ "schema_changes": "v2 vs v1: scope is an array of directories (v1: one path string); bytes may be null for blind exception paths; header adds range and delta_base",
  "model": "x64-zen4 v1",
  "scope": [
   "src/Prim/Time",
@@ -1142,10 +1143,10 @@
   {
    "symbol": "UnidJsonConverter.Read",
    "file_line": "src/Prim/Identity/UnidJsonConverter.cs:14",
-   "tier": "HOT@1e5",
+   "tier": "COLD",
    "cycles": 270,
    "basis": "virtual 7 + GetString Alloc Gen0 20 + TryParse 243 + transcoding blind",
-   "calls": "scenario",
+   "calls": "cold-path (marker on GetString, UnidJsonConverter.cs:20)",
    "bytes": 56,
    "measured": null,
    "offenders": [
@@ -1156,7 +1157,7 @@
     },
     {
      "severity": "info",
-     "rule": "doc-claims-zero-alloc-json",
+     "rule": "doc-zero-alloc-json-ambiguous-on-read",
      "file_line": "src/Prim/Identity/Unid.cs:9"
     }
    ]
@@ -1191,7 +1192,7 @@
    "basis": "BigMul 3 + guard 3 + 2x(Int128 divide call 3 + body blind) 6 + 2xInt128.Abs 8 + 10xALU compare/round",
    "calls": "scenario",
    "bytes": 0,
-   "measured": "Multiply 38.27 ns net9 / 7.42 ns net10, Divide 55.33 ns net9 / 8.18 ns net10 at 363da0a (static excludes blind body)",
+   "measured": "|product| >= 2^64 operands only: Multiply 38.27 ns (StdDev 1.21) net9 / 7.42 ns net10, Divide 55.33 ns (StdDev 10.47) net9 / 8.18 ns net10 at 363da0a; negative operands and divisor <= 0 unmeasured (static excludes blind body)",
    "offenders": [
     {
      "severity": "warn",

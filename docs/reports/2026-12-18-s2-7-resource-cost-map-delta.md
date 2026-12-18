@@ -20,6 +20,7 @@ Delta mode against [the 0.1 map](archive/2026-12-15-s1-6-resource-cost-map.md) a
 - scope: `src/Prim/Time`, `src/Prim/Threading`, `src/Prim/Buffers`, `src/Prim/Sync`, `src/Prim/Text`, `src/Prim/Identity`, `src/Prim/Numerics`
 - entry points: 156 public API entries per `PublicAPI.Shipped.txt` (0.1: 89) (hinted: 0, unknown: 154, literal: 2 — resync `1/500 ms` ResyncPolicy.cs:19, `SpinWaiter` yield `1/256` SpinWaiter.cs:40)
 - nodes analyzed: 98 (0.1: 58; 2 removed, 42 added; sibling `2026-12-18-resource-cost-map-prim.json` holds the full set and is the 0.3 delta base)
+- json: `schema_version` 2. Changes from 1: `scope` is an array of the seven directories (1: one path string); `bytes` may be `null` for blind exception paths; new header keys `range`, `delta_base`, `schema_changes`
 - blind subgraphs: QPC body, `Thread.SpinWait(n)`, `DateTime.UtcNow`, `NativeMemory.AlignedAlloc`, native memmove above 2048 B, `Int128` divide body, `SHA256.HashData`, `Utf8JsonWriter.WriteStringValue`, MPSC batch codegen, ARM64 codegen (section 8)
 - rates: hinted 0 · literal 2 · scenario 1e3/1e5/1e6, tier @1e5
 - calibration: [S2.6 gate evidence](2026-12-17-s2-6-gate-evidence.md) (BDN 0.15.8; rings `b9e277e` SPSC, `03c19b5` net9 / `4a0d257` net10 MPSC with zeroing; clock `f7115fa` net9 / `b9e277e` net10; `Unid`, `FixedPoint` `363da0a`), [S2.2](2026-12-16-s2-2-seqlock-reader-disasm.md) (`227dfe1`, `WriteRound` `63cbf6a`), [S2.5](2026-12-16-s2-5-ring-residuals.md) (`1ae2fbf` disasm and probes) · env `596650fb` = net9.0.19, `611b0e15` = net10.0.13, i7-12700 · 4.9 GHz (max turbo, assumed, same as 0.1)
@@ -32,7 +33,7 @@ Delta mode against [the 0.1 map](archive/2026-12-15-s1-6-resource-cost-map.md) a
 | `MpscRing.TryPublishBatch` (k=32) | Buffers/MpscRing.cs:133 | 663 | 0 | 46 (incl. CAS 25) + hoist 9 + 32×(addr 4 + copy 10 + bounds 1 + flag 2 + loop 2) | 6.6e5 | 6.6e7 | 6.6e8 | HOT@1e5 | payload copy MpscRing.cs:155 |
 | `SpscRing.TryPublishBatch` (n=32) | Buffers/SpscRing.cs:169 | 435 | 0 | 24 + 5×ALU + 2×(3×ALU + call 3 + 3×ALU) + Memmove 32×(copy 10 + loop 2) + 4 | 4.4e5 | 4.4e7 | 4.4e8 | HOT@1e5 | `Memmove` SpscRing.cs:188 |
 | `SpscRing.TryConsumeBatch` (n=32) | Buffers/SpscRing.cs:111 | 434 | 0 | 23 + 5×ALU + 18 + Memmove 384 + 4 | 4.3e5 | 4.3e7 | 4.3e8 | HOT@1e5 | `Memmove` SpscRing.cs:127 |
-| `UnidJsonConverter.Read` | Identity/UnidJsonConverter.cs:14 | 270 + blind | 56 | virtual 7 + `GetString` Gen0 20 + `TryParse` 243 + transcoding blind | 2.7e5 | 2.7e7 | 2.7e8 | HOT@1e5 | `GetString` UnidJsonConverter.cs:20 |
+| `UnidJsonConverter.Read` | Identity/UnidJsonConverter.cs:14 | 270 + blind | 56 | virtual 7 + `GetString` Gen0 20 + `TryParse` 243 + transcoding blind | — | — | — | COLD | `GetString` UnidJsonConverter.cs:20 |
 | `Unid.TryParse` / `Parse` | Identity/Unid.cs:86 | 243 ± | 0 | 3 + 16×(L1 4 + bounds 1 + HexNibble 5 + ALU 3 + loop 2) | 2.4e5 | 2.4e7 | 2.4e8 | HOT@1e5 | `HexNibble` switch Unid.cs:140 |
 | `FixedString32.GetHashCode` | Text/FixedString32.cs:93 | 160 | 0 | AsSpan 22 + `AddBytes` 16×(L1 4 + 4×ALU) + 10×ALU | 1.6e5 | 1.6e7 | 1.6e8 | HOT@1e5 | `HashCode.AddBytes` |
 | `UnidJsonConverter.Write` | Identity/UnidJsonConverter.cs:36 | 135 + blind | 0 | virtual 7 + 16×(4×ALU + Store 1 + bounds 1 + loop 2) + `WriteStringValue` blind | 1.4e5 | 1.4e7 | 1.4e8 | HOT@1e5 | hex loop UnidJsonConverter.cs:41 |
@@ -69,22 +70,22 @@ Delta mode against [the 0.1 map](archive/2026-12-15-s1-6-resource-cost-map.md) a
 | 2 | HOT@1e5 | 6.6e7 | 663 | section 1 | see #1 | scenario | 0 | `MpscRing.TryPublishBatch` | Buffers/MpscRing.cs:133 | inlined |
 | 3 | HOT@1e5 | 4.4e7 | 435 | section 1 | with #4: 869 cyc vs 41.18 ns net9 cap 1024 `b9e277e` (+331%) | scenario | 0 | `SpscRing.TryPublishBatch` | Buffers/SpscRing.cs:169 | inlined + `Memmove` call |
 | 4 | HOT@1e5 | 4.3e7 | 434 | section 1 | see #3 | scenario | 0 | `SpscRing.TryConsumeBatch` | Buffers/SpscRing.cs:111 | inlined + `Memmove` call |
-| 5 | HOT@1e5 | 2.7e7 | 270 | section 1 | — | scenario | 56 | `UnidJsonConverter.Read` | Identity/UnidJsonConverter.cs:14 | virtual |
-| 6 | HOT@1e5 | 2.5e7 | 246 | call 3 + `TryParse` 243 | — | scenario | 0 | `Unid.Parse` | Identity/Unid.cs:73 | direct |
-| 7 | HOT@1e5 | 2.4e7 | 243 ± | section 1 | — | scenario | 0 | `Unid.TryParse` | Identity/Unid.cs:86 | direct |
-| 8 | HOT@1e5 | 1.6e7 | 160 | section 1 | — | scenario | 0 | `FixedString32.GetHashCode` | Text/FixedString32.cs:93 | direct |
-| 9 | HOT@1e5 | 1.4e7 | 135 | section 1 | — | scenario | 0 | `UnidJsonConverter.Write` | Identity/UnidJsonConverter.cs:36 | virtual |
-| 10 | HOT@1e5 | 9.0e6 | 90 | section 1 | — | scenario | 0 | `FixedString16.GetHashCode` | Text/FixedString16.cs:93 | direct |
-| 11 | HOT@1e5 | 7.0e6 | 70 ± | section 1 | 24.54 ns net9 `363da0a` (−42%) · 24.00 ns net10 (−40%) | scenario | 0 | `Unid.NewId` (`SystemClock`) | Identity/Unid.cs:45 | interface, 2 impls |
-| 12 | HOT@1e5 | 6.6e6 | 66 ± | section 1 | with #15: 105 cyc vs 7.720 ns net9 cap 64 `03c19b5` (+178%) | scenario | 0 | `MpscRing.TryPublish` | Buffers/MpscRing.cs:97 | inlined (disasm) |
-| 13 | HOT@1e5 | 4.4e6 | 44 ± | section 1 | 6.84 ns net9 `363da0a` (+31%) · 7.18 ns net10 (+25%) | scenario | 0 | `Unid.NewId` (`ManualClock`) | Identity/Unid.cs:45 | interface, 2 impls |
-| 14 | HOT@1e5 | 4.0e6 | 40 | section 1 | with #16: 78 cyc vs 1.632 ns net9 cap 1024 `b9e277e` (+875%) | scenario | 0 | `SpscRing.TryConsume` | Buffers/SpscRing.cs:92 | inlined |
-| 15 | HOT@1e5 | 3.9e6 | 39 | section 1 | see #12 | scenario | 0 | `MpscRing.TryConsume` | Buffers/MpscRing.cs:165 | inlined (disasm) |
-| 16 | HOT@1e5 | 3.8e6 | 38 | section 1 | see #14 | scenario | 0 | `SpscRing.TryPublish` | Buffers/SpscRing.cs:76 | inlined |
-| 17 | HOT@1e5 | 3.5e6 | 35 | GDV 4 + 31 | — | scenario | 0 | `IClock.UtcNanos` (`SystemClock`) | Time/IClock.cs:13 | interface, 2 impls |
-| 18 | HOT@1e5 | 3.3e6 | 33 | 6×L1 + 5×ALU + 3×Store + Volatile 1 | — | scenario | 0 | `SpscRing.TryConsume` (fast) | Buffers/SpscRing.cs:94 | inlined |
-| 19 | HOT@1e5 | 3.2e6 | 32 | section 1 | with #20 + 2×Store: 66 cyc vs `WriteRound` 12.606 ns net9 `63cbf6a` (+7%) | scenario | 0 | `SeqLock.BeginWrite` | Sync/SeqLock.cs:23 | inlined |
-| 20 | HOT@1e5 | 3.2e6 | 32 | section 1 | see #19 | scenario | 0 | `SeqLock.EndWrite` | Sync/SeqLock.cs:32 | inlined |
+| 5 | HOT@1e5 | 2.5e7 | 246 | call 3 + `TryParse` 243 | — | scenario | 0 | `Unid.Parse` | Identity/Unid.cs:73 | direct |
+| 6 | HOT@1e5 | 2.4e7 | 243 ± | section 1 | — | scenario | 0 | `Unid.TryParse` | Identity/Unid.cs:86 | direct |
+| 7 | HOT@1e5 | 1.6e7 | 160 | section 1 | — | scenario | 0 | `FixedString32.GetHashCode` | Text/FixedString32.cs:93 | direct |
+| 8 | HOT@1e5 | 1.4e7 | 135 | section 1 | — | scenario | 0 | `UnidJsonConverter.Write` | Identity/UnidJsonConverter.cs:36 | virtual |
+| 9 | HOT@1e5 | 9.0e6 | 90 | section 1 | — | scenario | 0 | `FixedString16.GetHashCode` | Text/FixedString16.cs:93 | direct |
+| 10 | HOT@1e5 | 7.0e6 | 70 ± | section 1 | 24.54 ns net9 `363da0a` (−42%) · 24.00 ns net10 (−40%) | scenario | 0 | `Unid.NewId` (`SystemClock`) | Identity/Unid.cs:45 | interface, 2 impls |
+| 11 | HOT@1e5 | 6.6e6 | 66 ± | section 1 | with #14: 105 cyc vs 7.720 ns net9 cap 64 `03c19b5` (+178%) | scenario | 0 | `MpscRing.TryPublish` | Buffers/MpscRing.cs:97 | inlined (disasm) |
+| 12 | HOT@1e5 | 4.4e6 | 44 ± | section 1 | 6.84 ns net9 `363da0a` (+31%) · 7.18 ns net10 (+25%) | scenario | 0 | `Unid.NewId` (`ManualClock`) | Identity/Unid.cs:45 | interface, 2 impls |
+| 13 | HOT@1e5 | 4.0e6 | 40 | section 1 | with #15: 78 cyc vs 1.632 ns net9 cap 1024 `b9e277e` (+875%) | scenario | 0 | `SpscRing.TryConsume` | Buffers/SpscRing.cs:92 | inlined |
+| 14 | HOT@1e5 | 3.9e6 | 39 | section 1 | see #11 | scenario | 0 | `MpscRing.TryConsume` | Buffers/MpscRing.cs:165 | inlined (disasm) |
+| 15 | HOT@1e5 | 3.8e6 | 38 | section 1 | see #13 | scenario | 0 | `SpscRing.TryPublish` | Buffers/SpscRing.cs:76 | inlined |
+| 16 | HOT@1e5 | 3.5e6 | 35 | GDV 4 + 31 | — | scenario | 0 | `IClock.UtcNanos` (`SystemClock`) | Time/IClock.cs:13 | interface, 2 impls |
+| 17 | HOT@1e5 | 3.3e6 | 33 | 6×L1 + 5×ALU + 3×Store + Volatile 1 | — | scenario | 0 | `SpscRing.TryConsume` (fast) | Buffers/SpscRing.cs:94 | inlined |
+| 18 | HOT@1e5 | 3.2e6 | 32 | section 1 | with #19 + 2×Store: 66 cyc vs `WriteRound` 12.606 ns net9 `63cbf6a` (+7%) | scenario | 0 | `SeqLock.BeginWrite` | Sync/SeqLock.cs:23 | inlined |
+| 19 | HOT@1e5 | 3.2e6 | 32 | section 1 | see #18 | scenario | 0 | `SeqLock.EndWrite` | Sync/SeqLock.cs:32 | inlined |
+| 20 | HOT@1e5 | 3.1e6 | 31 | `SeqLock` 6 + `RDTSC` 20 + 5×ALU | 13.337 ns net9 `f7115fa` (−53%) · 14.020 ns net10 `b9e277e` (−55%) | scenario | 0 | `HfClock.UtcNanos` | Time/HfClock.cs:37 | inlined |
 
 ### 2a. Estimate vs measurement
 `static_ns = cycles / 4.9`. `Δ% = (static_ns − measured_ns) / measured_ns`. Gate TFM is net9 (`596650fb`); net10 (`611b0e15`) is record only. Ring `RoundTrip` / `NoContention` rows now loop ×1024 (S2.5 `48019ed`), so their 0.1 Δ% is not comparable.
@@ -121,7 +122,7 @@ Delta mode against [the 0.1 map](archive/2026-12-15-s1-6-resource-cost-map.md) a
 | Latency sum vs throughput: BDN loops one thread (×1024 for `OperationsPerInvoke` rows); independent loads, `idiv` and copies overlap; lines stay in L1. | ring, `SeqLock` read, `FixedString`, `FixedPoint` fast | Buffers/SpscRing.cs:76 |
 | `lock or` serializes the pipeline: `WriteRound` lands within 7% of the static sum, the only row inside 25%. | `WriteRound` | Sync/SeqLock.cs:27 |
 | `Int128` division is a BCL call whose body the model does not cover; net9 uses a software path (38.27 / 55.33 ns), net10 is 5.2× / 6.8× faster on the same code. | `Int128` path | Numerics/FixedPoint.cs:144 |
-| MPSC Batch32 cap 65536 net10 with zeroing: StdDev 10.5 ns in that run (S2.6). Record only. | MPSC Batch32 | Buffers/MpscRing.cs:190 |
+| MPSC Batch32 cap 65536 net10 (`4a0d257`): StdDev 10.48 ns in that run; the 0.1 net10 row set is a flagged base (section 9). Record only. | MPSC Batch32 | Buffers/MpscRing.cs:190 |
 
 ## 3. Hot Tree (by thread)
 ```
@@ -173,7 +174,7 @@ Waiter · SpinWaiter.Wait · unchanged                         SpinWaiter.cs:31 
 ## 4. Allocation Map (top 10 by bytes/s)
 | # | bytes/s | bytes/call | calls/s | symbol | file:line | kind |
 |---|---|---|---|---|---|---|
-| 1 | 5.6e6 @1e5 | 56 | scenario | `UnidJsonConverter.Read` (`GetString`, 16-char string) | Identity/UnidJsonConverter.cs:20 | Gen0, `// [cold-path]` marker |
+| 1 | cold | 56 | cold-path | `UnidJsonConverter.Read` (`GetString`, 16-char string) | Identity/UnidJsonConverter.cs:20 | Gen0, `// [cold-path]` marker |
 | 2 | 0 | 0 | scenario | every other hot entry of section 1 | Buffers/MpscRing.cs:97 | none (BDN `Alloc B/op` 0 on every ring, clock, `SeqLock`, `FixedString`, `Unid.NewId`, `FixedPoint` row) |
 | 3 | cold | 56 / 88 / 56 | display | `FixedString16/32.ToString`, `Unid.ToString` | Text/FixedString16.cs:78 | Gen0, `// [cold-path]` marker |
 | 4 | cold | exception + message | invalid input | `Unid.Parse` throw, `FixedPoint.ThrowOutOfRange`, `UnidJsonConverter.Read` throws | Identity/Unid.cs:76 | Gen0 |
@@ -188,7 +189,7 @@ No node reaches ULTRA-HOT@1e5 (0.1: 2, the MPSC batch pair). Scenario-rated tree
 
 | Severity | Rule | symbol | file:line | evidence |
 |---|---|---|---|---|
-| warn | negative-operands-take-int128-path | `FixedPoint.DivRem128` | Numerics/FixedPoint.cs:134 | any negative product (`high == -1`) or product ≥ 2^63 leaves the fast path; wide-operand rows measure 38.27 ns net9 vs 2.35 ns fast (`363da0a`); negative operands not benched |
+| warn | negative-operands-take-int128-path | `FixedPoint.DivRem128` | Numerics/FixedPoint.cs:134 | the fast path needs `high == 0 && low >= 0 && divisor > 0`: any negative product (`high == -1`), any product ≥ 2^63 and any `divisor <= 0` take the `Int128` path. Measured only for |product| ≥ 2^64 (`FixedPointBench` wide operands, `363da0a`): net9 `Multiply` 38.27 ns (StdDev 1.21), `Divide` 55.33 ns (StdDev 10.47) vs fast 2.35 / 2.22 ns. Negative-operand and `divisor <= 0` cost is unmeasured |
 | info | interface-2-impls | `Unid.NewId` → `IClock.UtcNanos` | Time/IClock.cs:13 | `SystemClock` + `ManualClock`; GDV 4 vs vtable 8 |
 | info | process-wide-atomic-counter | `UnidGenerator.Next` | Identity/UnidGenerator.cs:26 | one `lock xadd` line shared by every caller thread: `Interlocked` contended 200 ± |
 | info | explicit-cctor-not-beforefieldinit | `UnidGenerator` | Identity/UnidGenerator.cs:15 | class-init check in tier-0 code and callers JIT'd before init |
@@ -254,7 +255,7 @@ Static regression rule: `weight` +20% or more, new syscall, or new allocation in
 | removed | `MpscRing.PublishedAt`, `MpscRing.ValueAt` | Buffers/MpscRing.cs:116 | 1.7e6 / 1.8e6 → inlined slot base 1.2e6 + `Stride` 0 | ok |
 | new code, HOT@1e5 | `SeqLock`, `FixedString16/32`, `Unid`, `UnidGenerator`, `UnidJsonConverter`, `FixedPoint` | Sync/SeqLock.cs:23 | — → section 1 | ok; 1 warn (section 5) |
 | new code, COLD | `CpuTopology` type init | Threading/CpuTopology.cs:34 | — → once | ok |
-| new allocation (not ULTRA-HOT) | `UnidJsonConverter.Read` | Identity/UnidJsonConverter.cs:20 | — → 56 B/call | ok; cold-path marker |
+| new allocation (not ULTRA-HOT) | `UnidJsonConverter.Read` | Identity/UnidJsonConverter.cs:20 | — → 56 B/call, COLD (`// [cold-path]` on `GetString`) | ok |
 | moved lines only | `SpscRing` single ops, `UtcAnchor` (+3), `MpscRing` counters | Time/UtcAnchor.cs:71 | unchanged | ok |
 | unchanged | `HfClock`, `SystemClock`, `ManualClock`, `SpinWaiter`, `ThreadAffinity`, `NativeBuffer`, `PolicyGate` | Time/HfClock.cs:25 | unchanged | ok |
 
@@ -262,7 +263,7 @@ Measured, same bench body in 0.1 and 0.2 (BDN means; static model not involved):
 
 | row | file:line | 0.1 net9 | 0.2 net9 | Δ net9 | 0.1 net10 | 0.2 net10 | Δ net10 | verdict |
 |---|---|---|---|---|---|---|---|---|
-| `SpscRing` `RoundTrip_Batch32` cap 64/1024/65536 | Buffers/SpscRing.cs:169 | 38.84 / 49.85 / 65.38 | 31.61 / 41.18 / 63.01 `b9e277e` | −18.6% / −17.4% / −3.6% | — | — | — | ok |
+| `SpscRing` `RoundTrip_Batch32` cap 64/1024/65536 | Buffers/SpscRing.cs:169 | 38.84 / 49.85 / 65.38 | 31.61 / 41.18 / 63.01 `b9e277e` | −18.6% / −17.4% / −3.6% | 35.17 / 39.15 / 57.66 `61fc658` | 28.30 / 38.00 / 57.94 `b9e277e` | −19.5% / −2.9% / +0.5% | ok |
 | `PrimSpscBatchDisasm.PublishBatch32` cap 1024 | Buffers/SpscRing.cs:169 | 54.00 | 38.65 `1ae2fbf` | −28.4% | 36.48 | 38.25 | +4.9% | ok |
-| `MpscRing` `PrimOnly_RoundTrip_Batch32` cap 64/1024/65536 | Buffers/MpscRing.cs:133 | 82.47 / 103.72 / 131.04 | 54.05 / 96.19 / 133.76 `03c19b5` | −34.5% / −7.3% / +2.1% | 173.39 / 112.21 / 134.68 | 56.36 / 92.39 / 155.63 `4a0d257` | −67.5% / −17.7% / +15.6% | ⚠ net10 cap 65536 +15.6%: record-only TFM, StdDev 10.5 ns; owner decides |
+| `MpscRing` `PrimOnly_RoundTrip_Batch32` cap 64/1024/65536 | Buffers/MpscRing.cs:133 | 82.47 / 103.72 / 131.04 | 54.05 / 96.19 / 133.76 `03c19b5` | −34.5% / −7.3% / +2.1% | 173.39 / 112.21 / 134.68 `61fc658` (flagged base: 0.1 audit row 39, "re-run before keeping it as the net10 baseline"; never re-run) | 56.36 / 92.39 / 155.63 `4a0d257` | −67.5% / −17.7% / +15.6% | net9 ok. net10 base flagged, comparison uncontrolled: one unpinned launch per side, no in-run control, StdDev at 65536 10.48 ns (0.2) vs 2.80 ns (0.1). Other net10 runs at 65536 in the same cycle: 142.13 ns `1ae2fbf`, 139.48 ns `b9e277e` (both Option A, no zeroing). Record only |
 | `HfClock.NowTicks` / `UtcNanos` | Time/HfClock.cs:25 | 12.164 / 13.721 | 11.681 / 13.337 `f7115fa` | −4.0% / −2.8% | 12.32 / 14.07 | 12.035 / 14.020 `b9e277e` | −2.3% / −0.4% | ok |
