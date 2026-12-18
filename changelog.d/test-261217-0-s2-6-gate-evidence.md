@@ -6,7 +6,7 @@ adr: none
 
 #### Added
 - `HfClock.UtcNanos` endurance test (60 min per TFM, both passed) and `SpinWaiterBench` record-only rows.
-- S2.6 gate evidence report: gate passes on `net9.0` and `net10.0`.
+- S2.6 gate evidence report: gate passes on `net9.0` and `net10.0` (1 WARN-only ring row; `net10.0` `UtcNanos` PASS-with-noise).
 
 #### Changed
 - `MpscRing` `TryConsume` / `TryConsumeBatch` zero the consumed payload again (reverses `mpsc-payload-zeroing` Option A).

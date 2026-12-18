@@ -56,7 +56,7 @@ With zeroing back, the Noise rule can apply to `MpscRing` rows again ([methodolo
 
 Still open (none blocks `pack`):
 1. Contended MPSC with zeroing: no difference in a controlled A/B ([contended A/B](#contended-ab)).
-2. `PrimMpscRoundTripDisasm.PublishConsume`: a quiet-host `net9.0` run at `f7115fa` reads 7.03 ns against 6.64 ns at `1ae2fbf` (+6 %). The earlier uncontrolled 10.19 ns did not reproduce. `net10.0`: 6.97 against 6.59, uncontrolled. Record-only, single runs.
+2. `PrimMpscRoundTripDisasm.PublishConsume`: a `net9.0` run at `f7115fa`, started right after the quiet clock run and with no host samples of its own, reads 7.03 ns against 6.64 ns at `1ae2fbf` (+6 %). The earlier uncontrolled 10.19 ns did not reproduce. `net10.0`: 6.97 against 6.59, uncontrolled. Record-only, single runs.
 3. Unpinned `Batch32` with zeroing reads slower than both runs without it at `net9.0` 1024 (+8 to 9 %), `net10.0` 64 (+9 to 10 %) and `net10.0` 65536 (+10 to 12 %, noisy), and faster at `net9.0` 65536 ([comparison](#unpinned-runs-with-and-without-zeroing)). Record-only and not controlled. The pinned `net9.0` A/B showed a tie at 1024.
 4. `net10.0` `UtcNanos` PASS-with-noise: an owner item for Libs S1.8 (plan Step 2b).
 5. Ratio definition: the methodology says Prim mean / Relay mean; S2.5 used the BDN `Ratio` column. No tier differs in the current `net9.0` table. This report uses means.
