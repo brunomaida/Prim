@@ -904,6 +904,12 @@
                 "type": "report",
                 "path": "/docs/superpowers/reports/2026-12-18-s2-8-release-0-2-0.md",
                 "title": "Implementation Report — s2-8-release-0-2-0"
+              },
+              {
+                "name": "docs-261218-0-s2-as-built.md",
+                "type": "report",
+                "path": "/changelog.d/docs-261218-0-s2-as-built.md",
+                "title": "docs-261218-0-s2-as-built.md"
               }
             ],
             "reason": "Libs S1.8 gate needs Prim 0.2 on the feed",
