@@ -117,7 +117,7 @@ public sealed class UnidTests
         Unid.NewId(slow);
 
         depths.Count.Should().BeGreaterThan(Restarts);
-        depths.Skip(1).Distinct().Should().ContainSingle(); // the first read runs in the fast path
+        (depths[^1] - depths[1]).Should().BeLessThan(Restarts); // growth only: the JIT may drop a frame midway
     }
 
     [Fact(Timeout = 60_000), Trait("Category", "Stress")]

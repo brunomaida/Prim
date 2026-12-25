@@ -28,7 +28,7 @@ Scope: `src/Prim/Buffers/SpscRing.cs`, `src/Prim/Identity/UnidGenerator.cs`, `sr
 | 6 | B5 | info | Buffers/SpscRing.cs:70 | the object loses one 8 B field; publish and consume paths do not change | measured (`LayoutTests`, 552 B) | multiply in cold members only | clean |
 | 7 | H24 | info | Identity/UnidGenerator.cs:36 | both fixes have a regression test that fails at `4b23f14` | measured | — | clean |
 | 8 | H26 | info | Identity/UnidGenerator.cs:46 | `UnidTests` Stress passes on x64, both TFMs; ARM64 was checked by reading only | measured (x64), derived (ARM64) | — | ARM64 run stays with Libs S1.8 |
-| 9 | D17 | info | Identity/UnidGenerator.cs:46 | a call restarts while every clock read spans an epoch crossing; there is no bound on the count, and the stack does not grow | measured (`NewId_EpochCrossedOnEveryClockRead_RestartsWithoutStackGrowth`) | one clock read per restart | documented on `Unid.NewId` |
+| 9 | F21 | info | Identity/UnidGenerator.cs:46 | a call restarts while every clock read spans an epoch crossing; there is no bound on the count, and the stack does not grow | measured (`NewId_EpochCrossedOnEveryClockRead_RestartsWithoutStackGrowth`) | one clock read per restart | documented on `Unid.NewId` |
 
 ## Skipped groups
 - D Language Runtime, E Compiler & JIT: no new type, closure, exception or generic path; `Next` keeps its shape.
