@@ -10,6 +10,9 @@ namespace Prim.Identity;
 /// <remarks>Layout, uniqueness and ordering are documented on <see cref="Unid"/> and <see cref="Unid.NewId"/>.</remarks>
 internal static class UnidGenerator
 {
+    /// <summary>Most ids other calls may mint during one call before that call reads the clock again.</summary>
+    private const long MaxInterleaved = 1 << 16;
+
     private static long _counter;
 
     static UnidGenerator()
@@ -22,9 +25,16 @@ internal static class UnidGenerator
     /// <param name="clock">Source of the millisecond timestamp; not null-checked here.</param>
     public static long Next(IClock clock)
     {
-        long ms      = clock.UtcNanos / 1_000_000;
-        long counter = Interlocked.Increment(ref _counter) & 0x3FFFFF; // 22-bit wrap
+        long before, ms, counter;
+        do
+        {
+            before  = Volatile.Read(ref _counter);
+            ms      = clock.UtcNanos / 1_000_000;
+            counter = Interlocked.Increment(ref _counter);
+        }
+        while (counter - before > MaxInterleaved); // stalled between the two reads: ms may belong to an earlier wrap
+
         // [42b ms | 22b counter]
-        return (ms << 22) | counter;
+        return (ms << 22) | (counter & 0x3FFFFF);
     }
 }
