@@ -16,7 +16,7 @@
       "review",
       "scaffold"
     ],
-    "progress": 26,
+    "progress": 34,
     "docs": [],
     "children": [
       {
@@ -33,7 +33,7 @@
           "review",
           "scaffold"
         ],
-        "progress": 53,
+        "progress": 67,
         "docs": [],
         "children": [
           {
@@ -116,15 +116,15 @@
             "name": "Prim 0.2.1 fixes: SpscRing object size and Unid stall duplicate",
             "start": "2026-12-25",
             "end": "2026-12-27",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "bug",
               "hot-path",
               "review",
               "scaffold"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
                 "name": "2026-12-25-s1-8-foundation-gate.md)",
@@ -143,6 +143,12 @@
                 "type": "report",
                 "path": "/docs/reports/2026-12-25-s3-3-hot-path-audit-delta.md",
                 "title": "Hot-Path Audit — Prim S3.3 (ring size, Unid stall)"
+              },
+              {
+                "name": "2026-12-25-s3-3-ring-size-unid-stall.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-25-s3-3-ring-size-unid-stall.md",
+                "title": "Implementation Report — s3-3-ring-size-unid-stall"
               }
             ],
             "reason": "Libs S1.8: spike FAIL (ring object 8 B larger than Relay's) and audit finding on UnidGenerator; owner OK 2026-12-25",
