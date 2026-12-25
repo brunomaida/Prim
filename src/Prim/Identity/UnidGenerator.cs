@@ -1,6 +1,7 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using Prim.Buffers;
 using Prim.Time;
 
 namespace Prim.Identity;
@@ -11,10 +12,11 @@ namespace Prim.Identity;
 /// <remarks>Layout, uniqueness and ordering are documented on <see cref="Unid"/> and <see cref="Unid.NewId"/>.</remarks>
 internal static class UnidGenerator
 {
-    /// <summary>Most ids other calls may mint during one call before that call reads the clock again.</summary>
-    private const long MaxInterleaved = 1 << 16;
+    /// <summary>One epoch is 65,536 ids. A call that crosses an epoch reads the clock again.</summary>
+    private const int EpochShift = 16;
 
     private static long _counter;
+    private static PaddedLong _epoch; // _counter >> EpochShift, on its own cache line: written once per epoch
 
     static UnidGenerator()
     {
@@ -26,18 +28,28 @@ internal static class UnidGenerator
     /// <param name="clock">Source of the millisecond timestamp; not null-checked here.</param>
     public static long Next(IClock clock)
     {
-        long before  = Volatile.Read(ref _counter);
+        long epoch   = Volatile.Read(ref _epoch.Value);
         long ms      = clock.UtcNanos / 1_000_000;
         long counter = Interlocked.Increment(ref _counter);
 
-        // Stalled between the two reads: ms may belong to an earlier counter wrap.
-        if (counter - before > MaxInterleaved) return NextAfterStall(clock);
+        // Epoch changed after the first read: ms may belong to an earlier counter wrap.
+        if (counter >> EpochShift != epoch) return NextInNewEpoch(clock, counter >> EpochShift);
 
         // [42b ms | 22b counter]
         return (ms << 22) | (counter & 0x3FFFFF);
     }
 
-    // Out of line: a loop in Next stops the JIT from inlining it.
+    /// <summary>Raises the shared epoch to at least <paramref name="reached"/>, then starts the call again.</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static long NextAfterStall(IClock clock) => Next(clock);
+    private static long NextInNewEpoch(IClock clock, long reached)
+    {
+        long seen = Volatile.Read(ref _epoch.Value);
+        while (seen < reached)
+        {
+            long prior = Interlocked.CompareExchange(ref _epoch.Value, reached, seen);
+            if (prior == seen) break;
+            seen = prior;
+        }
+        return Next(clock);
+    }
 }
