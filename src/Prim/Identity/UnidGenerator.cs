@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using Prim.Time;
 
@@ -25,16 +26,18 @@ internal static class UnidGenerator
     /// <param name="clock">Source of the millisecond timestamp; not null-checked here.</param>
     public static long Next(IClock clock)
     {
-        long before, ms, counter;
-        do
-        {
-            before  = Volatile.Read(ref _counter);
-            ms      = clock.UtcNanos / 1_000_000;
-            counter = Interlocked.Increment(ref _counter);
-        }
-        while (counter - before > MaxInterleaved); // stalled between the two reads: ms may belong to an earlier wrap
+        long before  = Volatile.Read(ref _counter);
+        long ms      = clock.UtcNanos / 1_000_000;
+        long counter = Interlocked.Increment(ref _counter);
+
+        // Stalled between the two reads: ms may belong to an earlier counter wrap.
+        if (counter - before > MaxInterleaved) return NextAfterStall(clock);
 
         // [42b ms | 22b counter]
         return (ms << 22) | (counter & 0x3FFFFF);
     }
+
+    // Out of line: a loop in Next stops the JIT from inlining it.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static long NextAfterStall(IClock clock) => Next(clock);
 }
