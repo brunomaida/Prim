@@ -12,6 +12,7 @@
     "tags": [
       "bdn",
       "bug",
+      "hot-path",
       "review",
       "scaffold"
     ],
@@ -28,6 +29,7 @@
         "statusLabel": "In Progress",
         "tags": [
           "bug",
+          "hot-path",
           "review",
           "scaffold"
         ],
@@ -118,6 +120,8 @@
             "statusLabel": "In Progress",
             "tags": [
               "bug",
+              "hot-path",
+              "review",
               "scaffold"
             ],
             "progress": 60,
@@ -133,6 +137,12 @@
                 "type": "report",
                 "path": "/[](../changelog.d/fix-261225-0-s3-3-ring-size-unid-stall.md)",
                 "title": "fix-261225-0-s3-3-ring-size-unid-stall.md)"
+              },
+              {
+                "name": "2026-12-25-s3-3-hot-path-audit-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-25-s3-3-hot-path-audit-delta.md",
+                "title": "Hot-Path Audit — Prim S3.3 (ring size, Unid stall)"
               }
             ],
             "reason": "Libs S1.8: spike FAIL (ring object 8 B larger than Relay's) and audit finding on UnidGenerator; owner OK 2026-12-25",
