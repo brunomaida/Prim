@@ -11,7 +11,7 @@ namespace Prim.Identity;
 /// </summary>
 /// <remarks>
 /// Layout: [42b unix-ms timestamp | 22b counter]. The counter is shared by the whole process and is not reset
-/// each millisecond; it starts at a random 16-bit offset and wraps every 4,194,304 calls.
+/// each millisecond; it starts at a random 16-bit offset and wraps every 4,194,304 ids.
 /// Identifiers are unique within one process only, under the conditions on <see cref="NewId"/>;
 /// there is no cross-process guarantee.
 /// </remarks>
@@ -38,8 +38,9 @@ public readonly struct Unid : IEquatable<Unid>, IComparable<Unid>, IFormattable
     /// <param name="clock">Source of the millisecond timestamp.</param>
     /// <remarks>
     /// Unique only while the clock never steps back and advances at least 1 ms every 4,000,000 calls process-wide;
-    /// a frozen clock repeats identifiers. A thread stalled inside the call reads the clock again. Ordered by
-    /// millisecond; within one millisecond, one thread's calls stay ordered except where the counter wraps.
+    /// a frozen clock repeats identifiers. When the counter crosses a multiple of 65,536 during the call, the call reads
+    /// the clock again; it returns once a clock read finishes without such a crossing. Ordered by millisecond; within one
+    /// millisecond, one thread's calls stay ordered except where the counter wraps.
     /// A clock below 1 ms (<c>UtcNanos &lt; 1_000_000</c>) can yield <see cref="Empty"/>.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="clock"/> is <see langword="null"/>.</exception>

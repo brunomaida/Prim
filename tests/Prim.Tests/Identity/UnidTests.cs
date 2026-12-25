@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -97,6 +98,26 @@ public sealed class UnidTests
         ids.Should().HaveCount(Window);
         ids.Contains(late).Should().BeFalse();
         (late >> CounterBits).Should().Be(ms);
+    }
+
+    [Fact]
+    public void NewId_EpochCrossedOnEveryClockRead_RestartsWithoutStackGrowth()
+    {
+        const int Restarts = 20;
+        const int EpochIds = 1 << 16;
+        var depths = new List<int>();
+        var steady = new ManualClock();
+        var slow = new DelegateClock(() =>
+        {
+            depths.Add(new StackTrace().FrameCount);
+            for (int i = 0; depths.Count <= Restarts && i < EpochIds; i++) Unid.NewId(steady);
+            return 1_700_000_000_000_000_000;
+        });
+
+        Unid.NewId(slow);
+
+        depths.Count.Should().BeGreaterThan(Restarts);
+        depths.Skip(1).Distinct().Should().ContainSingle(); // the first read runs in the fast path
     }
 
     [Fact(Timeout = 60_000), Trait("Category", "Stress")]
