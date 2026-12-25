@@ -39,7 +39,8 @@ public readonly struct Unid : IEquatable<Unid>, IComparable<Unid>, IFormattable
     /// <remarks>
     /// Unique only while the clock never steps back and advances at least 1 ms every 4,000,000 calls process-wide;
     /// a frozen clock repeats identifiers. A thread stalled inside the call reads the clock again. Ordered by
-    /// millisecond; within one millisecond, one thread's calls stay ordered except where the counter wraps. A clock below 1 ms (<c>UtcNanos &lt; 1_000_000</c>) can yield <see cref="Empty"/>.
+    /// millisecond; within one millisecond, one thread's calls stay ordered except where the counter wraps.
+    /// A clock below 1 ms (<c>UtcNanos &lt; 1_000_000</c>) can yield <see cref="Empty"/>.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="clock"/> is <see langword="null"/>.</exception>
     public static Unid NewId(IClock clock)
