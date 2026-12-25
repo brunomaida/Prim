@@ -6,7 +6,7 @@ solution: Prim
 
 # Hot-Path Audit — Prim S3.3 (ring size, Unid stall)
 
-_2026-12-25 · mode: delta · range: `4b23f14..441235d` · baseline: BDN 0.15.8 `UnidBench` at `4b23f14`, shared cloud VM (4 vCPU), A B B A order_
+_2026-12-25 · mode: delta · range: `4b23f14..9a4b224` · baseline: BDN 0.15.8 `UnidBench` at `4b23f14`, shared cloud VM (4 vCPU), A B B A order, measured at `441235d`; the commits after it change only the cold restart path_
 
 Scope: `src/Prim/Buffers/SpscRing.cs`, `src/Prim/Identity/UnidGenerator.cs`, `src/Prim/Identity/Unid.cs` (documentation only). Hot-path proof comes from the [0.2 cost map](2026-12-18-s2-7-resource-cost-map-delta.md). Numbers are in the [changelog fragment](../../changelog.d/fix-261225-0-s3-3-ring-size-unid-stall.md); this VM is not a baseline environment.
 
@@ -27,11 +27,12 @@ Scope: `src/Prim/Buffers/SpscRing.cs`, `src/Prim/Identity/UnidGenerator.cs`, `sr
 | 5 | C9 | info | Identity/UnidGenerator.cs:29 | no allocation: every `UnidBench` row reads 0 B/op | measured (`MemoryDiagnoser`) | 0 B/op | clean |
 | 6 | B5 | info | Buffers/SpscRing.cs:70 | the object loses one 8 B field; publish and consume paths do not change | measured (`LayoutTests`, 552 B) | multiply in cold members only | clean |
 | 7 | H24 | info | Identity/UnidGenerator.cs:36 | both fixes have a regression test that fails at `4b23f14` | measured | — | clean |
-| 8 | H26 | info | Identity/UnidGenerator.cs:47 | `UnidTests` Stress passes on x64, both TFMs; ARM64 was checked by reading only | measured (x64), derived (ARM64) | — | ARM64 run stays with Libs S1.8 |
+| 8 | H26 | info | Identity/UnidGenerator.cs:46 | `UnidTests` Stress passes on x64, both TFMs; ARM64 was checked by reading only | measured (x64), derived (ARM64) | — | ARM64 run stays with Libs S1.8 |
+| 9 | D17 | info | Identity/UnidGenerator.cs:46 | a call restarts while every clock read spans an epoch crossing; there is no bound on the count, and the stack does not grow | measured (`NewId_EpochCrossedOnEveryClockRead_RestartsWithoutStackGrowth`) | one clock read per restart | documented on `Unid.NewId` |
 
 ## Skipped groups
 - D Language Runtime, E Compiler & JIT: no new type, closure, exception or generic path; `Next` keeps its shape.
 - G System Boundary: no new syscall or P/Invoke.
 
 ## Verdict
-PASS — block 0 · warn 0 · info 8
+PASS — block 0 · warn 0 · info 9
