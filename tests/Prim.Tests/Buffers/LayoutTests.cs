@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using FluentAssertions;
@@ -25,6 +26,20 @@ public sealed class LayoutTests
     {
         Unsafe.SizeOf<SeqLock>().Should().Be(128);
         Marshal.OffsetOf<SeqLock>("_sequence").ToInt32().Should().Be(64);
+    }
+
+    [Fact]
+    public void SpscRing_ObjectSize_MatchesRelayRing()
+    {
+        new SpscRing<long>(8).Dispose(); // JIT and type loading allocate outside the measured window
+
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        var ring = new SpscRing<long>(8);
+        long size = GC.GetAllocatedBytesForCurrentThread() - before;
+        ring.Dispose();
+
+        // x64: 16 B header and method table + 4 PaddedLong (512 B) + scalars padded to 24 B, as Relay v1.2.0 SpscRingBuffer
+        size.Should().Be(552);
     }
 
     [Fact]
