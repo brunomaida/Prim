@@ -6,16 +6,17 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2026-12-20",
+    "end": "2026-12-27",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
       "bdn",
       "bug",
+      "hot-path",
       "review",
       "scaffold"
     ],
-    "progress": 25,
+    "progress": 34,
     "docs": [],
     "children": [
       {
@@ -23,15 +24,16 @@
         "type": "phase",
         "name": "Prim 0.3: hot-path ADRs and S2 follow-ups",
         "start": "2026-12-18",
-        "end": "2026-12-20",
+        "end": "2026-12-27",
         "status": "wip",
         "statusLabel": "In Progress",
         "tags": [
           "bug",
+          "hot-path",
           "review",
           "scaffold"
         ],
-        "progress": 50,
+        "progress": 67,
         "docs": [],
         "children": [
           {
@@ -107,6 +109,54 @@
             "end_synthetic": false,
             "version": "Unreleased",
             "verBadge": null
+          },
+          {
+            "id": "S3.3",
+            "type": "spec",
+            "name": "Prim 0.2.1 fixes: SpscRing object size and Unid stall duplicate",
+            "start": "2026-12-25",
+            "end": "2026-12-27",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "bug",
+              "hot-path",
+              "review",
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-25-s1-8-foundation-gate.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/reports/2026-12-25-s1-8-foundation-gate.md)",
+                "title": "2026-12-25-s1-8-foundation-gate.md)"
+              },
+              {
+                "name": "fix-261225-0-s3-3-ring-size-unid-stall.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/fix-261225-0-s3-3-ring-size-unid-stall.md)",
+                "title": "fix-261225-0-s3-3-ring-size-unid-stall.md)"
+              },
+              {
+                "name": "2026-12-25-s3-3-hot-path-audit-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-25-s3-3-hot-path-audit-delta.md",
+                "title": "Hot-Path Audit — Prim S3.3 (ring size, Unid stall)"
+              },
+              {
+                "name": "2026-12-25-s3-3-ring-size-unid-stall.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-25-s3-3-ring-size-unid-stall.md",
+                "title": "Implementation Report — s3-3-ring-size-unid-stall"
+              }
+            ],
+            "reason": "Libs S1.8: spike FAIL (ring object 8 B larger than Relay's) and audit finding on UnidGenerator; owner OK 2026-12-25",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
           }
         ]
       },
@@ -115,7 +165,7 @@
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2026-12-20",
+        "end": "2026-12-27",
         "statusLabel": "Reference",
         "tags": [
           "bdn",

@@ -16,7 +16,6 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
 {
     private T*  _basePtr;                // null after Dispose: a use after Dispose faults at a null-page address
     private int _mask;                   // 0 after Dispose: every slot index maps to null + 0
-    private readonly nuint _bytesAllocated;
 
     private PaddedLong _head;        // consumer-owned
     private PaddedLong _cachedTail;  // consumer-only snapshot of _tail; eliminates cross-core Volatile.Read on the fast path
@@ -60,16 +59,18 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
         if (capacity <= 0 || (capacity & (capacity - 1)) != 0)
             throw new ArgumentException("Capacity must be a positive power of two.", nameof(capacity));
 
-        Capacity        = capacity;
-        _mask           = capacity - 1;
-        _bytesAllocated = checked((nuint)capacity * (nuint)sizeof(T));
-        _basePtr        = (T*)NativeBuffer.AllocZeroedAligned(_bytesAllocated);
+        Capacity = capacity;
+        _mask    = capacity - 1;
+        _basePtr = (T*)NativeBuffer.AllocZeroedAligned(ByteLength);
     }
 
     internal T* BasePtrForTests => _basePtr;
 
+    // Derived, not stored: a field would grow the object by 8 B.
+    private nuint ByteLength => checked((nuint)Capacity * (nuint)sizeof(T));
+
     /// <summary>Pre-faults every page of the backing ring and attempts <c>VirtualLock</c> on Windows. Cold path; call before use.</summary>
-    public void PreFaultAndLock() => NativeBuffer.PreFaultAndLock(_basePtr, _bytesAllocated);
+    public void PreFaultAndLock() => NativeBuffer.PreFaultAndLock(_basePtr, ByteLength);
 
     /// <summary>Attempts to publish an item. Returns false when the ring is full. Producer thread only.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -216,7 +217,7 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
     {
         if (_disposed) return;
         _disposed = true;
-        NativeBuffer.FreeAligned(_basePtr, _bytesAllocated);
+        NativeBuffer.FreeAligned(_basePtr, ByteLength);
         _basePtr = null;
         _mask = 0;
     }
