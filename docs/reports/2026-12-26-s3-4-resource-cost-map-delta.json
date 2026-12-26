@@ -1,0 +1,165 @@
+{
+ "schema_version": 2,
+ "schema_changes": "same node shape as the 2026-12-18 file; header adds node_set and node_set_note",
+ "node_set": "changed-since-v0.2.0",
+ "node_set_note": "Holds only the nodes whose code, cost or bytes changed in v0.2.0..a7b4430. Every other node keeps its value in delta_base, which stays the full set. Nodes that only moved lines are left out: SpscRing.cs Count, IsFull and IsEmpty -1 and everything from TryPublish down +1; Unid.cs from NewId down +2; the UnidGenerator static constructor +6 (line 21).",
+ "model": "x64-zen4 v1",
+ "scope": [
+  "src/Prim/Buffers/SpscRing.cs",
+  "src/Prim/Identity/UnidGenerator.cs",
+  "src/Prim/Identity/Unid.cs"
+ ],
+ "commit": "a7b4430",
+ "range": "v0.2.0..a7b4430",
+ "generated": "2026-12-26",
+ "ghz": 4.9,
+ "ghz_source": "i7-12700 max turbo, assumed",
+ "rates": "scenario 1e3/1e5/1e6, tier @1e5",
+ "delta_base": "docs/reports/2026-12-18-resource-cost-map-prim.json",
+ "nodes": [
+  {
+   "symbol": "Unid.NewId(SystemClock)",
+   "file_line": "src/Prim/Identity/Unid.cs:47",
+   "tier": "HOT@1e5",
+   "cycles": 77,
+   "basis": "call 3 + null check 1 + epoch V-read 5 + IClock GDV 4 + HfClock.UtcNanos 31 + div by const 4xALU + Interlocked 25 + epoch check 2xALU + 2xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "shared cloud VM (not a baseline), 441235d: p50 36.8 ns net9, 35.4 ns net10; no delta, clock rate unknown",
+   "offenders": [
+    {
+     "severity": "info",
+     "rule": "interface-2-impls",
+     "file_line": "src/Prim/Time/IClock.cs:13"
+    },
+    {
+     "severity": "info",
+     "rule": "register-saves-outside-basis (+5 cyc net9, +9 cyc net10)",
+     "file_line": "src/Prim/Identity/UnidGenerator.cs:36"
+    }
+   ]
+  },
+  {
+   "symbol": "Unid.NewId(ManualClock)",
+   "file_line": "src/Prim/Identity/Unid.cs:47",
+   "tier": "HOT@1e5",
+   "cycles": 51,
+   "basis": "call 3 + null check 1 + epoch V-read 5 + IClock GDV 4 + V-read 5 + div by const 4xALU + Interlocked 25 + epoch check 2xALU + 2xALU",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": "shared cloud VM (not a baseline), 441235d: p50 7.8 ns net9, 7.9 ns net10; no delta, clock rate unknown",
+   "offenders": [
+    {
+     "severity": "info",
+     "rule": "register-saves-outside-basis (+10 cyc)",
+     "file_line": "src/Prim/Identity/UnidGenerator.cs:36"
+    }
+   ]
+  },
+  {
+   "symbol": "UnidGenerator.Next epoch read",
+   "file_line": "src/Prim/Identity/UnidGenerator.cs:31",
+   "tier": "WARM@1e5",
+   "cycles": 5,
+   "basis": "L1 4 + Volatile 1",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "UnidGenerator.Next counter",
+   "file_line": "src/Prim/Identity/UnidGenerator.cs:33",
+   "tier": "HOT@1e5",
+   "cycles": 26,
+   "basis": "Interlocked 25 + ALU 1 (mask, now at line 39; contended 200 per call across threads)",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": [
+    {
+     "severity": "info",
+     "rule": "process-wide-atomic-counter",
+     "file_line": "src/Prim/Identity/UnidGenerator.cs:33"
+    },
+    {
+     "severity": "info",
+     "rule": "static-counter-not-padded",
+     "file_line": "src/Prim/Identity/UnidGenerator.cs:18"
+    }
+   ]
+  },
+  {
+   "symbol": "UnidGenerator.Next epoch check",
+   "file_line": "src/Prim/Identity/UnidGenerator.cs:36",
+   "tier": "WARM@1e5",
+   "cycles": 2,
+   "basis": "2xALU (shift, compare with predicted branch)",
+   "calls": "scenario",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "UnidGenerator.NextInNewEpoch(one turn, SystemClock)",
+   "file_line": "src/Prim/Identity/UnidGenerator.cs:44",
+   "tier": "COLD@1e5",
+   "cycles": 104,
+   "basis": "call 3 + V-read 5 + ALU 1 (epoch < reached) + Interlocked 25 (compare-exchange) + 2xALU (prior check, loop exit) + IClock GDV 4 + HfClock.UtcNanos 31 + div by const 4xALU + Interlocked 25 + epoch check 2xALU + 2xALU",
+   "calls": "scenario / 65536 per epoch crossing, plus one per call in flight",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing ctor",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:57",
+   "tier": "COLD",
+   "cycles": 80,
+   "basis": "NativeMemory.Alloc 60 + Alloc Gen0 20 + Clear blind",
+   "calls": "per ring",
+   "bytes": 552,
+   "measured": "object size 552 B on net9 and net10 (LayoutTests.cs:42; allocation probe of the 0.2.1 audit)",
+   "offenders": [
+    {
+     "severity": "warn",
+     "rule": "ring-parity-not-measured on the 552 B object",
+     "file_line": "src/Prim/Buffers/SpscRing.cs:77"
+    }
+   ]
+  },
+  {
+   "symbol": "SpscRing.ByteLength",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:70",
+   "tier": "COLD",
+   "cycles": 7,
+   "basis": "L1 4 + 3xALU (sign check, multiply, overflow branch; the model has no integer-multiply row)",
+   "calls": "per ring",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.Dispose",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:216",
+   "tier": "COLD",
+   "cycles": 79,
+   "basis": "L1 4 + ALU 1 + Store 1 + L1 4 + ByteLength 7 + FreeAligned 60 + 2xStore",
+   "calls": "per ring",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  },
+  {
+   "symbol": "SpscRing.PreFaultAndLock",
+   "file_line": "src/Prim/Buffers/SpscRing.cs:73",
+   "tier": "COLD",
+   "cycles": 64,
+   "basis": "L1 4 + ByteLength 7 + call 3 + NativeBuffer.PreFaultAndLock 50 + page faults and kernel blind",
+   "calls": "per ring",
+   "bytes": 0,
+   "measured": null,
+   "offenders": []
+  }
+ ]
+}

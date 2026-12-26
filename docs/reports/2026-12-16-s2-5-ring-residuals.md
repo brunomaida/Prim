@@ -136,6 +136,8 @@ No code change. The measurements do not justify one.
 
 ## Payload zeroing
 
+> **Superseded by** S2.6 (`ecec32e`, 2026-12-17): `TryConsume` and `TryConsumeBatch` zero the payload again. Evidence: [payload zeroing A/B](2026-12-17-s2-6-gate-evidence.md#payload-zeroing-ab). Decision: [ADR D4](../architecture-decisions.md). The text below describes the code at `1ae2fbf`.
+
 `mpsc-payload-zeroing` Option A is applied (owner, 2026-12-16): `TryConsume` and `TryConsumeBatch` no longer zero the payload. A consumed payload stays in native memory until it is overwritten; `Dispose` does not clear it. Relay still zeroes, so the Prim parity row does less work.
 
 ## Bench history

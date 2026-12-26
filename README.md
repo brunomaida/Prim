@@ -10,15 +10,15 @@ created: 2026-12-15
 
 Hot-path primitives for the Libs framework: clock, CPU affinity and topology, SPSC/MPSC rings, padding, native buffers, sequence lock, fixed strings, process-local ids and fixed-point math.
 
-![.NET](https://img.shields.io/badge/.NET-9.0%20%7C%2010.0-512BD4) ![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![.NET](https://img.shields.io/badge/.NET-9.0%20%7C%2010.0-512BD4) ![Version](https://img.shields.io/badge/version-0.2.1-blue)
 <!-- /auto:header -->
 
 <!-- auto:overview -->
 ## Overview
 
-Prim is the hot base of the Libs framework. It depends on the BCL only (no production dependencies) and targets `net9.0` and `net10.0`. It holds the clock, the pinning code, the ring buffers, a sequence lock (`SeqLock`), fixed-capacity strings (`FixedString16`, `FixedString32`), an 8-byte id (`Unid`, `UnidJsonConverter`), fixed-point math (`FixedPoint`) and the CPU topology query (`CpuTopology`), so this code exists once instead of in many diverging copies. Metrics references it; Relay, KStream.Temporal, Journal, Reply, Wave and Log2 are planned consumers.
+Prim is the hot base of the Libs framework. It depends on the BCL only (no production dependencies) and targets `net9.0` and `net10.0`. It holds the clock, the pinning code, the ring buffers, a sequence lock (`SeqLock`), fixed-capacity strings (`FixedString16`, `FixedString32`), an 8-byte id (`Unid`, `UnidJsonConverter`), fixed-point math (`FixedPoint`) and the CPU topology query (`CpuTopology`), so this code exists once instead of in many diverging copies. Metrics references it; Relay, KStream.Temporal, Journal, Reply, ServiceControl.Kit, Wave and Log2 are planned consumers.
 
-Benchmarked rows with a memory diagnoser report 0 B/op; `ToString` and JSON reads allocate and belong on cold paths. Ring parity against the frozen Relay `v1.2.0` rings is measured in-run: on `net9.0`, 20 of 21 compared rows pass and 1 is WARN-only (`SpscRing<T>` `RoundTrip`, capacity 64, ratio 1.275). `net10.0` is recorded only. The MPSC batch row has no Relay baseline.
+Benchmarked rows with a memory diagnoser report 0 B/op; `ToString` and JSON reads allocate and belong on cold paths. Ring parity against the frozen Relay `v1.2.0` rings was measured in-run on the 0.2.0 code: on `net9.0`, 20 of 21 compared rows pass and 1 is WARN-only (`SpscRing<T>` `RoundTrip`, capacity 64, ratio 1.275). `net10.0` is recorded only. The MPSC batch row has no Relay baseline.
 
 Verified scope: the R7 disassembly proofs (rings and `SeqLock`) and the stress tests ran on x64 only. ARM64 was not disassembled and relies on the `Volatile` release / acquire contract and the explicit barriers in the code. 32-bit was not tested. The `HfClock.UtcNanos` budget (at most `NowTicks` + 2 ns) passes on `net9.0` (+1.656 ns) and is PASS-with-noise on `net10.0`: the mean passes and the confidence interval straddles the budget.
 <!-- /auto:overview -->
@@ -26,10 +26,10 @@ Verified scope: the R7 disassembly proofs (rings and `SeqLock`) and the stress t
 <!-- auto:architecture -->
 ## Architecture
 
-Prim sits at the bottom of the dependency graph: consumers reference it as a package, and it references no framework assembly.
+Prim sits at the bottom of the dependency graph: consumers reference it as a package, and it references no other Libs framework assembly. It has no package dependency. Since 0.2.0 it also references, from the .NET shared framework, the in-box `System.Text.Json` (`Unid`, `UnidJsonConverter`), `System.Security.Cryptography` (`Unid.FromGuidHash`), `System.Memory` and, on `net9.0`, `System.Runtime.Intrinsics` (`SeqLock`).
 
 ```
-  consumers: Metrics; planned: Relay, KStream.Temporal, Journal, Reply, Wave, Log2
+  consumers: Metrics; planned: Relay, KStream.Temporal, Journal, Reply, ServiceControl.Kit, Wave, Log2
         │  PackageReference [x.y.z] from the local feed
         ▼
   ┌────────────────────────────┐
@@ -78,7 +78,7 @@ Supporting types:
 - **Rings:** `SpscRing<T>` takes one producer thread and one consumer thread; `MpscRing<T>` takes any number of producers and one consumer. Both require `T : unmanaged` and a power-of-two capacity, are allocated through `NativeBuffer` and are `IDisposable`. `Dispose` is mandatory (there are no finalizers) and is not thread-safe: call it only after producers and consumer have stopped. In `MpscRing<T>`, a producer paused between its claim and its flag write stalls delivery for all producers until it resumes.
 - **Sequence lock:** `SeqLock` is a mutable struct for one writer and many readers. The writer brackets its stores with `BeginWrite` / `EndWrite`, each with a full fence. A reader calls `BeginRead` (which spins while a write is in progress), copies the data and keeps the copy only if `TryEndRead` returns `true`; otherwise it retries. Never copy a `SeqLock` or keep it in a `readonly` field, because torn reads would then validate. The read path has no full fence on x64. On `net9.0` x64 the read order relies on current RyuJIT behaviour, verified only at the benchmark probe.
 - **Fixed strings:** `FixedString16` and `FixedString32` are mutable unmanaged structs that hold up to 16 or 32 UTF-16 chars inline, with no synchronization. The length ends at the first `\0`. `Write` truncates silently, returns the count written and zero-fills the tail. Equality compares all chars, so do not write a source with an embedded `\0`. The `AsSpan` result aliases the instance, and `ToString` allocates.
-- **Ids:** `Unid` holds 42 bits of Unix milliseconds and a 22-bit process-wide counter. `Unid.NewId(IClock)` is thread-safe and ids order by millisecond. Ids are unique within one process only, and only while the clock never steps back and advances at least 1 ms every 4,194,304 calls (a frozen clock repeats ids). `Unid.FromGuidHash` derives a deterministic id from a legacy `Guid`, without time order. `UnidJsonConverter`, applied by attribute on `Unid`, writes 16 lowercase hex chars and reads that form or a legacy GUID string; reading allocates.
+- **Ids:** `Unid` holds 42 bits of Unix milliseconds and a 22-bit process-wide counter. `Unid.NewId(IClock)` is thread-safe and ids order by millisecond. Ids are unique within one process only, and only while the clock never steps back and advances at least 1 ms every 4,000,000 calls (a frozen clock repeats ids). `Unid.FromGuidHash` derives a deterministic id from a legacy `Guid`, without time order. `UnidJsonConverter`, applied by attribute on `Unid`, writes 16 lowercase hex chars and reads that form or a legacy GUID string; reading allocates.
 - **Fixed point:** `FixedPoint` works on `long` values scaled by 10^N. `Multiply` and `Divide` use a 128-bit intermediate and round half away from zero. A result outside `long` is truncated without an error, and a zero divisor throws. `ScaleOf` accepts exponents 0 to 17. Only a non-negative product below 2^63 with a positive divisor takes the 64-bit fast path; negative products, larger products and negative divisors take the slower `Int128` path. The `double` conversions are for display, not for hot paths.
 - **Layout:** `PaddedLong` is 128 B with `Value` at offset 64, so producer and consumer counters never share a cache line. `SeqLock` is 128 B, `FixedString16` 32 B, `FixedString32` 64 B and `Unid` 8 B.
 - **Affinity and topology:** `ThreadAffinity.TryPin` returns an enum result instead of throwing and accepts CPU indexes 0-63 only. `CpuTopology.LogicalCount` is the number of active logical processors in the system, read once. It is not the count this process may use: that is `Environment.ProcessorCount`, which is also the fallback. `SpinWaiter` is per caller and holds no shared counter.
@@ -98,7 +98,7 @@ dotnet build Prim.sln -c Release
 dotnet test Prim.sln -c Release --filter "Category!=Endurance&Category!=Stress&Category!=Perf"
 ```
 
-Consumers pin Prim by exact version from the local feed (`[0.2.0]`), and versions are immutable. There is no application to run: Prim is a library.
+Consumers pin Prim by exact version from the local feed (`[0.2.1]`), and versions are immutable. There is no application to run: Prim is a library.
 
 ```csharp
 using Prim.Buffers;
@@ -128,7 +128,7 @@ ring.TryConsume(out long stamp);
 <!-- auto:performance -->
 ## Performance
 
-Benchmarks run with BenchmarkDotNet on both TFMs, one run per TFM, and are never compared across TFMs. Gate results, from `docs/reports/2026-12-17-s2-6-gate-evidence.md` (x64, one host):
+Benchmarks run with BenchmarkDotNet on both TFMs, one run per TFM, and are never compared across TFMs. Gate results, from `docs/reports/2026-12-17-s2-6-gate-evidence.md` (x64, one host, 0.2.0 code). 0.2.1 changes `SpscRing<T>` (8 B smaller object, same publish and consume code) and `Unid.NewId`; the ring rows were not measured again:
 
 | Gate | `net9.0` | `net10.0` |
 |---|---|---|
@@ -161,13 +161,13 @@ Conceitos: as linhas de benchmark com diagnóstico de memória têm 0 B/op (`ToS
 
 - `SeqLock`: um escritor e vários leitores; nunca copie a struct nem a guarde em campo `readonly`. Em `net9.0` x64 a ordem de leitura depende do comportamento atual do RyuJIT.
 - `FixedString16` / `FixedString32`: `Write` trunca sem erro e não há sincronização.
-- `Unid`: único apenas dentro de um processo, e enquanto o relógio não retrocede e avança ao menos 1 ms a cada 4.194.304 chamadas. `UnidJsonConverter` grava 16 caracteres hexadecimais.
+- `Unid`: único apenas dentro de um processo, e enquanto o relógio não retrocede e avança ao menos 1 ms a cada 4.000.000 chamadas. `UnidJsonConverter` grava 16 caracteres hexadecimais.
 - `FixedPoint`: intermediário de 128 bits; um resultado fora de `long` é truncado sem erro. Só produto não negativo abaixo de 2^63 com divisor positivo usa o caminho rápido de 64 bits; o resto vai por `Int128`, mais lento.
 - `CpuTopology.LogicalCount`: processadores lógicos ativos no sistema, não os disponíveis ao processo.
 
-Para começar: `dotnet build Prim.sln -c Release`, depois o commit gate com `dotnet test Prim.sln -c Release --filter "Category!=Endurance&Category!=Stress&Category!=Perf"`. Os consumidores fixam a versão exata (`[0.2.0]`) a partir do feed local.
+Para começar: `dotnet build Prim.sln -c Release`, depois o commit gate com `dotnet test Prim.sln -c Release --filter "Category!=Endurance&Category!=Stress&Category!=Perf"`. Os consumidores fixam a versão exata (`[0.2.1]`) a partir do feed local.
 
-Desempenho (S2.6): paridade com o Relay `v1.2.0` em `net9.0` com 20 linhas PASS e 1 apenas WARN (`SpscRing<T>` `RoundTrip`, capacidade 64, razão 1,275); `net10.0` é apenas registrado. Leitura do `SeqLock`: 0,440 / 0,453 ns (`net9.0` / `net10.0`). `FixedString16.Length`: no máximo 1,601 / 1,789 ns. `HfClock.UtcNanos` − `NowTicks`: PASS em `net9.0` (+1,656 ns) e PASS-with-noise em `net10.0`. Escopo verificado: as provas R7 (disassembly) e os testes de estresse rodaram só em x64, ARM64 não foi desassemblado e 32-bit não foi testado.
+Desempenho (S2.6, código da 0.2.0; os anéis não foram medidos de novo na 0.2.1): paridade com o Relay `v1.2.0` em `net9.0` com 20 linhas PASS e 1 apenas WARN (`SpscRing<T>` `RoundTrip`, capacidade 64, razão 1,275); `net10.0` é apenas registrado. Leitura do `SeqLock`: 0,440 / 0,453 ns (`net9.0` / `net10.0`). `FixedString16.Length`: no máximo 1,601 / 1,789 ns. `HfClock.UtcNanos` − `NowTicks`: PASS em `net9.0` (+1,656 ns) e PASS-with-noise em `net10.0`. Escopo verificado: as provas R7 (disassembly) e os testes de estresse rodaram só em x64, ARM64 não foi desassemblado e 32-bit não foi testado.
 <!-- /auto:resumo-ptbr -->
 
 <!-- doc-links:auto -->

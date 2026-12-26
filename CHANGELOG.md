@@ -4,6 +4,35 @@ All notable changes to Prim are documented here. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-26
+
+### Added
+
+- `metron.exclusions.json` seed (ecosystem wiring W6). ([chore-261218-0-s3-2-metron-seed](changelog.d/archived/0.2.1/chore-261218-0-s3-2-metron-seed.md))
+- ADR D3 (`SeqLock` reader takes no full fence on x64), D4 (`MpscRing` zeroes consumed payloads) and D5 (`Unid.NewId` is unique within one process only). ([docs-261226-0-s3-1-adrs-doc-fixes](changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md))
+- Roadmap leaf S3.4: Prim 0.2.1 release. ([docs-261226-0-s3-1-adrs-doc-fixes](changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md))
+
+### Changed
+
+- Publish evidence for Prim `0.2.0` on the local feed: `docs/reports/2026-12-18-s2-8-publish-0-2-0.md` (S2.8). ([chore-261218-0-s2-8-release-0-2-0](changelog.d/archived/0.2.1/chore-261218-0-s2-8-release-0-2-0.md))
+- README: the `Unid` limit is 1 ms per 4,000,000 calls (was 4,194,304), the in-box shared-framework references are named, ServiceControl.Kit is a planned consumer, and the performance numbers are marked as measured on the 0.2.0 code. ([chore-261226-0-s3-4-release-0-2-1-prep](changelog.d/archived/0.2.1/chore-261226-0-s3-4-release-0-2-1-prep.md))
+- Hot-path audit and cost map for the code changed since 0.2.0: `docs/reports/2026-12-26-s3-4-hot-path-audit-delta.md` and `docs/reports/2026-12-26-s3-4-resource-cost-map-delta.md`. ([chore-261226-0-s3-4-release-0-2-1-prep](changelog.d/archived/0.2.1/chore-261226-0-s3-4-release-0-2-1-prep.md))
+- S2.8 design records its as-built deviations and the S2 phase-review items; roadmap opens phase S3 (Prim 0.3). ([docs-261218-0-s2-as-built](changelog.d/archived/0.2.1/docs-261218-0-s2-as-built.md))
+- Correction to the `[0.2.0]` entry: `MpscRing` payload zeroing did not change from 0.1.0. Both releases zero the consumed payload in `TryConsume` and `TryConsumeBatch`; only unreleased code between them did not. ([docs-261226-0-s3-1-adrs-doc-fixes](changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md))
+- The S2.5 ring residuals report and the Prim 0.2 plan now point to the evidence that restored payload zeroing. ([docs-261226-0-s3-1-adrs-doc-fixes](changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md))
+- `docs/TOPOLOGY.md` names the in-box assemblies referenced since 0.2.0 and the planned consumer ServiceControl.Kit; `CLAUDE.md` names `CpuTopology` and what `bench-history` holds. ([docs-261226-0-s3-1-adrs-doc-fixes](changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md))
+- Bench methodology: the ring exception is in spec § 5.5, no longer pending. The Prim 0.2 and S2.7 plans are marked approved. ([docs-261226-0-s3-1-adrs-doc-fixes](changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md))
+- Roadmap tracker shows S0.1 and S1.1 to S1.7 under 0.1.0. ([docs-261226-0-s3-1-adrs-doc-fixes](changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md))
+- XML docs: the `Unid` counter wraps every 4,194,304 increments and one epoch is 65,536 counter values. A restart discards a value, so neither is a count of ids. ([fix-261226-0-s3-5-unid-stack-test](changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md))
+- The S3.3 hot-path audit delta corrects three costs and the ARM64 status, audits inlining (E19) and holds the measurement data behind its `measured` rows. ([fix-261226-0-s3-5-unid-stack-test](changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md))
+- The S3.3 fragment states when `Unid.NewId` reads the clock again, and limits its claim on Relay pipe bytes to the measured rows. ([fix-261226-0-s3-5-unid-stack-test](changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md))
+
+### Fixed
+
+- `SpscRing<T>` derives its byte length instead of storing it: the object is 552 B on x64, as Relay's ring; it was 560 B. ([fix-261225-0-s3-3-ring-size-unid-stall](changelog.d/archived/0.2.1/fix-261225-0-s3-3-ring-size-unid-stall.md))
+- `Unid.NewId` reads the clock again when the counter crosses a multiple of 65,536 during the call, the call's own increment included. Before, a call stalled between the clock read and the counter could repeat an id. Restarts run in a loop, so they never grow the stack. The documented limit is now 1 ms per 4,000,000 calls, was 4,194,304. ([fix-261225-0-s3-3-ring-size-unid-stall](changelog.d/archived/0.2.1/fix-261225-0-s3-3-ring-size-unid-stall.md))
+- `NewId_EpochCrossedOnEveryClockRead_RestartsWithoutStackGrowth` now fails when `Unid.NewId` grows the stack by one frame per restart. Before, its bound of 20 frames over 19 restarts accepted that growth; the bound is now 10. ([fix-261226-0-s3-5-unid-stack-test](changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md))
+
 ## [0.2.0] - 2026-12-18
 
 ### Added
