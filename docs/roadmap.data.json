@@ -25,7 +25,7 @@
       {
         "id": "S3",
         "type": "phase",
-        "name": "Prim 0.2.1: ADRs D3-D6, SpscRing size and Unid stall fixes",
+        "name": "SpscRing size and Unid stall fixes (0.2.1), ADRs D3-D6",
         "start": "2026-12-18",
         "end": "2026-12-28",
         "status": "wip",
