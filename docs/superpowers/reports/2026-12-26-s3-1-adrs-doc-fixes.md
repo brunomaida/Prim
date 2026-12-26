@@ -1,10 +1,10 @@
 # Implementation Report — s3-1-adrs-doc-fixes
 
 - **Branch:** `docs/261226-0-s3-1-adrs-doc-fixes`
-- **Range:** `origin/devel..HEAD`
-- **Período:** 2026-12-26 08:23 → 2026-12-26 08:45
+- **Range:** `8e54d3c..cd7b20b`
+- **Período:** 2026-12-26 08:23 → 2026-12-26 08:50
 - **Status:** `final`
-- **Gerado em:** 2026-12-26 08:45
+- **Gerado em:** 2026-12-26 08:50
 
 ## Resumo
 
@@ -12,19 +12,22 @@ ADR D3 (`SeqLock` reader takes no full fence on x64), D4 (`MpscRing` zeroes cons
 
 ## Mudanças
 
-### Added (1)
+### Added (3)
 
 - `changelog.d/docs-261226-0-s3-1-adrs-doc-fixes.md` (+20/-0, doc)
+- `docs/superpowers/reports/2026-12-26-s3-1-adrs-doc-fixes.html` (+717/-0, doc)
+- `docs/superpowers/reports/2026-12-26-s3-1-adrs-doc-fixes.md` (+160/-0, doc)
 
-### Changed (11)
+### Changed (12)
 
 - `CLAUDE.md` (+2/-2, doc)
 - `docs/TOPOLOGY.md` (+4/-4, doc)
+- `docs/_index.md` (+2/-2, doc)
 - `docs/architecture-decisions.md` (+16/-1, doc)
 - `docs/bench-methodology.md` (+1/-1, doc)
 - `docs/reports/2026-12-16-s2-5-ring-residuals.md` (+2/-0, doc)
 - `docs/roadmap.config.json` (+5/-2, doc)
-- `docs/roadmap.data.json` (+345/-296, doc)
+- `docs/roadmap.data.json` (+351/-296, doc)
 - `docs/roadmap.md` (+3/-2, doc)
 - `docs/superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md` (+3/-1, doc)
 - `docs/superpowers/plans/2026-12-18-s2-7-release-prep.md` (+1/-1, doc)
@@ -47,19 +50,22 @@ ADR D3 (`SeqLock` reader takes no full fence on x64), D4 (`MpscRing` zeroes cons
 
 - [`docs/superpowers/specs/2026-12-18-s2-8-release-0-2-0-design.md`](../specs/2026-12-18-s2-8-release-0-2-0-design.md) — M (+12/-12)
 
-### doc (11)
+### doc (14)
 
 - [`CLAUDE.md`](../../../CLAUDE.md) — M (+2/-2)
 - [`changelog.d/docs-261226-0-s3-1-adrs-doc-fixes.md`](../../../changelog.d/docs-261226-0-s3-1-adrs-doc-fixes.md) — A (+20/-0)
 - [`docs/TOPOLOGY.md`](../../TOPOLOGY.md) — M (+4/-4)
+- [`docs/_index.md`](../../_index.md) — M (+2/-2)
 - [`docs/architecture-decisions.md`](../../architecture-decisions.md) — M (+16/-1)
 - [`docs/bench-methodology.md`](../../bench-methodology.md) — M (+1/-1)
 - [`docs/reports/2026-12-16-s2-5-ring-residuals.md`](../../reports/2026-12-16-s2-5-ring-residuals.md) — M (+2/-0)
 - [`docs/roadmap.config.json`](../../roadmap.config.json) — M (+5/-2)
-- [`docs/roadmap.data.json`](../../roadmap.data.json) — M (+345/-296)
+- [`docs/roadmap.data.json`](../../roadmap.data.json) — M (+351/-296)
 - [`docs/roadmap.md`](../../roadmap.md) — M (+3/-2)
 - [`docs/superpowers/plans/2026-12-16-s2-1-prim-0-2-plan.md`](../plans/2026-12-16-s2-1-prim-0-2-plan.md) — M (+3/-1)
 - [`docs/superpowers/plans/2026-12-18-s2-7-release-prep.md`](../plans/2026-12-18-s2-7-release-prep.md) — M (+1/-1)
+- [`docs/superpowers/reports/2026-12-26-s3-1-adrs-doc-fixes.html`](2026-12-26-s3-1-adrs-doc-fixes.html) — A (+717/-0)
+- [`docs/superpowers/reports/2026-12-26-s3-1-adrs-doc-fixes.md`](2026-12-26-s3-1-adrs-doc-fixes.md) — A (+160/-0)
 
 ## Arquitetura impactada
 
@@ -115,6 +121,8 @@ _Sem testes adicionados ou modificados no range._
   - [`b1c52aa`](https://github.com/brunomaida/Prim/commit/b1c52aa420a56848db215a7a6b49594be77bac4b) docs(S3.1): point ADR D5 to the NewId contract instead of repeating it
 - **docs/261226-0-s3-1-adrs-doc-fixes — 2026-12-26:** Roadmap leaf S3.4: Prim 0.2.1 release and local feed publish.
   - [`292523a`](https://github.com/brunomaida/Prim/commit/292523a9409295c799fa0d2fa8a23188d678969a) docs(S3.1): open leaf S3.1
+  - [`d954c4b`](https://github.com/brunomaida/Prim/commit/d954c4baab5ad13371f56ea39aefe12ad14ecf73) docs(S3.1): close leaf S3.1
+  - [`123417c`](https://github.com/brunomaida/Prim/commit/123417c7806310b481096553ada906b6e7002849) chore: regenerate docs index and roadmap data
 - **docs/261226-0-s3-1-adrs-doc-fixes — 2026-12-26:** Correction to the `[0.2.0]` entry: `MpscRing` payload zeroing did not change from 0.1.0. Both releases zero the consumed payload in `TryConsume` and `TryConsumeBatch`; only unreleased code between them did not.
   - [`4b75191`](https://github.com/brunomaida/Prim/commit/4b751917cf43dfa69eddf3061d16d2d9baa9bd75) docs(S3.1): point the zeroing decision to the S2.6 reversal (S3.1 Task 1)
 - **docs/261226-0-s3-1-adrs-doc-fixes — 2026-12-26:** The S2.5 ring residuals report and the Prim 0.2 plan now point to the evidence that restored payload zeroing.
@@ -135,11 +143,15 @@ _Sem testes adicionados ou modificados no range._
   - [`b1c52aa`](https://github.com/brunomaida/Prim/commit/b1c52aa420a56848db215a7a6b49594be77bac4b) docs(S3.1): point ADR D5 to the NewId contract instead of repeating it
   - [`39f5f33`](https://github.com/brunomaida/Prim/commit/39f5f3315d770d078eaea61e7273b68f2dbfc527) docs(S3.1): correct stale topology, bench and plan status facts
   - [`4f1748b`](https://github.com/brunomaida/Prim/commit/4f1748ba9f08305bd45603b193d630d86be14b72) docs(S3.1): name the README reference claim in S3.4
+  - [`d954c4b`](https://github.com/brunomaida/Prim/commit/d954c4baab5ad13371f56ea39aefe12ad14ecf73) docs(S3.1): close leaf S3.1
+  - [`123417c`](https://github.com/brunomaida/Prim/commit/123417c7806310b481096553ada906b6e7002849) chore: regenerate docs index and roadmap data
+  - [`cd7b20b`](https://github.com/brunomaida/Prim/commit/cd7b20b8605f0602ba3986985f5b88408e27edb8) docs(S3.1): name the README consumer lists in S3.4
 - **docs/261226-0-s3-1-adrs-doc-fixes — 2026-12-26:** Bench methodology: the ring exception is in spec § 5.5, no longer pending. The Prim 0.2 and S2.7 plans are marked approved.
   - [`39f5f33`](https://github.com/brunomaida/Prim/commit/39f5f3315d770d078eaea61e7273b68f2dbfc527) docs(S3.1): correct stale topology, bench and plan status facts
 - **docs/261226-0-s3-1-adrs-doc-fixes — 2026-12-26:** Roadmap tracker shows S0.1 and S1.1 to S1.7 under 0.1.0.
   - [`365212a`](https://github.com/brunomaida/Prim/commit/365212a79a56e2441f5ca61b4234b04ce251550b) docs(S3.1): band S0.1 and S1.x under 0.1.0 and register S3.4 (S3.1 Task 1)
   - [`4f1748b`](https://github.com/brunomaida/Prim/commit/4f1748ba9f08305bd45603b193d630d86be14b72) docs(S3.1): name the README reference claim in S3.4
+  - [`123417c`](https://github.com/brunomaida/Prim/commit/123417c7806310b481096553ada906b6e7002849) chore: regenerate docs index and roadmap data
 
 ### Todos os commits
 
@@ -154,6 +166,9 @@ _Sem testes adicionados ou modificados no range._
 - [`b1c52aa`](https://github.com/brunomaida/Prim/commit/b1c52aa420a56848db215a7a6b49594be77bac4b) docs(S3.1): point ADR D5 to the NewId contract instead of repeating it
 - [`39f5f33`](https://github.com/brunomaida/Prim/commit/39f5f3315d770d078eaea61e7273b68f2dbfc527) docs(S3.1): correct stale topology, bench and plan status facts
 - [`4f1748b`](https://github.com/brunomaida/Prim/commit/4f1748ba9f08305bd45603b193d630d86be14b72) docs(S3.1): name the README reference claim in S3.4
+- [`d954c4b`](https://github.com/brunomaida/Prim/commit/d954c4baab5ad13371f56ea39aefe12ad14ecf73) docs(S3.1): close leaf S3.1
+- [`123417c`](https://github.com/brunomaida/Prim/commit/123417c7806310b481096553ada906b6e7002849) chore: regenerate docs index and roadmap data
+- [`cd7b20b`](https://github.com/brunomaida/Prim/commit/cd7b20b8605f0602ba3986985f5b88408e27edb8) docs(S3.1): name the README consumer lists in S3.4
 
 ## Custo (tokens + tempo)
 
