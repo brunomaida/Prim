@@ -17,7 +17,7 @@ Prim is the hot base of the Libs framework. It depends on the BCL only. Metrics 
 
 `tests/Prim.Tests` (xUnit, FluentAssertions) and `benchmarks/Prim.Benchmarks` (BenchmarkDotNet entry point) are cold and not listed as assemblies.
 
-Package metadata: `Prim` version 0.2.0, `PackageLicenseExpression` MIT, targets `net9.0;net10.0`. No dependency edge changed in 0.1.0 or 0.2.0.
+Package metadata: `Prim` version 0.2.0, `PackageLicenseExpression` MIT, targets `net9.0;net10.0`. No package dependency edge changed in 0.1.0 or 0.2.0. Since 0.2.0 `Prim` also references the in-box `System.Text.Json` (`Unid`, `UnidJsonConverter`) and `System.Security.Cryptography` (`Unid.FromGuidHash`) from the shared framework; neither is a package dependency.
 
 ## Dependency Direction Graph
 
@@ -33,7 +33,7 @@ Package metadata: `Prim` version 0.2.0, `PackageLicenseExpression` MIT, targets 
   tests/Prim.Tests   benchmarks/Prim.Benchmarks
 ```
 
-Consumer arrows point toward Prim; Prim references no framework assembly.
+Consumer arrows point toward Prim; Prim references no other Libs framework assembly.
 
 <!-- doc-links:auto -->
 ## Related
