@@ -17,7 +17,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 40,
+    "progress": 46,
     "docs": [],
     "children": [
       {
@@ -35,7 +35,7 @@
           "scaffold",
           "tests"
         ],
-        "progress": 80,
+        "progress": 92,
         "docs": [],
         "children": [
           {
@@ -172,12 +172,12 @@
             "name": "Prim 0.2.1 release and local feed publish",
             "start": "2026-12-27",
             "end": "2026-12-29",
-            "status": "todo",
-            "statusLabel": "Registered",
+            "status": "wip",
+            "statusLabel": "In Progress",
             "tags": [
               "scaffold"
             ],
-            "progress": 0,
+            "progress": 60,
             "docs": [],
             "reason": "the 0.2.1 fixes are on develop, not on the feed; README.md is edited only at release, and its Ids line and PT-BR Unid bullet still say 4,194,304 calls (now 4,000,000), and \"references no framework assembly\" omits the in-box references; its two consumer lists omit ServiceControl.Kit",
             "is_branch": false,
