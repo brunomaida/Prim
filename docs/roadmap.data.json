@@ -16,7 +16,7 @@
       "review",
       "scaffold"
     ],
-    "progress": 32,
+    "progress": 38,
     "docs": [],
     "children": [
       {
@@ -33,7 +33,7 @@
           "review",
           "scaffold"
         ],
-        "progress": 65,
+        "progress": 75,
         "docs": [],
         "children": [
           {
@@ -42,14 +42,14 @@
             "name": "ADRs D3-D5 and S2 phase-review doc fixes",
             "start": "2026-12-18",
             "end": "2026-12-26",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "bug",
               "review",
               "scaffold"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
                 "name": "2026-12-18-s2-8-release-0-2-0-design.md)",
@@ -62,6 +62,12 @@
                 "type": "report",
                 "path": "/[](../changelog.d/docs-261226-0-s3-1-adrs-doc-fixes.md)",
                 "title": "docs-261226-0-s3-1-adrs-doc-fixes.md)"
+              },
+              {
+                "name": "2026-12-26-s3-1-adrs-doc-fixes.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-26-s3-1-adrs-doc-fixes.md",
+                "title": "Implementation Report — s3-1-adrs-doc-fixes"
               }
             ],
             "reason": "items listed in the As-built section of the S2.8 design",
