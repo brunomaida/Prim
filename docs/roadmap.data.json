@@ -165,8 +165,8 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
-            "verBadge": null
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
           },
           {
             "id": "S3.4",
@@ -200,6 +200,12 @@
                 "name": "chore-261226-0-s3-4-release-0-2-1.md",
                 "type": "report",
                 "path": "/changelog.d/chore-261226-0-s3-4-release-0-2-1.md",
+                "title": "chore/261226-0-s3-4-release-0-2-1 — 2026-12-26"
+              },
+              {
+                "name": "chore-261226-0-s3-4-release-0-2-1-prep.md",
+                "type": "report",
+                "path": "/changelog.d/archived/0.2.1/chore-261226-0-s3-4-release-0-2-1-prep.md",
                 "title": "chore/261226-0-s3-4-release-0-2-1 — 2026-12-26"
               }
             ],
@@ -242,8 +248,8 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
-            "verBadge": null
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
           }
         ]
       },

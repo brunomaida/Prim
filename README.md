@@ -26,7 +26,7 @@ Verified scope: the R7 disassembly proofs (rings and `SeqLock`) and the stress t
 <!-- auto:architecture -->
 ## Architecture
 
-Prim sits at the bottom of the dependency graph: consumers reference it as a package, and it references no other Libs framework assembly. It has no package dependency. From the .NET shared framework it also references the in-box `System.Text.Json` (`Unid`, `UnidJsonConverter`), `System.Security.Cryptography` (`Unid.FromGuidHash`), `System.Memory` and, on `net9.0`, `System.Runtime.Intrinsics` (`SeqLock`).
+Prim sits at the bottom of the dependency graph: consumers reference it as a package, and it references no other Libs framework assembly. It has no package dependency. Since 0.2.0 it also references, from the .NET shared framework, the in-box `System.Text.Json` (`Unid`, `UnidJsonConverter`), `System.Security.Cryptography` (`Unid.FromGuidHash`), `System.Memory` and, on `net9.0`, `System.Runtime.Intrinsics` (`SeqLock`).
 
 ```
   consumers: Metrics; planned: Relay, KStream.Temporal, Journal, Reply, ServiceControl.Kit, Wave, Log2

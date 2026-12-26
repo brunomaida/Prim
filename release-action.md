@@ -29,8 +29,8 @@
 | 5c | CLAUDE.md consistent | PASS | Modified 2026-12-26. |
 | 5d | README.md current | PASS | Project table lists the 3 `.sln` projects. |
 | 5e | TOPOLOGY.md updated | PASS | In the master..HEAD diff. |
-| 5e-bis | ADR freshness | WARN | `docs/TOPOLOGY.md` changed after the last ADR commit: version line only, no new decision. Advisory, accepted per the Gate index. |
-| 5f | Benchmark report present | PASS | `docs/reports/bench-history/`; `bench-history-cli gate`: 12 gated benches, none beyond 15 %. It covers no ring or `Unid` row: see Open before the tag. |
+| 5e-bis | ADR freshness | WARN | `docs/TOPOLOGY.md` changed after the last ADR commit (b1c52aa): consumer list and in-box references (39f5f33), version line (a7b4430); no new decision. Advisory, accepted per the Gate index. |
+| 5f | Benchmark report present | PASS | `docs/reports/bench-history/`; `bench-history-cli gate`: 12 gated benches, none beyond 15 %. It covers no ring or `Unid` row. Allocation check by hand: `UnidBench` 0 B/op on the new code (S3.3, `441235d`); the other ungated rows are carried from S2.6, and `SpscRingBench` was not run again on 0.2.1. `UnidBench` is record only; the owner accepted its +23 % `ManualClock` row on `net10.0` on 2026-12-25. Ring parity: see Open before the tag. |
 | 5g | README API references valid | PASS | No missing `Prim.*` call reference. |
 | 5h | Hot-path reports fresh | PASS | The 3 source files changed since v0.2.0 are covered by the S3.4 audit and cost map of 2026-12-26. The older reports are stale by date for those files only and still cover the unchanged ones. |
 | 5i | Bench history fresh | N/A | No `docs/perf/bench-history.csv`. |
@@ -61,7 +61,7 @@ The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hol
 
 - Gate 4a: owner confirmation.
 - Version 0.2.1: owner confirmation.
-- Ring parity against Relay, the only timing gate of the ring suites, last ran on the 0.2.0 code (S2.6). The publish and consume code has the same instructions (S3.4 audit, row 2). The owner decides whether to run `SpscRingBench` on `net9.0` on a quiet host first, or to accept the carried result.
+- Ring parity against Relay, the only timing gate of the ring suites, last ran on the 0.2.0 code (S2.6). The publish and consume code has the same instructions (S3.4 audit, row 2). The owner decides whether to run `SpscRingBench` on `net9.0` on a quiet host first, or to accept the carried result. Running it changes the packed README (Overview, Performance and the PT-BR summary say the ring rows were not measured again), so the decision comes before the merge into develop.
 
 ## Commits in this Release
 
@@ -140,7 +140,7 @@ The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hol
 
 Gate 4a is NEEDS ACTION and blocks until the owner answers. 5e-bis is WARN, accepted (advisory). Every other gate is PASS or N/A.
 
-1. Owner answers the open points, then approves the merge into develop.
+1. Owner answers the open points. Record the answers in row 4a and in the Version line and commit. Do not run step 5.0 of `/release-1-checklist` again for 0.2.1: it would write a second `[0.2.1]` section. Then the owner approves the merge into develop.
 2. `/release-2-merge-master`, then `/release-3-execute` (tag and GitHub Release, no external publish), each with the owner's explicit consent.
 3. The owner publishes to the local feed from tag `v0.2.1`.
 
