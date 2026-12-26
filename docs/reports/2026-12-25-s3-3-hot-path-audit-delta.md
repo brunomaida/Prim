@@ -8,7 +8,7 @@ solution: Prim
 
 _2026-12-25 · mode: delta · range: `4b23f14..9a4b224` · baseline: BDN 0.15.8 `UnidBench` at `4b23f14`, shared cloud VM (4 vCPU), A B B A order, measured at `441235d`; the commits after it change only the cold restart path_
 
-Scope: `src/Prim/Buffers/SpscRing.cs`, `src/Prim/Identity/UnidGenerator.cs`, `src/Prim/Identity/Unid.cs` (documentation only). Hot-path proof comes from the [0.2 cost map](2026-12-18-s2-7-resource-cost-map-delta.md). Numbers are in the [changelog fragment](../../changelog.d/fix-261225-0-s3-3-ring-size-unid-stall.md); this VM is not a baseline environment. Corrected on 2026-12-26 (S3.5).
+Scope: `src/Prim/Buffers/SpscRing.cs`, `src/Prim/Identity/UnidGenerator.cs`, `src/Prim/Identity/Unid.cs` (documentation only). Hot-path proof comes from the [0.2 cost map](2026-12-18-s2-7-resource-cost-map-delta.md). Numbers are in the [changelog fragment](../../changelog.d/archived/0.2.1/fix-261225-0-s3-3-ring-size-unid-stall.md); this VM is not a baseline environment. Corrected on 2026-12-26 (S3.5).
 
 ## Hot-path justification
 | file:line | symbol | frequency | evidence |

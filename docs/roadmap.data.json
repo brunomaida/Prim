@@ -6,13 +6,14 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2026-12-29",
+    "end": "2026-12-28",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
       "bdn",
       "bug",
       "hot-path",
+      "perf",
       "review",
       "scaffold",
       "tests"
@@ -25,12 +26,13 @@
         "type": "phase",
         "name": "Prim 0.3: hot-path ADRs and S2 follow-ups",
         "start": "2026-12-18",
-        "end": "2026-12-29",
+        "end": "2026-12-28",
         "status": "wip",
         "statusLabel": "In Progress",
         "tags": [
           "bug",
           "hot-path",
+          "perf",
           "review",
           "scaffold",
           "tests"
@@ -62,7 +64,7 @@
               {
                 "name": "docs-261226-0-s3-1-adrs-doc-fixes.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/docs-261226-0-s3-1-adrs-doc-fixes.md)",
+                "path": "/[](../changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md)",
                 "title": "docs-261226-0-s3-1-adrs-doc-fixes.md)"
               },
               {
@@ -76,8 +78,8 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
-            "verBadge": null
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
           },
           {
             "id": "S3.2",
@@ -101,7 +103,7 @@
               {
                 "name": "chore-261218-0-s3-2-metron-seed.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/chore-261218-0-s3-2-metron-seed.md)",
+                "path": "/[](../changelog.d/archived/0.2.1/chore-261218-0-s3-2-metron-seed.md)",
                 "title": "chore-261218-0-s3-2-metron-seed.md)"
               },
               {
@@ -115,8 +117,8 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
-            "verBadge": null
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
           },
           {
             "id": "S3.3",
@@ -143,7 +145,7 @@
               {
                 "name": "fix-261225-0-s3-3-ring-size-unid-stall.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/fix-261225-0-s3-3-ring-size-unid-stall.md)",
+                "path": "/[](../changelog.d/archived/0.2.1/fix-261225-0-s3-3-ring-size-unid-stall.md)",
                 "title": "fix-261225-0-s3-3-ring-size-unid-stall.md)"
               },
               {
@@ -170,19 +172,41 @@
             "id": "S3.4",
             "type": "spec",
             "name": "Prim 0.2.1 release and local feed publish",
-            "start": "2026-12-27",
-            "end": "2026-12-29",
+            "start": "2026-12-26",
+            "end": "2026-12-28",
             "status": "wip",
             "statusLabel": "In Progress",
             "tags": [
+              "hot-path",
+              "perf",
+              "review",
               "scaffold"
             ],
             "progress": 60,
-            "docs": [],
+            "docs": [
+              {
+                "name": "2026-12-26-s3-4-hot-path-audit-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-26-s3-4-hot-path-audit-delta.md",
+                "title": "Hot-Path Audit — Prim 0.2.1 (delta vs 0.2.0)"
+              },
+              {
+                "name": "2026-12-26-s3-4-resource-cost-map-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-26-s3-4-resource-cost-map-delta.md",
+                "title": "Resource Cost Map — Prim 0.2.1 (delta vs 0.2.0)"
+              },
+              {
+                "name": "chore-261226-0-s3-4-release-0-2-1.md",
+                "type": "report",
+                "path": "/changelog.d/chore-261226-0-s3-4-release-0-2-1.md",
+                "title": "chore/261226-0-s3-4-release-0-2-1 — 2026-12-26"
+              }
+            ],
             "reason": "the 0.2.1 fixes are on develop, not on the feed; README.md is edited only at release, and its Ids line and PT-BR Unid bullet still say 4,194,304 calls (now 4,000,000), and \"references no framework assembly\" omits the in-box references; its two consumer lists omit ServiceControl.Kit",
             "is_branch": false,
-            "start_synthetic": true,
-            "end_synthetic": true,
+            "start_synthetic": false,
+            "end_synthetic": false,
             "version": "Unreleased",
             "verBadge": null
           },
@@ -204,7 +228,7 @@
               {
                 "name": "fix-261226-0-s3-5-unid-stack-test.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/fix-261226-0-s3-5-unid-stack-test.md)",
+                "path": "/[](../changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md)",
                 "title": "fix-261226-0-s3-5-unid-stack-test.md)"
               },
               {
@@ -228,7 +252,7 @@
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2026-12-29",
+        "end": "2026-12-28",
         "statusLabel": "Reference",
         "tags": [
           "bdn",
@@ -651,7 +675,7 @@
               {
                 "name": "chore-261218-0-s2-8-release-0-2-0.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/chore-261218-0-s2-8-release-0-2-0.md)",
+                "path": "/[](../changelog.d/archived/0.2.1/chore-261218-0-s2-8-release-0-2-0.md)",
                 "title": "chore-261218-0-s2-8-release-0-2-0.md)"
               },
               {
@@ -669,7 +693,7 @@
               {
                 "name": "docs-261218-0-s2-as-built.md",
                 "type": "report",
-                "path": "/changelog.d/docs-261218-0-s2-as-built.md",
+                "path": "/changelog.d/archived/0.2.1/docs-261218-0-s2-as-built.md",
                 "title": "docs-261218-0-s2-as-built.md"
               }
             ],
