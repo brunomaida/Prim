@@ -32,7 +32,7 @@ Scope: `src/Prim/Buffers/SpscRing.cs`, `src/Prim/Identity/UnidGenerator.cs`, `sr
 | 10 | E19 | info | Identity/UnidGenerator.cs:43 | `NoInlining` keeps the restart loop out of `Next`; the inlining outcome is the same at `4b23f14` and `9a4b224`: Tier1 `NewId` inlines `Next` on `net10.0` and calls it on `net9.0`, where a hot calling loop (OSR) inlines both | measured (`DOTNET_JitDisasm`, x64, runtimes 9.0.4 and 10.0.16, 2026-12-26; output not archived) | 0 cyc (`net10.0`); direct call 3 cyc (RCM) in `net9.0` Tier1 `NewId`, as before | clean |
 
 ## Measurement data
-Shared cloud VM (4 vCPU), order A B B A, 2026-12-25 UTC. The raw BenchmarkDotNet JSON is not archived in this repository.
+Shared cloud VM (4 vCPU), order A B B A, 2026-12-25 UTC. Runtimes: .NET 9.0.23 and, for `UnidBench` on `net10.0`, 10.0.16; BenchmarkDotNet 0.15.8 (`UnidBench`) and 0.13.12 (Relay). The raw BenchmarkDotNet JSON is not archived in this repository.
 
 **Table 1.** `UnidBench`, 21:47 to 21:52, A = `4b23f14`, B = `441235d`. Each cell is mean / p50 / p95 / sd in ns. Every row reads 0 B/op.
 
@@ -52,7 +52,7 @@ Shared cloud VM (4 vCPU), order A B B A, 2026-12-25 UTC. The raw BenchmarkDotNet
 | `Push_Single`, 1,000,000 items | 17340 | 17340 | 17348 | 17348 | 17340 |
 | `Push_Batch32`, 1,000,000 items | 17334 | 17334 | 17342 | 17342 | 17334 |
 
-**Table 3.** `UnidBench`, 21:13 to 21:20, A = before the stall fix, B = the first version `40f102c`. Mean in ns; the change compares the averages of the two runs.
+**Table 3.** `UnidBench`, 21:13 to 21:20, A = `4b23f14`, B = the first version `40f102c`. Mean in ns; the change compares the averages of the two runs.
 
 | Row | A1 | A2 | B1 | B2 | Change |
 |---|---|---|---|---|---|
