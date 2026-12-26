@@ -10,14 +10,16 @@
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
+      "analysis",
       "bdn",
       "bug",
       "hot-path",
+      "perf",
       "review",
       "scaffold",
       "tests"
     ],
-    "progress": 40,
+    "progress": 31,
     "docs": [],
     "children": [
       {
@@ -25,17 +27,18 @@
         "type": "phase",
         "name": "Prim 0.3: hot-path ADRs and S2 follow-ups",
         "start": "2026-12-18",
-        "end": "2026-12-29",
+        "end": "2026-12-28",
         "status": "wip",
         "statusLabel": "In Progress",
         "tags": [
           "bug",
           "hot-path",
+          "perf",
           "review",
           "scaffold",
           "tests"
         ],
-        "progress": 80,
+        "progress": 92,
         "docs": [],
         "children": [
           {
@@ -62,7 +65,7 @@
               {
                 "name": "docs-261226-0-s3-1-adrs-doc-fixes.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/docs-261226-0-s3-1-adrs-doc-fixes.md)",
+                "path": "/[](../changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md)",
                 "title": "docs-261226-0-s3-1-adrs-doc-fixes.md)"
               },
               {
@@ -76,8 +79,8 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
-            "verBadge": null
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
           },
           {
             "id": "S3.2",
@@ -101,7 +104,7 @@
               {
                 "name": "chore-261218-0-s3-2-metron-seed.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/chore-261218-0-s3-2-metron-seed.md)",
+                "path": "/[](../changelog.d/archived/0.2.1/chore-261218-0-s3-2-metron-seed.md)",
                 "title": "chore-261218-0-s3-2-metron-seed.md)"
               },
               {
@@ -115,8 +118,8 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
-            "verBadge": null
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
           },
           {
             "id": "S3.3",
@@ -143,7 +146,7 @@
               {
                 "name": "fix-261225-0-s3-3-ring-size-unid-stall.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/fix-261225-0-s3-3-ring-size-unid-stall.md)",
+                "path": "/[](../changelog.d/archived/0.2.1/fix-261225-0-s3-3-ring-size-unid-stall.md)",
                 "title": "fix-261225-0-s3-3-ring-size-unid-stall.md)"
               },
               {
@@ -163,26 +166,54 @@
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
-            "verBadge": null
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
           },
           {
             "id": "S3.4",
             "type": "spec",
-            "name": "Prim 0.2.1 release and local feed publish",
-            "start": "2026-12-27",
-            "end": "2026-12-29",
-            "status": "todo",
-            "statusLabel": "Registered",
+            "name": "Prim 0.2.1 release",
+            "start": "2026-12-26",
+            "end": "2026-12-28",
+            "status": "wip",
+            "statusLabel": "In Progress",
             "tags": [
+              "hot-path",
+              "perf",
+              "review",
               "scaffold"
             ],
-            "progress": 0,
-            "docs": [],
-            "reason": "the 0.2.1 fixes are on develop, not on the feed; README.md is edited only at release, and its Ids line and PT-BR Unid bullet still say 4,194,304 calls (now 4,000,000), and \"references no framework assembly\" omits the in-box references; its two consumer lists omit ServiceControl.Kit",
+            "progress": 60,
+            "docs": [
+              {
+                "name": "2026-12-26-s3-4-hot-path-audit-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-26-s3-4-hot-path-audit-delta.md",
+                "title": "Hot-Path Audit — Prim 0.2.1 (delta vs 0.2.0)"
+              },
+              {
+                "name": "2026-12-26-s3-4-resource-cost-map-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-26-s3-4-resource-cost-map-delta.md",
+                "title": "Resource Cost Map — Prim 0.2.1 (delta vs 0.2.0)"
+              },
+              {
+                "name": "chore-261226-0-s3-4-release-0-2-1.md",
+                "type": "report",
+                "path": "/changelog.d/chore-261226-0-s3-4-release-0-2-1.md",
+                "title": "chore/261226-0-s3-4-release-0-2-1 — 2026-12-26"
+              },
+              {
+                "name": "chore-261226-0-s3-4-release-0-2-1-prep.md",
+                "type": "report",
+                "path": "/changelog.d/archived/0.2.1/chore-261226-0-s3-4-release-0-2-1-prep.md",
+                "title": "chore/261226-0-s3-4-release-0-2-1 — 2026-12-26"
+              }
+            ],
+            "reason": "the 0.2.1 fixes are on develop, not on master; README.md is edited only at release, and its Ids line and PT-BR Unid bullet still say 4,194,304 calls (now 4,000,000), and \"references no framework assembly\" omits the in-box references; its two consumer lists omit ServiceControl.Kit; the tag and the feed publish moved to S4.1",
             "is_branch": false,
-            "start_synthetic": true,
-            "end_synthetic": true,
+            "start_synthetic": false,
+            "end_synthetic": false,
             "version": "Unreleased",
             "verBadge": null
           },
@@ -204,7 +235,7 @@
               {
                 "name": "fix-261226-0-s3-5-unid-stack-test.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/fix-261226-0-s3-5-unid-stack-test.md)",
+                "path": "/[](../changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md)",
                 "title": "fix-261226-0-s3-5-unid-stack-test.md)"
               },
               {
@@ -215,6 +246,75 @@
               }
             ],
             "reason": "Architect review of the merged S3.3 delta",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
+          }
+        ]
+      },
+      {
+        "id": "S4",
+        "type": "phase",
+        "name": "Prim 0.2.1 steps on the owner's machine",
+        "start": "2026-12-26",
+        "end": "2026-12-29",
+        "status": "todo",
+        "statusLabel": "Registered",
+        "tags": [
+          "analysis",
+          "hot-path",
+          "review",
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [],
+        "children": [
+          {
+            "id": "S4.1",
+            "type": "spec",
+            "name": "Prim 0.2.1 tag, GitHub Release and local feed publish",
+            "start": "2026-12-27",
+            "end": "2026-12-29",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [],
+            "reason": "split from S3.4 on 2026-12-26: needs the owner's machine; commands in `release-action.md`, Commands for S4.1; S4.2 runs before the feed push; also deletes the merged branch `fix/261225-0-s3-3-ring-size-unid-stall` on origin",
+            "is_branch": false,
+            "start_synthetic": true,
+            "end_synthetic": true,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S4.2",
+            "type": "spec",
+            "name": "Ring parity of the 0.2.1 SpscRing on a quiet host",
+            "start": "2026-12-26",
+            "end": "2026-12-28",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "analysis",
+              "hot-path",
+              "review",
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-26-s3-4-hot-path-audit-delta.md)",
+                "type": "spec",
+                "path": "/[](reports/2026-12-26-s3-4-hot-path-audit-delta.md)",
+                "title": "2026-12-26-s3-4-hot-path-audit-delta.md)"
+              }
+            ],
+            "reason": "the only timing gate of the ring suites last ran on the 560 B object of 0.2.0; run `SpscRingBench` on `net9.0`, then update the README performance lines at the next release",
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
@@ -651,7 +751,7 @@
               {
                 "name": "chore-261218-0-s2-8-release-0-2-0.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/chore-261218-0-s2-8-release-0-2-0.md)",
+                "path": "/[](../changelog.d/archived/0.2.1/chore-261218-0-s2-8-release-0-2-0.md)",
                 "title": "chore-261218-0-s2-8-release-0-2-0.md)"
               },
               {
@@ -669,7 +769,7 @@
               {
                 "name": "docs-261218-0-s2-as-built.md",
                 "type": "report",
-                "path": "/changelog.d/docs-261218-0-s2-as-built.md",
+                "path": "/changelog.d/archived/0.2.1/docs-261218-0-s2-as-built.md",
                 "title": "docs-261218-0-s2-as-built.md"
               }
             ],

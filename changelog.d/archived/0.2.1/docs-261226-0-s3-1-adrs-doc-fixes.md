@@ -6,7 +6,7 @@ adr: updated
 
 #### Added
 - ADR D3 (`SeqLock` reader takes no full fence on x64), D4 (`MpscRing` zeroes consumed payloads) and D5 (`Unid.NewId` is unique within one process only).
-- Roadmap leaf S3.4: Prim 0.2.1 release and local feed publish.
+- Roadmap leaf S3.4: Prim 0.2.1 release.
 
 #### Changed
 - Correction to the `[0.2.0]` entry: `MpscRing` payload zeroing did not change from 0.1.0. Both releases zero the consumed payload in `TryConsume` and `TryConsumeBatch`; only unreleased code between them did not.
