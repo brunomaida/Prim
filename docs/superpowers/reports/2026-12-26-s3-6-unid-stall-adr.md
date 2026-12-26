@@ -1,7 +1,7 @@
 # Implementation Report — s3-6-unid-stall-adr
 
 - **Branch:** `docs/261226-0-s3-6-unid-stall-adr`
-- **Range:** `develop..HEAD`
+- **Range:** `9760258..b2190e1`
 - **Período:** 2026-12-26 10:40 → 2026-12-26 10:45
 - **Status:** `final`
 - **Gerado em:** 2026-12-26 10:45
@@ -12,16 +12,19 @@ ADR D6: `Unid.NewId` detects a stalled call through a shared epoch. It records t
 
 ## Mudanças
 
-### Added (1)
+### Added (3)
 
 - `changelog.d/docs-261226-0-s3-6-unid-stall-adr.md` (+14/-0, doc)
+- `docs/superpowers/reports/2026-12-26-s3-6-unid-stall-adr.html` (+659/-0, doc)
+- `docs/superpowers/reports/2026-12-26-s3-6-unid-stall-adr.md` (+101/-0, doc)
 
-### Changed (5)
+### Changed (6)
 
 - `docs/TOPOLOGY.md` (+2/-2, doc)
+- `docs/_index.md` (+2/-2, doc)
 - `docs/architecture-decisions.md` (+6/-1, doc)
 - `docs/roadmap.config.json` (+1/-1, doc)
-- `docs/roadmap.data.json` (+13/-7, doc)
+- `docs/roadmap.data.json` (+22/-10, doc)
 - `docs/roadmap.md` (+3/-3, doc)
 
 ### Changelog fragment
@@ -33,14 +36,17 @@ ADR D6: `Unid.NewId` detects a stalled call through a shared epoch. It records t
 
 ## Arquivos tocados
 
-### doc (6)
+### doc (9)
 
 - [`changelog.d/docs-261226-0-s3-6-unid-stall-adr.md`](../../../changelog.d/docs-261226-0-s3-6-unid-stall-adr.md) — A (+14/-0)
 - [`docs/TOPOLOGY.md`](../../TOPOLOGY.md) — M (+2/-2)
+- [`docs/_index.md`](../../_index.md) — M (+2/-2)
 - [`docs/architecture-decisions.md`](../../architecture-decisions.md) — M (+6/-1)
 - [`docs/roadmap.config.json`](../../roadmap.config.json) — M (+1/-1)
-- [`docs/roadmap.data.json`](../../roadmap.data.json) — M (+13/-7)
+- [`docs/roadmap.data.json`](../../roadmap.data.json) — M (+22/-10)
 - [`docs/roadmap.md`](../../roadmap.md) — M (+3/-3)
+- [`docs/superpowers/reports/2026-12-26-s3-6-unid-stall-adr.html`](2026-12-26-s3-6-unid-stall-adr.html) — A (+659/-0)
+- [`docs/superpowers/reports/2026-12-26-s3-6-unid-stall-adr.md`](2026-12-26-s3-6-unid-stall-adr.md) — A (+101/-0)
 
 ## Arquitetura impactada
 
@@ -87,6 +93,8 @@ _Sem testes adicionados ou modificados no range._
   - [`4fbb44d`](https://github.com/brunomaida/prim/commit/4fbb44d7ece3dbdab7522694882863f78752a3d8) docs(S3.6): fix the D6 review findings
   - [`1fb2f07`](https://github.com/brunomaida/prim/commit/1fb2f0703fe8bd49861953142326b53d6e1c6cca) chore: regenerate docs index and roadmap data
   - [`91f1b16`](https://github.com/brunomaida/prim/commit/91f1b162ed2e0488d9e71edaf1c59c5c240a92a2) docs(S3.6): close phase S3 with the owner's exception to gate B4
+  - [`de74a6a`](https://github.com/brunomaida/prim/commit/de74a6ab6d22b2674b9ca4650951364e063f0a81) docs(S3.6): close leaf S3.6
+  - [`b2190e1`](https://github.com/brunomaida/prim/commit/b2190e11d334283e95c0fb8c5760b57a582744e7) chore: regenerate docs index and roadmap data
 
 ### Todos os commits
 
@@ -95,6 +103,8 @@ _Sem testes adicionados ou modificados no range._
 - [`4fbb44d`](https://github.com/brunomaida/prim/commit/4fbb44d7ece3dbdab7522694882863f78752a3d8) docs(S3.6): fix the D6 review findings
 - [`1fb2f07`](https://github.com/brunomaida/prim/commit/1fb2f0703fe8bd49861953142326b53d6e1c6cca) chore: regenerate docs index and roadmap data
 - [`91f1b16`](https://github.com/brunomaida/prim/commit/91f1b162ed2e0488d9e71edaf1c59c5c240a92a2) docs(S3.6): close phase S3 with the owner's exception to gate B4
+- [`de74a6a`](https://github.com/brunomaida/prim/commit/de74a6ab6d22b2674b9ca4650951364e063f0a81) docs(S3.6): close leaf S3.6
+- [`b2190e1`](https://github.com/brunomaida/prim/commit/b2190e11d334283e95c0fb8c5760b57a582744e7) chore: regenerate docs index and roadmap data
 
 ## Custo (tokens + tempo)
 
