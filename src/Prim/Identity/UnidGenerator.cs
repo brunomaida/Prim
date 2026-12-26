@@ -12,7 +12,7 @@ namespace Prim.Identity;
 /// <remarks>Layout, uniqueness and ordering are documented on <see cref="Unid"/> and <see cref="Unid.NewId"/>.</remarks>
 internal static class UnidGenerator
 {
-    /// <summary>One epoch is 65,536 ids. A call that crosses an epoch reads the clock again.</summary>
+    /// <summary>One epoch is 65,536 counter values. A call that crosses an epoch reads the clock again.</summary>
     private const int EpochShift = 16;
 
     private static long _counter;

@@ -11,7 +11,7 @@ namespace Prim.Identity;
 /// </summary>
 /// <remarks>
 /// Layout: [42b unix-ms timestamp | 22b counter]. The counter is shared by the whole process and is not reset
-/// each millisecond; it starts at a random 16-bit offset and wraps every 4,194,304 ids.
+/// each millisecond; it starts at a random 16-bit offset and wraps every 4,194,304 increments.
 /// Identifiers are unique within one process only, under the conditions on <see cref="NewId"/>;
 /// there is no cross-process guarantee.
 /// </remarks>
