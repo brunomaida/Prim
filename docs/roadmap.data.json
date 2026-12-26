@@ -17,7 +17,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 36,
+    "progress": 40,
     "docs": [],
     "children": [
       {
@@ -35,7 +35,7 @@
           "scaffold",
           "tests"
         ],
-        "progress": 72,
+        "progress": 80,
         "docs": [],
         "children": [
           {
@@ -192,20 +192,26 @@
             "name": "Unid stack-growth test bound and corrections to the S3.3 docs",
             "start": "2026-12-26",
             "end": "2026-12-28",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "bug",
               "scaffold",
               "tests"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
                 "name": "fix-261226-0-s3-5-unid-stack-test.md)",
                 "type": "report",
                 "path": "/[](../changelog.d/fix-261226-0-s3-5-unid-stack-test.md)",
                 "title": "fix-261226-0-s3-5-unid-stack-test.md)"
+              },
+              {
+                "name": "2026-12-26-s3-5-unid-stack-test.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-26-s3-5-unid-stack-test.md",
+                "title": "Implementation Report — s3-5-unid-stack-test"
               }
             ],
             "reason": "Architect review of the merged S3.3 delta",
