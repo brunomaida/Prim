@@ -6,7 +6,7 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2026-12-28",
+    "end": "2026-12-29",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
@@ -24,7 +24,7 @@
         "type": "phase",
         "name": "Prim 0.3: hot-path ADRs and S2 follow-ups",
         "start": "2026-12-18",
-        "end": "2026-12-28",
+        "end": "2026-12-29",
         "status": "wip",
         "statusLabel": "In Progress",
         "tags": [
@@ -41,7 +41,7 @@
             "type": "spec",
             "name": "ADRs D3-D5 and S2 phase-review doc fixes",
             "start": "2026-12-18",
-            "end": "2026-12-20",
+            "end": "2026-12-26",
             "status": "wip",
             "statusLabel": "In Progress",
             "tags": [
@@ -58,10 +58,10 @@
                 "title": "2026-12-18-s2-8-release-0-2-0-design.md)"
               },
               {
-                "name": "docs-261218-0-s2-as-built.md)",
+                "name": "docs-261226-0-s3-1-adrs-doc-fixes.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/docs-261218-0-s2-as-built.md)",
-                "title": "docs-261218-0-s2-as-built.md)"
+                "path": "/[](../changelog.d/docs-261226-0-s3-1-adrs-doc-fixes.md)",
+                "title": "docs-261226-0-s3-1-adrs-doc-fixes.md)"
               }
             ],
             "reason": "items listed in the As-built section of the S2.8 design",
@@ -162,8 +162,8 @@
             "id": "S3.4",
             "type": "spec",
             "name": "Prim 0.2.1 release and local feed publish",
-            "start": "2026-12-26",
-            "end": "2026-12-28",
+            "start": "2026-12-27",
+            "end": "2026-12-29",
             "status": "todo",
             "statusLabel": "Registered",
             "tags": [
@@ -185,7 +185,7 @@
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2026-12-28",
+        "end": "2026-12-29",
         "statusLabel": "Reference",
         "tags": [
           "bdn",
@@ -622,6 +622,12 @@
                 "type": "report",
                 "path": "/docs/superpowers/reports/2026-12-18-s2-8-release-0-2-0.md",
                 "title": "Implementation Report — s2-8-release-0-2-0"
+              },
+              {
+                "name": "docs-261218-0-s2-as-built.md",
+                "type": "report",
+                "path": "/changelog.d/docs-261218-0-s2-as-built.md",
+                "title": "docs-261218-0-s2-as-built.md"
               }
             ],
             "reason": "Libs S1.8 gate needs Prim 0.2 on the feed",
