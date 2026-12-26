@@ -10,7 +10,7 @@ All notable changes to Prim are documented here. Format: [Keep a Changelog](http
 
 - `metron.exclusions.json` seed (ecosystem wiring W6). ([chore-261218-0-s3-2-metron-seed](changelog.d/archived/0.2.1/chore-261218-0-s3-2-metron-seed.md))
 - ADR D3 (`SeqLock` reader takes no full fence on x64), D4 (`MpscRing` zeroes consumed payloads) and D5 (`Unid.NewId` is unique within one process only). ([docs-261226-0-s3-1-adrs-doc-fixes](changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md))
-- Roadmap leaf S3.4: Prim 0.2.1 release and local feed publish. ([docs-261226-0-s3-1-adrs-doc-fixes](changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md))
+- Roadmap leaf S3.4: Prim 0.2.1 release. ([docs-261226-0-s3-1-adrs-doc-fixes](changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md))
 
 ### Changed
 

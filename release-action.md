@@ -61,7 +61,7 @@ The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hol
 
 - Gate 4a: owner confirmation.
 - Version 0.2.1: owner confirmation.
-- Ring parity against Relay, the only timing gate of the ring suites, last ran on the 0.2.0 code (S2.6). The publish and consume code has the same instructions (S3.4 audit, row 2). The owner decides whether to release with the carried result (leaf S4.2 measures it later) or to run `SpscRingBench` on `net9.0` on a quiet host first. Running it first changes the packed README (Overview, Performance and the PT-BR summary say the ring rows were not measured again), so the decision comes before the merge into develop.
+- Ring parity against Relay, the only timing gate of the ring suites, last ran on the 0.2.0 code (S2.6). The publish and consume code has the same instructions (S3.4 audit, row 2). The owner decides whether to release with the carried result (leaf S4.2 measures it later) to measure it on the owner's machine before the feed block (S4.2 before S4.1), or to run `SpscRingBench` on `net9.0` on a quiet host before the merge. Only the last one changes the packed README (Overview, Performance and the PT-BR summary say the ring rows were not measured again), so that choice comes before the merge into develop.
 
 ## Commits in this Release
 
@@ -141,14 +141,14 @@ The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hol
 Gate 4a is NEEDS ACTION and blocks until the owner answers. 5e-bis is WARN, accepted (advisory). Every other gate is PASS or N/A.
 
 1. Owner answers the open points. Record the answers in row 4a and in the Version line and commit. Do not run step 5.0 of `/release-1-checklist` again for 0.2.1: it would write a second `[0.2.1]` section. Then the owner approves the merge into develop.
-2. `/release-2-merge-master` with the owner's explicit consent. This closes leaf S3.4.
-3. Leaf S4.1, on the owner's machine: the commands below. Leaf S4.2: ring parity on a quiet host.
+2. After the push of develop, wait for a green `build.yml` run on that commit. Then `/release-2-merge-master` with the owner's explicit consent, and the back-merge of master into develop (step 7 of `/release-3-execute`). This closes leaf S3.4.
+3. On the owner's machine: leaf S4.2 (ring parity on a quiet host) comes before the feed block of leaf S4.1, because a ratio above 1.15 blocks `pack` and a feed version cannot be replaced. Then the commands below.
 
 ## Commands for S4.1
 
 The commit to publish is the `chore: release v0.2.1` merge on master. Run in Git Bash, block by block; a feed version cannot be replaced.
 
-Tag. The first command must print one line, ending in `chore: release v0.2.1`:
+Tag. The second command must print one line, ending in `chore: release v0.2.1`:
 
 ```bash
 git -C C:/Development/Libs/Prim fetch origin
@@ -160,30 +160,68 @@ git -C C:/Development/Libs/Prim tag v0.2.1 origin/master
 git -C C:/Development/Libs/Prim push origin v0.2.1
 ```
 
-GitHub Release, with the `[0.2.1]` section of `CHANGELOG.md` as notes:
+GitHub Release. `--verify-tag` stops the command when the tag is not on origin:
 
 ```bash
-cd C:/Development/Libs/Prim
-git show v0.2.1:CHANGELOG.md | awk '/^## \[0.2.1\]/{f=1;next} /^## \[/{f=0} f' > ../.scratch/prim-0-2-1-notes.md
-gh release create v0.2.1 --title v0.2.1 --notes-file ../.scratch/prim-0-2-1-notes.md --repo brunomaida/Prim
+cat > C:/Development/Libs/.scratch/prim-0-2-1-notes.md <<'EOF'
+## Fixed
+
+- `SpscRing<T>`: the object is 552 B on x64, the size of Relay's ring; it was 560 B.
+- `Unid.NewId`: a call that stalls between the clock read and the counter no longer repeats an id. The documented limit is 1 ms per 4,000,000 calls (was 4,194,304).
+
+## Performance
+
+- `Unid.NewId` p50 against 0.2.0, shared cloud VM: `SystemClock` +4 % on `net9.0` and -6 % on `net10.0`; `ManualClock` -2 % on `net9.0` and +23 % on `net10.0` (6.4 to 7.9 ns).
+- No public API change.
+EOF
+gh release create v0.2.1 --verify-tag --title v0.2.1 --notes-file C:/Development/Libs/.scratch/prim-0-2-1-notes.md --repo brunomaida/Prim
 ```
 
-Local feed. Save as a file and run it with `bash`, so a failed line stops the rest:
+Local feed. Save as a file and run it with `bash`, so a failed line stops the rest. The log is `publish-0.2.1.log` in the scratch folder:
 
 ```bash
 set -eo pipefail
 VER=0.2.1; REPO=C:/Development/Libs/Prim; FEED=C:/Development/Libs/.nuget-local; SCR=C:/Development/Libs/.scratch/prim-0-2-1
+mkdir -p "$SCR"; exec > >(tee -a "$SCR/publish-$VER.log") 2>&1
 test -d "$FEED/prim/0.2.0"
 if [ -e "$FEED/prim/$VER" ]; then echo "REFUSE: prim $VER already on the feed"; exit 1; fi
 git -C "$REPO" fetch origin --tags
 git -C "$REPO" worktree add --detach "$SCR/tag" "v$VER"
 grep -q "<Version>$VER</Version>" "$SCR/tag/Directory.Build.props"
 dotnet pack "$SCR/tag/src/Prim/Prim.csproj" -c Release -p:ContinuousIntegrationBuild=true -o "$SCR/out"
-unzip -p "$SCR/out/Prim.$VER.nupkg" Prim.nuspec | grep "commit=\"$(git -C "$REPO" rev-parse "v$VER^{commit}")\""
+unzip -p "$SCR/out/Prim.$VER.nupkg" Prim.nuspec > "$SCR/Prim.nuspec"
+grep "commit=\"$(git -C "$REPO" rev-parse "v$VER^{commit}")\"" "$SCR/Prim.nuspec"
+if grep -q '<dependency ' "$SCR/Prim.nuspec"; then echo "REFUSE: package has dependencies"; exit 1; fi
+test -f "$SCR/out/Prim.$VER.snupkg"
 dotnet nuget push "$SCR/out/Prim.$VER.nupkg" -s "$FEED"
 test -f "$FEED/prim/$VER/prim.$VER.nupkg"
 cp "$SCR/out/Prim.$VER.snupkg" "$FEED/prim/$VER/prim.$VER.snupkg"
-ls "$FEED/prim/$VER"
+cat "$FEED/prim/$VER/prim.$VER.nupkg.sha512"; echo
+mkdir -p "$SCR/pc"
+cat > "$SCR/pc/pc.csproj" <<EOF
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFrameworks>net9.0;net10.0</TargetFrameworks></PropertyGroup>
+  <ItemGroup><PackageReference Include="Prim" Version="[$VER]" /></ItemGroup>
+</Project>
+EOF
+cat > "$SCR/pc/Use.cs" <<'EOF'
+public static class Use
+{
+    public static Prim.Identity.Unid Id() => Prim.Identity.Unid.NewId(Prim.Time.SystemClock.Instance);
+}
+EOF
+cat > "$SCR/pc/NuGet.config" <<EOF
+<configuration>
+  <packageSources><clear /><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /><add key="local" value="$FEED" /></packageSources>
+  <packageSourceMapping>
+    <packageSource key="nuget.org"><package pattern="*" /></packageSource>
+    <packageSource key="local"><package pattern="Prim" /></packageSource>
+  </packageSourceMapping>
+</configuration>
+EOF
+dotnet restore "$SCR/pc/pc.csproj" --packages "$SCR/pkgs"
+dotnet build "$SCR/pc/pc.csproj" -c Release --no-restore
+grep '"source"' "$SCR/pkgs/prim/$VER/.nupkg.metadata"
 git -C "$REPO" worktree remove "$SCR/tag"
 ```
 
