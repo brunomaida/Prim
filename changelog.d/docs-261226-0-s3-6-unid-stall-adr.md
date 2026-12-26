@@ -6,7 +6,7 @@ adr: updated
 
 #### Changed
 - ADR D6: `Unid.NewId` detects a stalled call through a shared epoch. It records the rejected first version and the accepted `ManualClock` cost.
-- `docs/TOPOLOGY.md` names the planned consumer Relay.Pipes; roadmap phase S3 is named after 0.2.1.
+- `docs/TOPOLOGY.md` names the planned consumer Relay.Pipes; roadmap phase S3 is named after its content.
 
 #### Perf
 
