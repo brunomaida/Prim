@@ -140,23 +140,23 @@ The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hol
 
 5e-bis is WARN, accepted (advisory). Every other gate is PASS or N/A. Nothing blocks.
 
-1. Merge into develop (approved by the owner on 2026-12-26). Do not run step 5.0 of `/release-1-checklist` again for 0.2.1: it would write a second `[0.2.1]` section.
-2. After the push of develop, wait for a green `build.yml` run on that commit. Then `/release-2-merge-master` with the owner's explicit consent, and the back-merge of master into develop (step 7 of `/release-3-execute`). This closes leaf S3.4.
+1. Done: merge into develop (`9bc4927`), approved by the owner on 2026-12-26. Do not run step 5.0 of `/release-1-checklist` again for 0.2.1: it would write a second `[0.2.1]` section.
+2. Done: `build.yml` green on `9bc4927` (https://github.com/brunomaida/Prim/actions/runs/51934653094), merge into master (`4a0240d`) and back-merge into develop, approved by the owner on 2026-12-26. This closes leaf S3.4.
 3. On the owner's machine: leaf S4.2 (ring parity on a quiet host) comes before the feed block of leaf S4.1, because a ratio above 1.15 blocks `pack` and a feed version cannot be replaced. Then the commands below.
 
 ## Commands for S4.1
 
-The commit to publish is the `chore: release v0.2.1` merge on master. Run in Git Bash, block by block; a feed version cannot be replaced.
+The commit to publish is `4a0240d79ef4877084954a7ba1d3ba0920d9fe5a` (`chore: release v0.2.1` on master). Run in Git Bash, block by block; a feed version cannot be replaced.
 
 Tag. The second command must print one line, ending in `chore: release v0.2.1`:
 
 ```bash
 git -C C:/Development/Libs/Prim fetch origin
-git -C C:/Development/Libs/Prim log -1 --format="%H %s" origin/master
+git -C C:/Development/Libs/Prim log -1 --format="%H %s" 4a0240d79ef4877084954a7ba1d3ba0920d9fe5a
 ```
 
 ```bash
-git -C C:/Development/Libs/Prim tag v0.2.1 origin/master
+git -C C:/Development/Libs/Prim tag v0.2.1 4a0240d79ef4877084954a7ba1d3ba0920d9fe5a
 git -C C:/Development/Libs/Prim push origin v0.2.1
 ```
 
