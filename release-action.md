@@ -1,7 +1,7 @@
 # Release Action — v0.2.1
 
 **Date:** 2026-12-26
-**Version:** 0.2.1 (named by leaf S3.4; see Version note)
+**Version:** 0.2.1 (confirmed by the owner on 2026-12-26; see Version note)
 **Branch:** chore/261226-0-s3-4-release-0-2-1 (cut from develop @ f68133a) -> develop -> master
 **Stack:** .NET `net9.0;net10.0` / Prim.sln (Prim, Prim.Tests, Prim.Benchmarks)
 **Summary:** Prim 0.2.1: `SpscRing<T>` object size back to Relay's 552 B, and no repeated `Unid` when a call stalls for a counter wrap.
@@ -21,7 +21,7 @@
 | 3a | Build succeeds (zero warnings) | PASS | `dotnet build Prim.sln -c Release --no-incremental -warnaserror`: 0 warnings, 0 errors (SDK 10.0.116). |
 | 3b | No banned patterns | PASS | `DateTime.UtcNow` only in `UtcAnchor.cs`, `NativeMemory` only in `NativeBuffer.cs`, no `System.Linq`. |
 | 4 | Tests pass | PASS | 255/255 passed, 0 skipped on net9.0 (9.0.23) and net10.0 (10.0.16), commit gate filter. Manual `Category=Stress`: the 3 ring and `Unid` tests pass on both; the 2 `SeqLock` tests refuse to run on this 4-CPU container (they need 5), as they do at v0.2.0. `SeqLock.cs` has not changed since v0.2.0. |
-| 4a | Security test coverage | NEEDS ACTION | No `security-surface:` in `CLAUDE.md`. The owner has not yet confirmed for 0.2.1 that Prim has no auth/PII/financial/public-internet surface. |
+| 4a | Security test coverage | N/A | Owner confirmed when asked on 2026-12-26: Prim has no auth/PII/financial/public-internet surface (BCL-only in-process library). |
 | 4b | Web surface | N/A | No `web-surface:` declaration. |
 | 5.0 | changelog.d fragments consolidated | PASS | 7 fragments folded into `[0.2.1] - 2026-12-26`, archived to `changelog.d/archived/0.2.1/`. One fragment written after the fold (this gate record) stays for the next release. |
 | 5a | CHANGELOG versioned | PASS | `[0.2.1] - 2026-12-26` present; empty `[Unreleased]` above it. |
@@ -30,7 +30,7 @@
 | 5d | README.md current | PASS | Project table lists the 3 `.sln` projects. |
 | 5e | TOPOLOGY.md updated | PASS | In the master..HEAD diff. |
 | 5e-bis | ADR freshness | WARN | `docs/TOPOLOGY.md` changed after the last ADR commit (b1c52aa): consumer list and in-box references (39f5f33), version line (a7b4430); no new decision. Advisory, accepted per the Gate index. |
-| 5f | Benchmark report present | PASS | `docs/reports/bench-history/`; `bench-history-cli gate`: 12 gated benches, none beyond 15 %. It covers no ring or `Unid` row. Allocation check by hand: `UnidBench` 0 B/op on the new code (S3.3, `441235d`); the other ungated rows are carried from S2.6, and `SpscRingBench` was not run again on 0.2.1. `UnidBench` is record only; the owner accepted its +23 % `ManualClock` row on `net10.0` on 2026-12-25. Ring parity: see Open before the tag. |
+| 5f | Benchmark report present | PASS | `docs/reports/bench-history/`; `bench-history-cli gate`: 12 gated benches, none beyond 15 %. It covers no ring or `Unid` row. Allocation check by hand: `UnidBench` 0 B/op on the new code (S3.3, `441235d`); the other ungated rows are carried from S2.6, and `SpscRingBench` was not run again on 0.2.1. `UnidBench` is record only; the owner accepted its +23 % `ManualClock` row on `net10.0` on 2026-12-25. Ring parity: see Owner decisions. |
 | 5g | README API references valid | PASS | No missing `Prim.*` call reference. |
 | 5h | Hot-path reports fresh | PASS | The 3 source files changed since v0.2.0 are covered by the S3.4 audit and cost map of 2026-12-26. The older reports are stale by date for those files only and still cover the unchanged ones. |
 | 5i | Bench history fresh | N/A | No `docs/perf/bench-history.csv`. |
@@ -55,13 +55,13 @@
 
 ## Version note
 
-The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hold `#### Added`. Those bullets are ADRs, a roadmap row and a config file; nothing was added to the package. 0.2.1 is the version of leaf S3.4 and needs the owner's confirmation.
+The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hold `#### Added`. Those bullets are ADRs, a roadmap row and a config file; nothing was added to the package. 0.2.1 is the version of leaf S3.4; the owner confirmed it on 2026-12-26.
 
-## Open before the tag
+## Owner decisions, 2026-12-26
 
-- Gate 4a: owner confirmation.
-- Version 0.2.1: owner confirmation.
-- Ring parity against Relay, the only timing gate of the ring suites, last ran on the 0.2.0 code (S2.6). The publish and consume code has the same instructions (S3.4 audit, row 2). The owner decides whether to release with the carried result (leaf S4.2 measures it later) to measure it on the owner's machine before the feed block (S4.2 before S4.1), or to run `SpscRingBench` on `net9.0` on a quiet host before the merge. Only the last one changes the packed README (Overview, Performance and the PT-BR summary say the ring rows were not measured again), so that choice comes before the merge into develop.
+- Version 0.2.1 and gate 4a: confirmed (rows above).
+- Ring parity against Relay, the only timing gate of the ring suites, last ran on the 0.2.0 code (S2.6). The publish and consume code has the same instructions (S3.4 audit, row 2). The release goes to master with the carried result; leaf S4.2 measures it on a quiet host before the feed push.
+- The steps that need the owner's machine wait in roadmap phase S4.
 
 ## Commits in this Release
 
@@ -138,9 +138,9 @@ The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hol
 
 ## Next Step
 
-Gate 4a is NEEDS ACTION and blocks until the owner answers. 5e-bis is WARN, accepted (advisory). Every other gate is PASS or N/A.
+5e-bis is WARN, accepted (advisory). Every other gate is PASS or N/A. Nothing blocks.
 
-1. Owner answers the open points. Record the answers in row 4a and in the Version line and commit. Do not run step 5.0 of `/release-1-checklist` again for 0.2.1: it would write a second `[0.2.1]` section. Then the owner approves the merge into develop.
+1. Merge into develop (approved by the owner on 2026-12-26). Do not run step 5.0 of `/release-1-checklist` again for 0.2.1: it would write a second `[0.2.1]` section.
 2. After the push of develop, wait for a green `build.yml` run on that commit. Then `/release-2-merge-master` with the owner's explicit consent, and the back-merge of master into develop (step 7 of `/release-3-execute`). This closes leaf S3.4.
 3. On the owner's machine: leaf S4.2 (ring parity on a quiet host) comes before the feed block of leaf S4.1, because a ratio above 1.15 blocks `pack` and a feed version cannot be replaced. Then the commands below.
 
