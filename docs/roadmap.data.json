@@ -6,7 +6,7 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2026-12-29",
+    "end": "2026-12-30",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
@@ -14,9 +14,10 @@
       "bug",
       "hot-path",
       "review",
-      "scaffold"
+      "scaffold",
+      "tests"
     ],
-    "progress": 38,
+    "progress": 36,
     "docs": [],
     "children": [
       {
@@ -24,16 +25,17 @@
         "type": "phase",
         "name": "Prim 0.3: hot-path ADRs and S2 follow-ups",
         "start": "2026-12-18",
-        "end": "2026-12-29",
+        "end": "2026-12-30",
         "status": "wip",
         "statusLabel": "In Progress",
         "tags": [
           "bug",
           "hot-path",
           "review",
-          "scaffold"
+          "scaffold",
+          "tests"
         ],
-        "progress": 75,
+        "progress": 72,
         "docs": [],
         "children": [
           {
@@ -183,6 +185,27 @@
             "end_synthetic": true,
             "version": "Unreleased",
             "verBadge": null
+          },
+          {
+            "id": "S3.5",
+            "type": "spec",
+            "name": "Unid stack-growth test bound and corrections to the S3.3 docs",
+            "start": "2026-12-28",
+            "end": "2026-12-30",
+            "status": "wip",
+            "statusLabel": "In Progress",
+            "tags": [
+              "scaffold",
+              "tests"
+            ],
+            "progress": 60,
+            "docs": [],
+            "reason": "Architect review of the merged S3.3 delta",
+            "is_branch": false,
+            "start_synthetic": true,
+            "end_synthetic": true,
+            "version": "Unreleased",
+            "verBadge": null
           }
         ]
       },
@@ -191,7 +214,7 @@
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2026-12-29",
+        "end": "2026-12-30",
         "statusLabel": "Reference",
         "tags": [
           "bdn",
