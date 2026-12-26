@@ -125,15 +125,15 @@ Every goal was met: tag `v0.2.0` at `96adea1`, the GitHub Release, the feed pack
 
 ### Open items, owned by S3.1
 
-From the S2 phase review. None changes `v0.2.0` or the feed package.
+From the S2 phase review. None changes `v0.2.0` or the feed package. All were resolved on 2026-12-26 by leaf S3.1.
 
-| Severity | Where | Problem | Fix |
-|---|---|---|---|
-| major | [ADR log](../../architecture-decisions.md) | S2 shipped lasting hot-path and API decisions with `adr: none`; `release-action.md` 5e-bis says "no new decision" | ADR D3 (SeqLock reader takes no full fence: `ReadBarrier` on `net10.0`, full fence on `net9.0` off x86/x64, no barrier on `net9.0` x86/x64, which relies on RyuJIT load order), ADR D4 (MPSC payload zeroing), ADR D5 (`Unid` unique within one process) |
-| minor | `CHANGELOG.md` `[0.2.0]` | The `MpscRing` zeroing line reads as a change from 0.1.0 | Say "no change from 0.1.0" in the 0.3.0 entry |
-| minor | [S2.5 residuals report](../../reports/2026-12-16-s2-5-ring-residuals.md) | Says payloads are no longer zeroed | Add "Superseded by S2.6 (`ecec32e`)" |
-| minor | [Prim 0.2 plan](../plans/2026-12-16-s2-1-prim-0-2-plan.md), `mpsc-payload-zeroing` callout | Still recommends the reverted option | Point to S2.6 |
-| minor | [Roadmap](../../roadmap.md), row S2.6 | Reason omits the `src/` change | Add "restores MpscRing payload zeroing" |
-| minor | [TOPOLOGY](../../TOPOLOGY.md) | "No dependency edge changed" is true for packages only | Name the in-box `System.Text.Json` and `System.Security.Cryptography` references |
-| minor | `CLAUDE.md`, Purpose | Omits CpuTopology | Add it |
-| minor | `docs/roadmap.data.json` | S0.1 and S1.x show under `REL:0.2.0` | Add a `releases` override to `docs/roadmap.config.json` |
+| Severity | Where | Problem | Fix | Resolved |
+|---|---|---|---|---|
+| major | [ADR log](../../architecture-decisions.md) | S2 shipped lasting hot-path and API decisions with `adr: none`; `release-action.md` 5e-bis says "no new decision" | ADR D3 (SeqLock reader takes no full fence: `ReadBarrier` on `net10.0`, full fence on `net9.0` off x86/x64, no barrier on `net9.0` x86/x64, which relies on RyuJIT load order), ADR D4 (MPSC payload zeroing), ADR D5 (`Unid` unique within one process) | Resolved: ADRs [D3, D4 and D5](../../architecture-decisions.md). D3 is scoped to x64, because `net9.0` off x86/x64 keeps a full fence |
+| minor | `CHANGELOG.md` `[0.2.0]` | The `MpscRing` zeroing line reads as a change from 0.1.0 | Say "no change from 0.1.0" in the 0.3.0 entry | Resolved: `changelog.d/docs-261226-0-s3-1-adrs-doc-fixes.md`. It folds into the next release entry, 0.2.1 (S3.4), not 0.3.0 |
+| minor | [S2.5 residuals report](../../reports/2026-12-16-s2-5-ring-residuals.md) | Says payloads are no longer zeroed | Add "Superseded by S2.6 (`ecec32e`)" | Resolved: note in the report, § Payload zeroing |
+| minor | [Prim 0.2 plan](../plans/2026-12-16-s2-1-prim-0-2-plan.md), `mpsc-payload-zeroing` callout | Still recommends the reverted option | Point to S2.6 | Resolved: Outcome line in the callout |
+| minor | [Roadmap](../../roadmap.md), row S2.6 | Reason omits the `src/` change | Add "restores MpscRing payload zeroing" | Resolved: row S2.6 |
+| minor | [TOPOLOGY](../../TOPOLOGY.md) | "No dependency edge changed" is true for packages only | Name the in-box `System.Text.Json` and `System.Security.Cryptography` references | Resolved: Package metadata paragraph |
+| minor | `CLAUDE.md`, Purpose | Omits CpuTopology | Add it | Resolved: Purpose line |
+| minor | `docs/roadmap.data.json` | S0.1 and S1.x show under `REL:0.2.0` | Add a `releases` override to `docs/roadmap.config.json` | Resolved: `releases` in `docs/roadmap.config.json`; S0.1 and S1.1 to S1.7 are under 0.1.0 |
