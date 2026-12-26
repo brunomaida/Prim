@@ -19,13 +19,13 @@
       "scaffold",
       "tests"
     ],
-    "progress": 28,
+    "progress": 31,
     "docs": [],
     "children": [
       {
         "id": "S3",
         "type": "phase",
-        "name": "Prim 0.3: hot-path ADRs and S2 follow-ups",
+        "name": "Prim 0.2.1: ADRs D3-D6, SpscRing size and Unid stall fixes",
         "start": "2026-12-18",
         "end": "2026-12-28",
         "status": "wip",
@@ -38,7 +38,7 @@
           "scaffold",
           "tests"
         ],
-        "progress": 83,
+        "progress": 93,
         "docs": [],
         "children": [
           {
@@ -270,23 +270,29 @@
             "name": "ADR D6 for the Unid.NewId stall design, and close of phase S3",
             "start": "2026-12-25",
             "end": "2026-12-27",
-            "status": "todo",
-            "statusLabel": "Registered",
+            "status": "wip",
+            "statusLabel": "In Progress",
             "tags": [
               "hot-path",
               "review",
               "scaffold"
             ],
-            "progress": 0,
+            "progress": 60,
             "docs": [
               {
                 "name": "2026-12-25-s3-3-hot-path-audit-delta.md)",
                 "type": "spec",
                 "path": "/[](reports/2026-12-25-s3-3-hot-path-audit-delta.md)",
                 "title": "2026-12-25-s3-3-hot-path-audit-delta.md)"
+              },
+              {
+                "name": "docs-261226-0-s3-6-unid-stall-adr.md",
+                "type": "report",
+                "path": "/changelog.d/docs-261226-0-s3-6-unid-stall-adr.md",
+                "title": "docs/261226-0-s3-6-unid-stall-adr — 2026-12-26"
               }
             ],
-            "reason": "S3 phase review: the epoch re-read, the rejected first version (`40f102c`), the 4,000,000-call limit and the accepted +23 % `ManualClock` row have no ADR; also name the phase after 0.2.1 and add Relay.Pipes to the planned consumers (README at the next release); can start now, closes after S4.1 deletes the merged remote branch (gate B4)",
+            "reason": "S3 phase review: the epoch re-read, the rejected first version (`40f102c`), the 4,000,000-call limit and the accepted +23 % `ManualClock` row had no ADR; the phase was named Prim 0.3 but shipped as 0.2.1; TOPOLOGY omitted the planned consumer Relay.Pipes (README.md still does, until the next release); closes after S4.1 deletes the merged remote branch (gate B4)",
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
