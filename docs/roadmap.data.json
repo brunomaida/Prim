@@ -16,7 +16,7 @@
       "review",
       "scaffold"
     ],
-    "progress": 34,
+    "progress": 44,
     "docs": [],
     "children": [
       {
@@ -33,7 +33,7 @@
           "review",
           "scaffold"
         ],
-        "progress": 67,
+        "progress": 87,
         "docs": [],
         "children": [
           {
@@ -42,14 +42,14 @@
             "name": "ADRs D3-D5 and S2 phase-review doc fixes",
             "start": "2026-12-18",
             "end": "2026-12-20",
-            "status": "todo",
-            "statusLabel": "Registered",
+            "status": "wip",
+            "statusLabel": "In Progress",
             "tags": [
               "bug",
               "review",
               "scaffold"
             ],
-            "progress": 0,
+            "progress": 60,
             "docs": [
               {
                 "name": "2026-12-18-s2-8-release-0-2-0-design.md)",
