@@ -419,8 +419,8 @@ button:disabled { opacity: 0.4; cursor: default; }
   </div>
   <div class="header-center">
     <span class="chip">2026-12-26</span>
-    <span class="chip">6 sections</span>
-    <span class="chip">1 commits</span>
+    <span class="chip">7 sections</span>
+    <span class="chip">18 commits</span>
     <span class="chip chip-warn">final</span>
   </div>
   <div></div>
@@ -445,15 +445,19 @@ button:disabled { opacity: 0.4; cursor: default; }
   <ul class="tree-children" id="tree-sec-2-children">
     <li class="tree-item" data-section="sec-2-1">
       <div class="tree-row"><button class="tree-toggle hidden">▼</button>
-        <a href="#sec-2-1"><span class="tree-num">2.1</span> Added (1)</a></div>
+        <a href="#sec-2-1"><span class="tree-num">2.1</span> Added (8)</a></div>
     </li>
     <li class="tree-item" data-section="sec-2-2">
       <div class="tree-row"><button class="tree-toggle hidden">▼</button>
-        <a href="#sec-2-2"><span class="tree-num">2.2</span> Changed (3)</a></div>
+        <a href="#sec-2-2"><span class="tree-num">2.2</span> Changed (10)</a></div>
     </li>
     <li class="tree-item" data-section="sec-2-3">
       <div class="tree-row"><button class="tree-toggle hidden">▼</button>
-        <a href="#sec-2-3"><span class="tree-num">2.3</span> Changelog fragment</a></div>
+        <a href="#sec-2-3"><span class="tree-num">2.3</span> Renamed (6)</a></div>
+    </li>
+    <li class="tree-item" data-section="sec-2-4">
+      <div class="tree-row"><button class="tree-toggle hidden">▼</button>
+        <a href="#sec-2-4"><span class="tree-num">2.4</span> Changelog fragment</a></div>
     </li>
   </ul>
 </li>
@@ -465,32 +469,46 @@ button:disabled { opacity: 0.4; cursor: default; }
   <ul class="tree-children" id="tree-sec-3-children">
     <li class="tree-item" data-section="sec-3-1">
       <div class="tree-row"><button class="tree-toggle hidden">▼</button>
-        <a href="#sec-3-1"><span class="tree-num">3.1</span> doc (4)</a></div>
+        <a href="#sec-3-1"><span class="tree-num">3.1</span> test (1)</a></div>
+    </li>
+    <li class="tree-item" data-section="sec-3-2">
+      <div class="tree-row"><button class="tree-toggle hidden">▼</button>
+        <a href="#sec-3-2"><span class="tree-num">3.2</span> doc (22)</a></div>
+    </li>
+    <li class="tree-item" data-section="sec-3-3">
+      <div class="tree-row"><button class="tree-toggle hidden">▼</button>
+        <a href="#sec-3-3"><span class="tree-num">3.3</span> config (1)</a></div>
     </li>
   </ul>
 </li>
 <li class="tree-item" data-section="sec-4" id="tree-sec-4">
   <div class="tree-row">
     <button class="tree-toggle hidden">▼</button>
-    <a href="#sec-4"><span class="tree-num">4.</span> Testes</a>
+    <a href="#sec-4"><span class="tree-num">4.</span> Arquitetura impactada</a>
   </div>
 </li>
 <li class="tree-item" data-section="sec-5" id="tree-sec-5">
   <div class="tree-row">
-    <button class="tree-toggle" onclick="syncTree('sec-5')">▼</button>
-    <a href="#sec-5"><span class="tree-num">5.</span> Commits ↔ changelog</a>
+    <button class="tree-toggle hidden">▼</button>
+    <a href="#sec-5"><span class="tree-num">5.</span> Testes</a>
   </div>
-  <ul class="tree-children" id="tree-sec-5-children">
-    <li class="tree-item" data-section="sec-5-1">
-      <div class="tree-row"><button class="tree-toggle hidden">▼</button>
-        <a href="#sec-5-1"><span class="tree-num">5.1</span> Todos os commits</a></div>
-    </li>
-  </ul>
 </li>
 <li class="tree-item" data-section="sec-6" id="tree-sec-6">
   <div class="tree-row">
+    <button class="tree-toggle" onclick="syncTree('sec-6')">▼</button>
+    <a href="#sec-6"><span class="tree-num">6.</span> Commits ↔ changelog</a>
+  </div>
+  <ul class="tree-children" id="tree-sec-6-children">
+    <li class="tree-item" data-section="sec-6-1">
+      <div class="tree-row"><button class="tree-toggle hidden">▼</button>
+        <a href="#sec-6-1"><span class="tree-num">6.1</span> Todos os commits</a></div>
+    </li>
+  </ul>
+</li>
+<li class="tree-item" data-section="sec-7" id="tree-sec-7">
+  <div class="tree-row">
     <button class="tree-toggle hidden">▼</button>
-    <a href="#sec-6"><span class="tree-num">6.</span> Custo (tokens + tempo)</a>
+    <a href="#sec-7"><span class="tree-num">7.</span> Custo (tokens + tempo)</a>
   </div>
 </li>
     </ul>
@@ -504,7 +522,7 @@ button:disabled { opacity: 0.4; cursor: default; }
     <h2><span class="section-num-badge">1</span> Resumo</h2>
   </div>
   <div class="section-body no-aside" id="sec-1-body">
-    <div class="section-main"><p>Leaf S3.4 is closed; <code>release-action.md</code> names the master commit that S4.1 tags and publishes.</p></div>
+    <div class="section-main"><p>Leaf S3.4 is closed; <code>release-action.md</code> names the master commit that S4.1 tags and publishes. New leaf S3.6: ADR D6 and the close of phase S3.</p></div>
   </div>
   
 </section>
@@ -519,29 +537,38 @@ button:disabled { opacity: 0.4; cursor: default; }
   <div class="subsections" id="sec-2-subs"><section class="sub-section" id="sec-2-1">
   <div class="section-heading">
     <button class="section-collapse" data-body="sec-2-1-body" onclick="toggleSection(this)">▼</button>
-    <h3><span class="section-num-badge">2.1</span> Added (1)</h3>
+    <h3><span class="section-num-badge">2.1</span> Added (8)</h3>
   </div>
   <div class="section-body no-aside" id="sec-2-1-body">
-    <div class="section-main"><ul><li><code>changelog.d/docs-261226-0-s3-4-close-release.md</code> (+12/-0, doc)</li></ul></div>
+    <div class="section-main"><ul><li><code>changelog.d/archived/0.2.1/chore-261226-0-s3-4-release-0-2-1-prep.md</code> (+13/-0, doc)</li><li><code>changelog.d/chore-261226-0-s3-4-release-0-2-1.md</code> (+12/-0, doc)</li><li><code>changelog.d/docs-261226-0-s3-4-close-release.md</code> (+12/-0, doc)</li><li><code>docs/reports/2026-12-26-s3-4-hot-path-audit-delta.md</code> (+53/-0, doc)</li><li><code>docs/reports/2026-12-26-s3-4-resource-cost-map-delta.json</code> (+165/-0, doc)</li><li><code>docs/reports/2026-12-26-s3-4-resource-cost-map-delta.md</code> (+79/-0, doc)</li><li><code>docs/superpowers/reports/2026-12-26-s3-4-close-release.html</code> (+658/-0, doc)</li><li><code>docs/superpowers/reports/2026-12-26-s3-4-close-release.md</code> (+54/-0, doc)</li></ul></div>
   </div>
 </section>
 <section class="sub-section" id="sec-2-2">
   <div class="section-heading">
     <button class="section-collapse" data-body="sec-2-2-body" onclick="toggleSection(this)">▼</button>
-    <h3><span class="section-num-badge">2.2</span> Changed (3)</h3>
+    <h3><span class="section-num-badge">2.2</span> Changed (10)</h3>
   </div>
   <div class="section-body no-aside" id="sec-2-2-body">
-    <div class="section-main"><ul><li><code>docs/roadmap.config.json</code> (+1/-1, doc)</li><li><code>docs/roadmap.md</code> (+1/-1, doc)</li><li><code>release-action.md</code> (+5/-5, doc)</li></ul></div>
+    <div class="section-main"><ul><li><code>CHANGELOG.md</code> (+29/-0, doc)</li><li><code>Directory.Build.props</code> (+1/-1, config)</li><li><code>README.md</code> (+11/-11, doc)</li><li><code>docs/TOPOLOGY.md</code> (+1/-1, doc)</li><li><code>docs/_index.md</code> (+2/-2, doc)</li><li><code>docs/reports/2026-12-25-s3-3-hot-path-audit-delta.md</code> (+1/-1, doc)</li><li><code>docs/roadmap.config.json</code> (+4/-2, doc)</li><li><code>docs/roadmap.data.json</code> (+182/-50, doc)</li><li><code>docs/roadmap.md</code> (+10/-6, doc)</li><li><code>release-action.md</code> (+203/-35, doc)</li></ul></div>
   </div>
 </section>
 <section class="sub-section" id="sec-2-3">
   <div class="section-heading">
     <button class="section-collapse" data-body="sec-2-3-body" onclick="toggleSection(this)">▼</button>
-    <h3><span class="section-num-badge">2.3</span> Changelog fragment</h3>
+    <h3><span class="section-num-badge">2.3</span> Renamed (6)</h3>
   </div>
   <div class="section-body no-aside" id="sec-2-3-body">
+    <div class="section-main"><ul><li><code>changelog.d/archived/0.2.1/chore-261218-0-s2-8-release-0-2-0.md</code> (+0/-0, doc)</li><li><code>changelog.d/archived/0.2.1/chore-261218-0-s3-2-metron-seed.md</code> (+0/-0, doc)</li><li><code>changelog.d/archived/0.2.1/docs-261218-0-s2-as-built.md</code> (+0/-0, doc)</li><li><code>changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md</code> (+0/-0, doc)</li><li><code>changelog.d/archived/0.2.1/fix-261225-0-s3-3-ring-size-unid-stall.md</code> (+0/-0, doc)</li><li><code>changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md</code> (+0/-0, test)</li></ul></div>
+  </div>
+</section>
+<section class="sub-section" id="sec-2-4">
+  <div class="section-heading">
+    <button class="section-collapse" data-body="sec-2-4-body" onclick="toggleSection(this)">▼</button>
+    <h3><span class="section-num-badge">2.4</span> Changelog fragment</h3>
+  </div>
+  <div class="section-body no-aside" id="sec-2-4-body">
     <div class="section-main"><p><strong>docs/261226-0-s3-4-close-release — 2026-12-26:</strong></p>
-<ul><li>Leaf S3.4 is closed; <code>release-action.md</code> names the master commit that S4.1 tags and publishes.</li></ul></div>
+<ul><li>Leaf S3.4 is closed; <code>release-action.md</code> names the master commit that S4.1 tags and publishes. New leaf S3.6: ADR D6 and the close of phase S3.</li></ul></div>
   </div>
 </section></div>
 </section>
@@ -556,47 +583,87 @@ button:disabled { opacity: 0.4; cursor: default; }
   <div class="subsections" id="sec-3-subs"><section class="sub-section" id="sec-3-1">
   <div class="section-heading">
     <button class="section-collapse" data-body="sec-3-1-body" onclick="toggleSection(this)">▼</button>
-    <h3><span class="section-num-badge">3.1</span> doc (4)</h3>
+    <h3><span class="section-num-badge">3.1</span> test (1)</h3>
   </div>
   <div class="section-body no-aside" id="sec-3-1-body">
-    <div class="section-main"><ul><li><a href="../../../changelog.d/docs-261226-0-s3-4-close-release.md"><code>changelog.d/docs-261226-0-s3-4-close-release.md</code></a> — A (+12/-0)</li><li><a href="../../roadmap.config.json"><code>docs/roadmap.config.json</code></a> — M (+1/-1)</li><li><a href="../../roadmap.md"><code>docs/roadmap.md</code></a> — M (+1/-1)</li><li><a href="../../../release-action.md"><code>release-action.md</code></a> — M (+5/-5)</li></ul></div>
+    <div class="section-main"><ul><li><a href="../../../changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md"><code>changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md</code></a> — R (+0/-0)</li></ul></div>
+  </div>
+</section>
+<section class="sub-section" id="sec-3-2">
+  <div class="section-heading">
+    <button class="section-collapse" data-body="sec-3-2-body" onclick="toggleSection(this)">▼</button>
+    <h3><span class="section-num-badge">3.2</span> doc (22)</h3>
+  </div>
+  <div class="section-body no-aside" id="sec-3-2-body">
+    <div class="section-main"><ul><li><a href="../../../CHANGELOG.md"><code>CHANGELOG.md</code></a> — M (+29/-0)</li><li><a href="../../../README.md"><code>README.md</code></a> — M (+11/-11)</li><li><a href="../../../changelog.d/archived/0.2.1/chore-261218-0-s2-8-release-0-2-0.md"><code>changelog.d/archived/0.2.1/chore-261218-0-s2-8-release-0-2-0.md</code></a> — R (+0/-0)</li><li><a href="../../../changelog.d/archived/0.2.1/chore-261218-0-s3-2-metron-seed.md"><code>changelog.d/archived/0.2.1/chore-261218-0-s3-2-metron-seed.md</code></a> — R (+0/-0)</li><li><a href="../../../changelog.d/archived/0.2.1/chore-261226-0-s3-4-release-0-2-1-prep.md"><code>changelog.d/archived/0.2.1/chore-261226-0-s3-4-release-0-2-1-prep.md</code></a> — A (+13/-0)</li><li><a href="../../../changelog.d/archived/0.2.1/docs-261218-0-s2-as-built.md"><code>changelog.d/archived/0.2.1/docs-261218-0-s2-as-built.md</code></a> — R (+0/-0)</li><li><a href="../../../changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md"><code>changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md</code></a> — R (+0/-0)</li><li><a href="../../../changelog.d/archived/0.2.1/fix-261225-0-s3-3-ring-size-unid-stall.md"><code>changelog.d/archived/0.2.1/fix-261225-0-s3-3-ring-size-unid-stall.md</code></a> — R (+0/-0)</li><li><a href="../../../changelog.d/chore-261226-0-s3-4-release-0-2-1.md"><code>changelog.d/chore-261226-0-s3-4-release-0-2-1.md</code></a> — A (+12/-0)</li><li><a href="../../../changelog.d/docs-261226-0-s3-4-close-release.md"><code>changelog.d/docs-261226-0-s3-4-close-release.md</code></a> — A (+12/-0)</li><li><a href="../../TOPOLOGY.md"><code>docs/TOPOLOGY.md</code></a> — M (+1/-1)</li><li><a href="../../_index.md"><code>docs/_index.md</code></a> — M (+2/-2)</li><li><a href="../../reports/2026-12-25-s3-3-hot-path-audit-delta.md"><code>docs/reports/2026-12-25-s3-3-hot-path-audit-delta.md</code></a> — M (+1/-1)</li><li><a href="../../reports/2026-12-26-s3-4-hot-path-audit-delta.md"><code>docs/reports/2026-12-26-s3-4-hot-path-audit-delta.md</code></a> — A (+53/-0)</li><li><a href="../../reports/2026-12-26-s3-4-resource-cost-map-delta.json"><code>docs/reports/2026-12-26-s3-4-resource-cost-map-delta.json</code></a> — A (+165/-0)</li><li><a href="../../reports/2026-12-26-s3-4-resource-cost-map-delta.md"><code>docs/reports/2026-12-26-s3-4-resource-cost-map-delta.md</code></a> — A (+79/-0)</li><li><a href="../../roadmap.config.json"><code>docs/roadmap.config.json</code></a> — M (+4/-2)</li><li><a href="../../roadmap.data.json"><code>docs/roadmap.data.json</code></a> — M (+182/-50)</li><li><a href="../../roadmap.md"><code>docs/roadmap.md</code></a> — M (+10/-6)</li><li><a href="2026-12-26-s3-4-close-release.html"><code>docs/superpowers/reports/2026-12-26-s3-4-close-release.html</code></a> — A (+658/-0)</li><li><a href="2026-12-26-s3-4-close-release.md"><code>docs/superpowers/reports/2026-12-26-s3-4-close-release.md</code></a> — A (+54/-0)</li><li><a href="../../../release-action.md"><code>release-action.md</code></a> — M (+203/-35)</li></ul></div>
+  </div>
+</section>
+<section class="sub-section" id="sec-3-3">
+  <div class="section-heading">
+    <button class="section-collapse" data-body="sec-3-3-body" onclick="toggleSection(this)">▼</button>
+    <h3><span class="section-num-badge">3.3</span> config (1)</h3>
+  </div>
+  <div class="section-body no-aside" id="sec-3-3-body">
+    <div class="section-main"><ul><li><a href="../../../Directory.Build.props"><code>Directory.Build.props</code></a> — M (+1/-1)</li></ul></div>
   </div>
 </section></div>
 </section>
 <section class="top-section" id="sec-4">
   <div class="section-heading">
     <button class="section-collapse" data-body="sec-4-body" onclick="toggleSection(this)">▼</button>
-    <h2><span class="section-num-badge">4</span> Testes</h2>
+    <h2><span class="section-num-badge">4</span> Arquitetura impactada</h2>
   </div>
   <div class="section-body no-aside" id="sec-4-body">
-    <div class="section-main"><p>_Sem testes adicionados ou modificados no range._</p></div>
+    <div class="section-main"><p><strong><code>docs/TOPOLOGY.md</code> diff:</strong></p>
+<pre><code>diff --git a/docs/TOPOLOGY.md b/docs/TOPOLOGY.md
+index 44ff712..e824ae1 100644
+--- a/docs/TOPOLOGY.md
++++ b/docs/TOPOLOGY.md
+@@ -17,7 +17,7 @@ Prim is the hot base of the Libs framework. It depends on the BCL only. Metrics
+ 
+ `tests/Prim.Tests` (xUnit, FluentAssertions) and `benchmarks/Prim.Benchmarks` (BenchmarkDotNet entry point) are cold and not listed as assemblies.
+ 
+-Package metadata: `Prim` version 0.2.0, `PackageLicenseExpression` MIT, targets `net9.0;net10.0`. No package dependency edge changed in 0.1.0 or 0.2.0. Since 0.2.0 `Prim` also references the in-box `System.Text.Json` (`Unid`, `UnidJsonConverter`) and `System.Security.Cryptography` (`Unid.FromGuidHash`), plus `System.Memory` and, on `net9.0`, `System.Runtime.Intrinsics` (`SeqLock`), all from the shared framework; none is a package dependency.
++Package metadata: `Prim` version 0.2.1, `PackageLicenseExpression` MIT, targets `net9.0;net10.0`. No package dependency edge changed in 0.1.0, 0.2.0 or 0.2.1. Since 0.2.0 `Prim` also references the in-box `System.Text.Json` (`Unid`, `UnidJsonConverter`) and `System.Security.Cryptography` (`Unid.FromGuidHash`), plus `System.Memory` and, on `net9.0`, `System.Runtime.Intrinsics` (`SeqLock`), all from the shared framework; none is a package dependency.
+ 
+ ## Dependency Direction Graph</code></pre></div>
   </div>
   
 </section>
 <section class="top-section" id="sec-5">
   <div class="section-heading">
-    <button class="section-collapse" data-body="sec-5-body" data-sub="sec-5-subs" data-tree="sec-5" onclick="toggleSection(this)">▼</button>
-    <h2><span class="section-num-badge">5</span> Commits ↔ changelog</h2>
+    <button class="section-collapse" data-body="sec-5-body" onclick="toggleSection(this)">▼</button>
+    <h2><span class="section-num-badge">5</span> Testes</h2>
   </div>
   <div class="section-body no-aside" id="sec-5-body">
-    <div class="section-main"><ul><li><strong>docs/261226-0-s3-4-close-release — 2026-12-26:</strong> Leaf S3.4 is closed; <code>release-action.md</code> names the master commit that S4.1 tags and publishes.</li><li><a href="https://github.com/brunomaida/prim/commit/3d6c0ea5a77e366536140482cb118ca9aca1d589"><code>3d6c0ea</code></a> docs(S3.4): name the 0.2.1 commit to publish</li></ul></div>
+    <div class="section-main"><p>_Sem testes adicionados ou modificados no range._</p></div>
   </div>
-  <div class="subsections" id="sec-5-subs"><section class="sub-section" id="sec-5-1">
-  <div class="section-heading">
-    <button class="section-collapse" data-body="sec-5-1-body" onclick="toggleSection(this)">▼</button>
-    <h3><span class="section-num-badge">5.1</span> Todos os commits</h3>
-  </div>
-  <div class="section-body no-aside" id="sec-5-1-body">
-    <div class="section-main"><ul><li><a href="https://github.com/brunomaida/prim/commit/3d6c0ea5a77e366536140482cb118ca9aca1d589"><code>3d6c0ea</code></a> docs(S3.4): name the 0.2.1 commit to publish</li></ul></div>
-  </div>
-</section></div>
+  
 </section>
 <section class="top-section" id="sec-6">
   <div class="section-heading">
-    <button class="section-collapse" data-body="sec-6-body" onclick="toggleSection(this)">▼</button>
-    <h2><span class="section-num-badge">6</span> Custo (tokens + tempo)</h2>
+    <button class="section-collapse" data-body="sec-6-body" data-sub="sec-6-subs" data-tree="sec-6" onclick="toggleSection(this)">▼</button>
+    <h2><span class="section-num-badge">6</span> Commits ↔ changelog</h2>
   </div>
   <div class="section-body no-aside" id="sec-6-body">
+    <div class="section-main"><ul><li><strong>docs/261226-0-s3-4-close-release — 2026-12-26:</strong> Leaf S3.4 is closed; <code>release-action.md</code> names the master commit that S4.1 tags and publishes. New leaf S3.6: ADR D6 and the close of phase S3.</li><li><a href="https://github.com/brunomaida/prim/commit/e411c330c2ee1123db370345fb2d08395210ac77"><code>e411c33</code></a> docs(S3.4): open leaf S3.4</li><li><a href="https://github.com/brunomaida/prim/commit/331fb6d9e429a6d2100059509c67610393e1888c"><code>331fb6d</code></a> chore: prepare release v0.2.1 (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/ae9515264285ee389b2a9b2ea42cb1ff8d3245bf"><code>ae95152</code></a> chore(release): consolidate 0.2.1 fragments and refresh the hot-path reports (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/f7d593a5bf4d4910cfad8b19e0069e160e612dd6"><code>f7d593a</code></a> docs(release): record the 0.2.1 gates (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/85323fbecd852c895e2d964e3aad6fdc5a9a6d4c"><code>85323fb</code></a> docs(release): fix the 0.2.1 review findings (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/45381cc032f308fbcee6135264a92373a55095b3"><code>45381cc</code></a> docs(S3.4): move the owner-machine steps to roadmap phase S4</li><li><a href="https://github.com/brunomaida/prim/commit/5c9adc1dd6c708ebb7fdef4767f6474955703edb"><code>5c9adc1</code></a> docs(release): record the owner&#x27;s 0.2.1 answers (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/9bc4927dd563d7c5b0d6759c56b13505f968b20d"><code>9bc4927</code></a> Merge branch &#x27;chore/261226-0-s3-4-release-0-2-1&#x27; into develop</li><li><a href="https://github.com/brunomaida/prim/commit/4a0240d79ef4877084954a7ba1d3ba0920d9fe5a"><code>4a0240d</code></a> chore: release v0.2.1</li><li><a href="https://github.com/brunomaida/prim/commit/e48cb18619e49d568d6cf1706788bb9f617907f7"><code>e48cb18</code></a> Merge branch &#x27;master&#x27; into develop</li><li><a href="https://github.com/brunomaida/prim/commit/3d6c0ea5a77e366536140482cb118ca9aca1d589"><code>3d6c0ea</code></a> docs(S3.4): name the 0.2.1 commit to publish</li><li><a href="https://github.com/brunomaida/prim/commit/8bbfb46be150553f83095b9c12a43b20639ef015"><code>8bbfb46</code></a> docs(S3.4): close leaf S3.4</li><li><a href="https://github.com/brunomaida/prim/commit/bbe2a781ba378c7c1eaa6dcda125126034e350ec"><code>bbe2a78</code></a> docs(S3.4): defer the close of phase S3 to S4.1</li><li><a href="https://github.com/brunomaida/prim/commit/c34b617e402f2683dde795a4c20e767cd87416f4"><code>c34b617</code></a> docs(S3.4): open leaf S3.6 for ADR D6 and the S3 close</li></ul></div>
+  </div>
+  <div class="subsections" id="sec-6-subs"><section class="sub-section" id="sec-6-1">
+  <div class="section-heading">
+    <button class="section-collapse" data-body="sec-6-1-body" onclick="toggleSection(this)">▼</button>
+    <h3><span class="section-num-badge">6.1</span> Todos os commits</h3>
+  </div>
+  <div class="section-body no-aside" id="sec-6-1-body">
+    <div class="section-main"><ul><li><a href="https://github.com/brunomaida/prim/commit/e411c330c2ee1123db370345fb2d08395210ac77"><code>e411c33</code></a> docs(S3.4): open leaf S3.4</li><li><a href="https://github.com/brunomaida/prim/commit/331fb6d9e429a6d2100059509c67610393e1888c"><code>331fb6d</code></a> chore: prepare release v0.2.1 (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/a7b4430e630863b0f3ae6571c284a2848c6de831"><code>a7b4430</code></a> docs(topology): record 0.2.1 package metadata (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/ae9515264285ee389b2a9b2ea42cb1ff8d3245bf"><code>ae95152</code></a> chore(release): consolidate 0.2.1 fragments and refresh the hot-path reports (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/f7d593a5bf4d4910cfad8b19e0069e160e612dd6"><code>f7d593a</code></a> docs(release): record the 0.2.1 gates (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/85323fbecd852c895e2d964e3aad6fdc5a9a6d4c"><code>85323fb</code></a> docs(release): fix the 0.2.1 review findings (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/45381cc032f308fbcee6135264a92373a55095b3"><code>45381cc</code></a> docs(S3.4): move the owner-machine steps to roadmap phase S4</li><li><a href="https://github.com/brunomaida/prim/commit/bbd31d5650a34f88914b420014288a7ef37fd15c"><code>bbd31d5</code></a> docs(S3.4): harden the S4.1 publish commands</li><li><a href="https://github.com/brunomaida/prim/commit/5c9adc1dd6c708ebb7fdef4767f6474955703edb"><code>5c9adc1</code></a> docs(release): record the owner&#x27;s 0.2.1 answers (S3.4)</li><li><a href="https://github.com/brunomaida/prim/commit/9bc4927dd563d7c5b0d6759c56b13505f968b20d"><code>9bc4927</code></a> Merge branch &#x27;chore/261226-0-s3-4-release-0-2-1&#x27; into develop</li><li><a href="https://github.com/brunomaida/prim/commit/4a0240d79ef4877084954a7ba1d3ba0920d9fe5a"><code>4a0240d</code></a> chore: release v0.2.1</li><li><a href="https://github.com/brunomaida/prim/commit/e48cb18619e49d568d6cf1706788bb9f617907f7"><code>e48cb18</code></a> Merge branch &#x27;master&#x27; into develop</li><li><a href="https://github.com/brunomaida/prim/commit/3d6c0ea5a77e366536140482cb118ca9aca1d589"><code>3d6c0ea</code></a> docs(S3.4): name the 0.2.1 commit to publish</li><li><a href="https://github.com/brunomaida/prim/commit/8bbfb46be150553f83095b9c12a43b20639ef015"><code>8bbfb46</code></a> docs(S3.4): close leaf S3.4</li><li><a href="https://github.com/brunomaida/prim/commit/4b57c7a57db55910f72c601d9db43a4be232534e"><code>4b57c7a</code></a> chore: regenerate docs index and roadmap data</li><li><a href="https://github.com/brunomaida/prim/commit/bbe2a781ba378c7c1eaa6dcda125126034e350ec"><code>bbe2a78</code></a> docs(S3.4): defer the close of phase S3 to S4.1</li><li><a href="https://github.com/brunomaida/prim/commit/81182fd4bfc7f783857cf7c2a12b3a331440d898"><code>81182fd</code></a> chore: regenerate docs index and roadmap data</li><li><a href="https://github.com/brunomaida/prim/commit/c34b617e402f2683dde795a4c20e767cd87416f4"><code>c34b617</code></a> docs(S3.4): open leaf S3.6 for ADR D6 and the S3 close</li></ul></div>
+  </div>
+</section></div>
+</section>
+<section class="top-section" id="sec-7">
+  <div class="section-heading">
+    <button class="section-collapse" data-body="sec-7-body" onclick="toggleSection(this)">▼</button>
+    <h2><span class="section-num-badge">7</span> Custo (tokens + tempo)</h2>
+  </div>
+  <div class="section-body no-aside" id="sec-7-body">
     <div class="section-main"><p>_Sem sessões Claude detectadas no range._</p></div>
   </div>
   
