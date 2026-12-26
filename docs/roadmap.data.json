@@ -6,10 +6,11 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2026-12-28",
+    "end": "2026-12-29",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
+      "analysis",
       "bdn",
       "bug",
       "hot-path",
@@ -18,7 +19,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 46,
+    "progress": 31,
     "docs": [],
     "children": [
       {
@@ -171,7 +172,7 @@
           {
             "id": "S3.4",
             "type": "spec",
-            "name": "Prim 0.2.1 release and local feed publish",
+            "name": "Prim 0.2.1 release",
             "start": "2026-12-26",
             "end": "2026-12-28",
             "status": "wip",
@@ -209,7 +210,7 @@
                 "title": "chore/261226-0-s3-4-release-0-2-1 — 2026-12-26"
               }
             ],
-            "reason": "the 0.2.1 fixes are on develop, not on the feed; README.md is edited only at release, and its Ids line and PT-BR Unid bullet still say 4,194,304 calls (now 4,000,000), and \"references no framework assembly\" omits the in-box references; its two consumer lists omit ServiceControl.Kit",
+            "reason": "the 0.2.1 fixes are on develop, not on master; README.md is edited only at release, and its Ids line and PT-BR Unid bullet still say 4,194,304 calls (now 4,000,000), and \"references no framework assembly\" omits the in-box references; its two consumer lists omit ServiceControl.Kit; the tag and the feed publish moved to S4.1",
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
@@ -254,11 +255,80 @@
         ]
       },
       {
+        "id": "S4",
+        "type": "phase",
+        "name": "Prim 0.2.1 steps on the owner's machine",
+        "start": "2026-12-26",
+        "end": "2026-12-29",
+        "status": "todo",
+        "statusLabel": "Registered",
+        "tags": [
+          "analysis",
+          "hot-path",
+          "review",
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [],
+        "children": [
+          {
+            "id": "S4.1",
+            "type": "spec",
+            "name": "Prim 0.2.1 tag, GitHub Release and local feed publish",
+            "start": "2026-12-27",
+            "end": "2026-12-29",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [],
+            "reason": "split from S3.4 on 2026-12-26: needs the owner's machine; commands in `release-action.md`, Commands for S4.1; also deletes the merged branch `fix/261225-0-s3-3-ring-size-unid-stall` on origin",
+            "is_branch": false,
+            "start_synthetic": true,
+            "end_synthetic": true,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S4.2",
+            "type": "spec",
+            "name": "Ring parity of the 0.2.1 SpscRing on a quiet host",
+            "start": "2026-12-26",
+            "end": "2026-12-28",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "analysis",
+              "hot-path",
+              "review",
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-26-s3-4-hot-path-audit-delta.md)",
+                "type": "spec",
+                "path": "/[](reports/2026-12-26-s3-4-hot-path-audit-delta.md)",
+                "title": "2026-12-26-s3-4-hot-path-audit-delta.md)"
+              }
+            ],
+            "reason": "the only timing gate of the ring suites last ran on the 560 B object of 0.2.0; run `SpscRingBench` on `net9.0`, then update the README performance lines at the next release",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          }
+        ]
+      },
+      {
         "id": "PRJ",
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2026-12-28",
+        "end": "2026-12-29",
         "statusLabel": "Reference",
         "tags": [
           "bdn",

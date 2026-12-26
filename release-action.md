@@ -15,7 +15,7 @@
 | 2a | Correct branch | PASS (deviation) | Work on `chore/261226-0-s3-4-release-0-2-1` cut from develop @ f68133a; develop is never edited directly. |
 | 2b | Working tree clean | PASS | Clean at start; every release-prep edit is committed. |
 | 2c | Synced with remote | PASS | The branch base equals origin/develop (f68133a) after fetch. The branch itself is local only. |
-| 2d | No pending branches | PASS | `origin/fix/261225-0-s3-3-ring-size-unid-stall` is fully merged (0 commits ahead of develop); only its deletion is open. |
+| 2d | No pending branches | PASS | `origin/fix/261225-0-s3-3-ring-size-unid-stall` is fully merged (0 commits ahead of develop); only its deletion is open (leaf S4.1). |
 | 2e | Commit log reviewed | PASS | 76 commits master..HEAD before the commit of this file. |
 | 2f | CI green on develop | PASS | https://github.com/brunomaida/Prim/actions/runs/51924450297 = success on f68133a. The release commits have no CI run yet. |
 | 3a | Build succeeds (zero warnings) | PASS | `dotnet build Prim.sln -c Release --no-incremental -warnaserror`: 0 warnings, 0 errors (SDK 10.0.116). |
@@ -61,7 +61,7 @@ The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hol
 
 - Gate 4a: owner confirmation.
 - Version 0.2.1: owner confirmation.
-- Ring parity against Relay, the only timing gate of the ring suites, last ran on the 0.2.0 code (S2.6). The publish and consume code has the same instructions (S3.4 audit, row 2). The owner decides whether to run `SpscRingBench` on `net9.0` on a quiet host first, or to accept the carried result. Running it changes the packed README (Overview, Performance and the PT-BR summary say the ring rows were not measured again), so the decision comes before the merge into develop.
+- Ring parity against Relay, the only timing gate of the ring suites, last ran on the 0.2.0 code (S2.6). The publish and consume code has the same instructions (S3.4 audit, row 2). The owner decides whether to release with the carried result (leaf S4.2 measures it later) or to run `SpscRingBench` on `net9.0` on a quiet host first. Running it first changes the packed README (Overview, Performance and the PT-BR summary say the ring rows were not measured again), so the decision comes before the merge into develop.
 
 ## Commits in this Release
 
@@ -141,11 +141,59 @@ The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hol
 Gate 4a is NEEDS ACTION and blocks until the owner answers. 5e-bis is WARN, accepted (advisory). Every other gate is PASS or N/A.
 
 1. Owner answers the open points. Record the answers in row 4a and in the Version line and commit. Do not run step 5.0 of `/release-1-checklist` again for 0.2.1: it would write a second `[0.2.1]` section. Then the owner approves the merge into develop.
-2. `/release-2-merge-master`, then `/release-3-execute` (tag and GitHub Release, no external publish), each with the owner's explicit consent.
-3. The owner publishes to the local feed from tag `v0.2.1`.
+2. `/release-2-merge-master` with the owner's explicit consent. This closes leaf S3.4.
+3. Leaf S4.1, on the owner's machine: the commands below. Leaf S4.2: ring parity on a quiet host.
+
+## Commands for S4.1
+
+The commit to publish is the `chore: release v0.2.1` merge on master. Run in Git Bash, block by block; a feed version cannot be replaced.
+
+Tag. The first command must print one line, ending in `chore: release v0.2.1`:
+
+```bash
+git -C C:/Development/Libs/Prim fetch origin
+git -C C:/Development/Libs/Prim log -1 --format="%H %s" origin/master
+```
+
+```bash
+git -C C:/Development/Libs/Prim tag v0.2.1 origin/master
+git -C C:/Development/Libs/Prim push origin v0.2.1
+```
+
+GitHub Release, with the `[0.2.1]` section of `CHANGELOG.md` as notes:
+
+```bash
+cd C:/Development/Libs/Prim
+git show v0.2.1:CHANGELOG.md | awk '/^## \[0.2.1\]/{f=1;next} /^## \[/{f=0} f' > ../.scratch/prim-0-2-1-notes.md
+gh release create v0.2.1 --title v0.2.1 --notes-file ../.scratch/prim-0-2-1-notes.md --repo brunomaida/Prim
+```
+
+Local feed. Save as a file and run it with `bash`, so a failed line stops the rest:
+
+```bash
+set -eo pipefail
+VER=0.2.1; REPO=C:/Development/Libs/Prim; FEED=C:/Development/Libs/.nuget-local; SCR=C:/Development/Libs/.scratch/prim-0-2-1
+test -d "$FEED/prim/0.2.0"
+if [ -e "$FEED/prim/$VER" ]; then echo "REFUSE: prim $VER already on the feed"; exit 1; fi
+git -C "$REPO" fetch origin --tags
+git -C "$REPO" worktree add --detach "$SCR/tag" "v$VER"
+grep -q "<Version>$VER</Version>" "$SCR/tag/Directory.Build.props"
+dotnet pack "$SCR/tag/src/Prim/Prim.csproj" -c Release -p:ContinuousIntegrationBuild=true -o "$SCR/out"
+unzip -p "$SCR/out/Prim.$VER.nupkg" Prim.nuspec | grep "commit=\"$(git -C "$REPO" rev-parse "v$VER^{commit}")\""
+dotnet nuget push "$SCR/out/Prim.$VER.nupkg" -s "$FEED"
+test -f "$FEED/prim/$VER/prim.$VER.nupkg"
+cp "$SCR/out/Prim.$VER.snupkg" "$FEED/prim/$VER/prim.$VER.snupkg"
+ls "$FEED/prim/$VER"
+git -C "$REPO" worktree remove "$SCR/tag"
+```
+
+Merged branch left on origin:
+
+```bash
+git -C C:/Development/Libs/Prim push origin --delete fix/261225-0-s3-3-ring-size-unid-stall
+```
 
 ## Post-release
 
 - [ ] Verify the `release.yml` run on tag `v0.2.1`
-- [ ] Publish to the local feed
-- [ ] Record the publish evidence and close leaf S3.4
+- [ ] Record the publish evidence and close leaf S4.1
