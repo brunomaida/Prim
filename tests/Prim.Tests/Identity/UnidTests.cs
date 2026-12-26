@@ -117,7 +117,7 @@ public sealed class UnidTests
         Unid.NewId(slow);
 
         depths.Count.Should().BeGreaterThan(Restarts);
-        (depths[^1] - depths[1]).Should().BeLessThan(Restarts); // growth only: the JIT may drop a frame midway
+        (depths[^1] - depths[1]).Should().BeLessThan(Restarts / 2); // growth only: the JIT may drop a frame midway
     }
 
     [Fact(Timeout = 60_000), Trait("Category", "Stress")]
