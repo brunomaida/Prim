@@ -10,7 +10,7 @@ doc-scopes:
   docs/TOPOLOGY.md: *.sln, **/*.csproj, Directory.Build.props, Directory.Packages.props
 
 ## Purpose
-Hot base of the Libs framework: clock, CPU affinity, SPSC/MPSC rings, padding, native buffers, SeqLock, FixedString16/32, Unid, FixedPoint, wait strategy. BCL only. Spec: [framework design](../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.2. Roadmap: [docs/roadmap.md](docs/roadmap.md). Layers: [docs/TOPOLOGY.md](docs/TOPOLOGY.md).
+Hot base of the Libs framework: clock, CPU affinity, CpuTopology, SPSC/MPSC rings, padding, native buffers, SeqLock, FixedString16/32, Unid, FixedPoint, wait strategy. BCL only. Spec: [framework design](../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.2. Roadmap: [docs/roadmap.md](docs/roadmap.md). Layers: [docs/TOPOLOGY.md](docs/TOPOLOGY.md).
 
 ## Stack
 - `net9.0;net10.0` (D-TFM), C# `LangVersion 13`, `Nullable`, `Deterministic`, `AllowUnsafeBlocks`.
@@ -74,5 +74,5 @@ Commit gate, both TFMs: `dotnet test Prim.sln -c Release --filter "Category!=End
 ## Changelog and Artifacts
 - `changelog.d/<slug>.md` per branch, with a `### Perf` block or `Perf: none — <reason>`.
 - `docs/TOPOLOGY.md` on any assembly or dependency-edge change. ADRs in `docs/architecture-decisions.md`, definition only.
-- `docs/bench-methodology.md` holds the gate method; `bench-history.*` hold the S1.3 and S1.5 baselines and are written by `bench-history-cli` only.
+- `docs/bench-methodology.md` holds the gate method; `bench-history.*` hold the baselines of every suite and are written by `bench-history-cli` only.
 - README at release only, via `create-readme`.

@@ -9,7 +9,7 @@ created: 2026-12-15
 
 Gate method for these suites: `HfClockBench` (S1.3), the ring suites `SpscRingBench`, `MpscRingBench` plus the R7 disasm probes (S1.5), `SeqLockBench` and `FixedStringBench` (S2.2), and the clock [Endurance test](#clock-endurance) (S2.6, xUnit, not BenchmarkDotNet). Record only, no budget: `UnidBench` and `FixedPointBench` (S2.3), `MpscRingContendedBench` (S2.5), `SpinWaiterBench` (S2.6). Budgets and the drift gate are set in the [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.5 and mirrored in `CLAUDE.md`. Results: [bench history](reports/bench-history/bench-history.md).
 
-Since 2026-12-17 the ring suites `SpscRingBench` and `MpscRingBench` are not in the drift gate: their only gate is the in-run Prim/Relay ratio, checked by hand. Sub-2 ns rows moved more than 15 % between runs of identical hot code, frozen Relay rows included. The spec § 5.5 amendment is pending at Libs S1.5.
+Since 2026-12-17 the ring suites `SpscRingBench` and `MpscRingBench` are not in the drift gate: their only gate is the in-run Prim/Relay ratio, checked by hand. Sub-2 ns rows moved more than 15 % between runs of identical hot code, frozen Relay rows included. The spec § 5.5 records this exception.
 
 ## Setup
 | Parameter | Value |
