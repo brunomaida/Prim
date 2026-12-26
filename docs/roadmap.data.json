@@ -7,18 +7,294 @@
     "released": false,
     "start": "2026-12-15",
     "end": "2026-12-29",
-    "status": "todo",
-    "statusLabel": "Planned",
+    "status": "wip",
+    "statusLabel": "In Progress",
     "tags": [
       "analysis",
       "bdn",
+      "bug",
       "hot-path",
+      "perf",
       "review",
-      "scaffold"
+      "scaffold",
+      "tests"
     ],
-    "progress": 0,
+    "progress": 28,
     "docs": [],
     "children": [
+      {
+        "id": "S3",
+        "type": "phase",
+        "name": "Prim 0.3: hot-path ADRs and S2 follow-ups",
+        "start": "2026-12-18",
+        "end": "2026-12-28",
+        "status": "wip",
+        "statusLabel": "In Progress",
+        "tags": [
+          "bug",
+          "hot-path",
+          "perf",
+          "review",
+          "scaffold",
+          "tests"
+        ],
+        "progress": 83,
+        "docs": [],
+        "children": [
+          {
+            "id": "S3.1",
+            "type": "spec",
+            "name": "ADRs D3-D5 and S2 phase-review doc fixes",
+            "start": "2026-12-18",
+            "end": "2026-12-26",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "bug",
+              "review",
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-18-s2-8-release-0-2-0-design.md)",
+                "type": "spec",
+                "path": "/[](superpowers/specs/2026-12-18-s2-8-release-0-2-0-design.md)",
+                "title": "2026-12-18-s2-8-release-0-2-0-design.md)"
+              },
+              {
+                "name": "docs-261226-0-s3-1-adrs-doc-fixes.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md)",
+                "title": "docs-261226-0-s3-1-adrs-doc-fixes.md)"
+              },
+              {
+                "name": "2026-12-26-s3-1-adrs-doc-fixes.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-26-s3-1-adrs-doc-fixes.md",
+                "title": "Implementation Report — s3-1-adrs-doc-fixes"
+              }
+            ],
+            "reason": "items listed in the As-built section of the S2.8 design",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
+          },
+          {
+            "id": "S3.2",
+            "type": "spec",
+            "name": "Metron exclusions seed (wiring W6)",
+            "start": "2026-12-18",
+            "end": "2026-12-20",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-18-s1-8-foundation-gate-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-18-s1-8-foundation-gate-design.md)",
+                "title": "2026-12-18-s1-8-foundation-gate-design.md)"
+              },
+              {
+                "name": "chore-261218-0-s3-2-metron-seed.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.2.1/chore-261218-0-s3-2-metron-seed.md)",
+                "title": "chore-261218-0-s3-2-metron-seed.md)"
+              },
+              {
+                "name": "2026-12-18-s3-2-metron-seed.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-18-s3-2-metron-seed.md",
+                "title": "Implementation Report — s3-2-metron-seed"
+              }
+            ],
+            "reason": "wiring-audit fails Prim without metron.exclusions.json; Libs S1.8 gate",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
+          },
+          {
+            "id": "S3.3",
+            "type": "spec",
+            "name": "Prim 0.2.1 fixes: SpscRing object size and Unid stall duplicate",
+            "start": "2026-12-25",
+            "end": "2026-12-27",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "bug",
+              "hot-path",
+              "review",
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "2026-12-25-s1-8-foundation-gate.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/reports/2026-12-25-s1-8-foundation-gate.md)",
+                "title": "2026-12-25-s1-8-foundation-gate.md)"
+              },
+              {
+                "name": "fix-261225-0-s3-3-ring-size-unid-stall.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.2.1/fix-261225-0-s3-3-ring-size-unid-stall.md)",
+                "title": "fix-261225-0-s3-3-ring-size-unid-stall.md)"
+              },
+              {
+                "name": "2026-12-25-s3-3-hot-path-audit-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-25-s3-3-hot-path-audit-delta.md",
+                "title": "Hot-Path Audit — Prim S3.3 (ring size, Unid stall)"
+              },
+              {
+                "name": "2026-12-25-s3-3-ring-size-unid-stall.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-25-s3-3-ring-size-unid-stall.md",
+                "title": "Implementation Report — s3-3-ring-size-unid-stall"
+              }
+            ],
+            "reason": "Libs S1.8: spike FAIL (ring object 8 B larger than Relay's) and audit finding on UnidGenerator; owner OK 2026-12-25",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
+          },
+          {
+            "id": "S3.4",
+            "type": "spec",
+            "name": "Prim 0.2.1 release",
+            "start": "2026-12-26",
+            "end": "2026-12-28",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "hot-path",
+              "perf",
+              "review",
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "chore-261226-0-s3-4-release-0-2-1-prep.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.2.1/chore-261226-0-s3-4-release-0-2-1-prep.md)",
+                "title": "chore-261226-0-s3-4-release-0-2-1-prep.md)"
+              },
+              {
+                "name": "2026-12-26-s3-4-hot-path-audit-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-26-s3-4-hot-path-audit-delta.md",
+                "title": "Hot-Path Audit — Prim 0.2.1 (delta vs 0.2.0)"
+              },
+              {
+                "name": "2026-12-26-s3-4-resource-cost-map-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-26-s3-4-resource-cost-map-delta.md",
+                "title": "Resource Cost Map — Prim 0.2.1 (delta vs 0.2.0)"
+              },
+              {
+                "name": "2026-12-26-s3-4-close-release.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-26-s3-4-close-release.md",
+                "title": "Implementation Report — s3-4-close-release"
+              },
+              {
+                "name": "chore-261226-0-s3-4-release-0-2-1.md",
+                "type": "report",
+                "path": "/changelog.d/chore-261226-0-s3-4-release-0-2-1.md",
+                "title": "chore/261226-0-s3-4-release-0-2-1 — 2026-12-26"
+              },
+              {
+                "name": "docs-261226-0-s3-4-close-release.md",
+                "type": "report",
+                "path": "/changelog.d/docs-261226-0-s3-4-close-release.md",
+                "title": "docs/261226-0-s3-4-close-release — 2026-12-26"
+              }
+            ],
+            "reason": "the 0.2.1 fixes were on develop only; README.md is edited only at release, and its Ids line and PT-BR Unid bullet said 4,194,304 calls (now 4,000,000), \"references no framework assembly\" omitted the in-box references, and its two consumer lists omitted ServiceControl.Kit; the tag and the feed publish moved to S4.1",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
+          },
+          {
+            "id": "S3.5",
+            "type": "spec",
+            "name": "Unid stack-growth test bound and corrections to the S3.3 docs",
+            "start": "2026-12-26",
+            "end": "2026-12-28",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "bug",
+              "scaffold",
+              "tests"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "fix-261226-0-s3-5-unid-stack-test.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md)",
+                "title": "fix-261226-0-s3-5-unid-stack-test.md)"
+              },
+              {
+                "name": "2026-12-26-s3-5-unid-stack-test.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-26-s3-5-unid-stack-test.md",
+                "title": "Implementation Report — s3-5-unid-stack-test"
+              }
+            ],
+            "reason": "Architect review of the merged S3.3 delta",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.1",
+            "verBadge": "0.2.1"
+          },
+          {
+            "id": "S3.6",
+            "type": "spec",
+            "name": "ADR D6 for the Unid.NewId stall design, and close of phase S3",
+            "start": "2026-12-25",
+            "end": "2026-12-27",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "hot-path",
+              "review",
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-25-s3-3-hot-path-audit-delta.md)",
+                "type": "spec",
+                "path": "/[](reports/2026-12-25-s3-3-hot-path-audit-delta.md)",
+                "title": "2026-12-25-s3-3-hot-path-audit-delta.md)"
+              }
+            ],
+            "reason": "S3 phase review: the epoch re-read, the rejected first version (`40f102c`), the 4,000,000-call limit and the accepted +23 % `ManualClock` row have no ADR; also name the phase after 0.2.1 and add Relay.Pipes to the planned consumers (README at the next release); can start now, closes after S4.1 deletes the merged remote branch (gate B4)",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
+          }
+        ]
+      },
       {
         "id": "S4",
         "type": "phase",
@@ -49,7 +325,7 @@
             ],
             "progress": 0,
             "docs": [],
-            "reason": "split from S3.4 on 2026-12-26: needs the owner's machine; commands in `release-action.md`, Commands for S4.1; S4.2 runs before the feed push; also deletes the merged branch `fix/261225-0-s3-3-ring-size-unid-stall` on origin, which blocks the close of phase S3 (gate B4), then closes S3",
+            "reason": "split from S3.4 on 2026-12-26: needs the owner's machine; commands in `release-action.md`, Commands for S4.1; S4.2 runs before the feed push; also deletes the merged branch `fix/261225-0-s3-3-ring-size-unid-stall` on origin, which blocks the close of phase S3 (gate B4, leaf S3.6)",
             "is_branch": false,
             "start_synthetic": true,
             "end_synthetic": true,
@@ -109,273 +385,6 @@
           }
         ],
         "children": []
-      }
-    ]
-  },
-  {
-    "id": "REL:0.2.1",
-    "type": "release",
-    "name": "0.2.1 · 2026-12-26",
-    "version": "0.2.1",
-    "released": true,
-    "start": "2026-12-18",
-    "end": "2026-12-28",
-    "status": "done",
-    "statusLabel": "Released",
-    "tags": [
-      "bug",
-      "hot-path",
-      "perf",
-      "review",
-      "scaffold",
-      "tests"
-    ],
-    "progress": 100,
-    "docs": [],
-    "children": [
-      {
-        "id": "S3",
-        "type": "phase",
-        "name": "Prim 0.3: hot-path ADRs and S2 follow-ups",
-        "start": "2026-12-18",
-        "end": "2026-12-28",
-        "status": "done",
-        "statusLabel": "Completed",
-        "tags": [
-          "bug",
-          "hot-path",
-          "perf",
-          "review",
-          "scaffold",
-          "tests"
-        ],
-        "progress": 100,
-        "docs": [],
-        "children": [
-          {
-            "id": "S3.1",
-            "type": "spec",
-            "name": "ADRs D3-D5 and S2 phase-review doc fixes",
-            "start": "2026-12-18",
-            "end": "2026-12-26",
-            "status": "done",
-            "statusLabel": "Completed",
-            "tags": [
-              "bug",
-              "review",
-              "scaffold"
-            ],
-            "progress": 100,
-            "docs": [
-              {
-                "name": "2026-12-18-s2-8-release-0-2-0-design.md)",
-                "type": "spec",
-                "path": "/[](superpowers/specs/2026-12-18-s2-8-release-0-2-0-design.md)",
-                "title": "2026-12-18-s2-8-release-0-2-0-design.md)"
-              },
-              {
-                "name": "docs-261226-0-s3-1-adrs-doc-fixes.md)",
-                "type": "report",
-                "path": "/[](../changelog.d/archived/0.2.1/docs-261226-0-s3-1-adrs-doc-fixes.md)",
-                "title": "docs-261226-0-s3-1-adrs-doc-fixes.md)"
-              },
-              {
-                "name": "2026-12-26-s3-1-adrs-doc-fixes.md",
-                "type": "report",
-                "path": "/docs/superpowers/reports/2026-12-26-s3-1-adrs-doc-fixes.md",
-                "title": "Implementation Report — s3-1-adrs-doc-fixes"
-              }
-            ],
-            "reason": "items listed in the As-built section of the S2.8 design",
-            "is_branch": false,
-            "start_synthetic": false,
-            "end_synthetic": false,
-            "version": "0.2.1",
-            "verBadge": null
-          },
-          {
-            "id": "S3.2",
-            "type": "spec",
-            "name": "Metron exclusions seed (wiring W6)",
-            "start": "2026-12-18",
-            "end": "2026-12-20",
-            "status": "done",
-            "statusLabel": "Completed",
-            "tags": [
-              "scaffold"
-            ],
-            "progress": 100,
-            "docs": [
-              {
-                "name": "2026-12-18-s1-8-foundation-gate-design.md)",
-                "type": "spec",
-                "path": "/[](../../docs/superpowers/specs/2026-12-18-s1-8-foundation-gate-design.md)",
-                "title": "2026-12-18-s1-8-foundation-gate-design.md)"
-              },
-              {
-                "name": "chore-261218-0-s3-2-metron-seed.md)",
-                "type": "report",
-                "path": "/[](../changelog.d/archived/0.2.1/chore-261218-0-s3-2-metron-seed.md)",
-                "title": "chore-261218-0-s3-2-metron-seed.md)"
-              },
-              {
-                "name": "2026-12-18-s3-2-metron-seed.md",
-                "type": "report",
-                "path": "/docs/superpowers/reports/2026-12-18-s3-2-metron-seed.md",
-                "title": "Implementation Report — s3-2-metron-seed"
-              }
-            ],
-            "reason": "wiring-audit fails Prim without metron.exclusions.json; Libs S1.8 gate",
-            "is_branch": false,
-            "start_synthetic": false,
-            "end_synthetic": false,
-            "version": "0.2.1",
-            "verBadge": null
-          },
-          {
-            "id": "S3.3",
-            "type": "spec",
-            "name": "Prim 0.2.1 fixes: SpscRing object size and Unid stall duplicate",
-            "start": "2026-12-25",
-            "end": "2026-12-27",
-            "status": "done",
-            "statusLabel": "Completed",
-            "tags": [
-              "bug",
-              "hot-path",
-              "review",
-              "scaffold"
-            ],
-            "progress": 100,
-            "docs": [
-              {
-                "name": "2026-12-25-s1-8-foundation-gate.md)",
-                "type": "spec",
-                "path": "/[](../../docs/superpowers/reports/2026-12-25-s1-8-foundation-gate.md)",
-                "title": "2026-12-25-s1-8-foundation-gate.md)"
-              },
-              {
-                "name": "fix-261225-0-s3-3-ring-size-unid-stall.md)",
-                "type": "report",
-                "path": "/[](../changelog.d/archived/0.2.1/fix-261225-0-s3-3-ring-size-unid-stall.md)",
-                "title": "fix-261225-0-s3-3-ring-size-unid-stall.md)"
-              },
-              {
-                "name": "2026-12-25-s3-3-hot-path-audit-delta.md",
-                "type": "report",
-                "path": "/docs/reports/2026-12-25-s3-3-hot-path-audit-delta.md",
-                "title": "Hot-Path Audit — Prim S3.3 (ring size, Unid stall)"
-              },
-              {
-                "name": "2026-12-25-s3-3-ring-size-unid-stall.md",
-                "type": "report",
-                "path": "/docs/superpowers/reports/2026-12-25-s3-3-ring-size-unid-stall.md",
-                "title": "Implementation Report — s3-3-ring-size-unid-stall"
-              }
-            ],
-            "reason": "Libs S1.8: spike FAIL (ring object 8 B larger than Relay's) and audit finding on UnidGenerator; owner OK 2026-12-25",
-            "is_branch": false,
-            "start_synthetic": false,
-            "end_synthetic": false,
-            "version": "0.2.1",
-            "verBadge": null
-          },
-          {
-            "id": "S3.4",
-            "type": "spec",
-            "name": "Prim 0.2.1 release",
-            "start": "2026-12-26",
-            "end": "2026-12-28",
-            "status": "done",
-            "statusLabel": "Completed",
-            "tags": [
-              "hot-path",
-              "perf",
-              "review",
-              "scaffold"
-            ],
-            "progress": 100,
-            "docs": [
-              {
-                "name": "chore-261226-0-s3-4-release-0-2-1-prep.md)",
-                "type": "report",
-                "path": "/[](../changelog.d/archived/0.2.1/chore-261226-0-s3-4-release-0-2-1-prep.md)",
-                "title": "chore-261226-0-s3-4-release-0-2-1-prep.md)"
-              },
-              {
-                "name": "2026-12-26-s3-4-hot-path-audit-delta.md",
-                "type": "report",
-                "path": "/docs/reports/2026-12-26-s3-4-hot-path-audit-delta.md",
-                "title": "Hot-Path Audit — Prim 0.2.1 (delta vs 0.2.0)"
-              },
-              {
-                "name": "2026-12-26-s3-4-resource-cost-map-delta.md",
-                "type": "report",
-                "path": "/docs/reports/2026-12-26-s3-4-resource-cost-map-delta.md",
-                "title": "Resource Cost Map — Prim 0.2.1 (delta vs 0.2.0)"
-              },
-              {
-                "name": "2026-12-26-s3-4-close-release.md",
-                "type": "report",
-                "path": "/docs/superpowers/reports/2026-12-26-s3-4-close-release.md",
-                "title": "Implementation Report — s3-4-close-release"
-              },
-              {
-                "name": "chore-261226-0-s3-4-release-0-2-1.md",
-                "type": "report",
-                "path": "/changelog.d/chore-261226-0-s3-4-release-0-2-1.md",
-                "title": "chore/261226-0-s3-4-release-0-2-1 — 2026-12-26"
-              },
-              {
-                "name": "docs-261226-0-s3-4-close-release.md",
-                "type": "report",
-                "path": "/changelog.d/docs-261226-0-s3-4-close-release.md",
-                "title": "docs/261226-0-s3-4-close-release — 2026-12-26"
-              }
-            ],
-            "reason": "the 0.2.1 fixes are on develop, not on master; README.md is edited only at release, and its Ids line and PT-BR Unid bullet still say 4,194,304 calls (now 4,000,000), and \"references no framework assembly\" omits the in-box references; its two consumer lists omit ServiceControl.Kit; the tag and the feed publish moved to S4.1",
-            "is_branch": false,
-            "start_synthetic": false,
-            "end_synthetic": false,
-            "version": "0.2.1",
-            "verBadge": null
-          },
-          {
-            "id": "S3.5",
-            "type": "spec",
-            "name": "Unid stack-growth test bound and corrections to the S3.3 docs",
-            "start": "2026-12-26",
-            "end": "2026-12-28",
-            "status": "done",
-            "statusLabel": "Completed",
-            "tags": [
-              "bug",
-              "scaffold",
-              "tests"
-            ],
-            "progress": 100,
-            "docs": [
-              {
-                "name": "fix-261226-0-s3-5-unid-stack-test.md)",
-                "type": "report",
-                "path": "/[](../changelog.d/archived/0.2.1/fix-261226-0-s3-5-unid-stack-test.md)",
-                "title": "fix-261226-0-s3-5-unid-stack-test.md)"
-              },
-              {
-                "name": "2026-12-26-s3-5-unid-stack-test.md",
-                "type": "report",
-                "path": "/docs/superpowers/reports/2026-12-26-s3-5-unid-stack-test.md",
-                "title": "Implementation Report — s3-5-unid-stack-test"
-              }
-            ],
-            "reason": "Architect review of the merged S3.3 delta",
-            "is_branch": false,
-            "start_synthetic": false,
-            "end_synthetic": false,
-            "version": "0.2.1",
-            "verBadge": null
-          }
-        ]
       }
     ]
   },
