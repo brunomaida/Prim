@@ -74,5 +74,5 @@ Commit gate, both TFMs: `dotnet test Prim.sln -c Release --filter "Category!=End
 ## Changelog and Artifacts
 - `changelog.d/<slug>.md` per branch, with a `### Perf` block or `Perf: none — <reason>`.
 - `docs/TOPOLOGY.md` on any assembly or dependency-edge change. ADRs in `docs/architecture-decisions.md`, definition only.
-- `docs/bench-methodology.md` holds the gate method; `bench-history.*` hold the S1.3 and S1.5 baselines and are written by `bench-history-cli` only.
+- `docs/bench-methodology.md` holds the gate method; `bench-history.*` hold the baselines of every suite and are written by `bench-history-cli` only.
 - README at release only, via `create-readme`.
