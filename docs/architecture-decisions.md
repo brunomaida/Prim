@@ -9,7 +9,7 @@ created: 2026-12-15
 
 Chronological log of decisions with lasting consequences on Prim's public API or hot-path shape. Layout: [topology](TOPOLOGY.md). Budgets: [bench methodology](bench-methodology.md).
 
-The [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.2 holds the original design background. The entries below take precedence where the two differ. Proof for D1: [batch publish disassembly report](reports/2026-12-15-s1-5-trypublishbatch-disasm.md). Proof for D3: [SeqLock reader disassembly report](reports/2026-12-16-s2-2-seqlock-reader-disasm.md). Measurements for D4: [payload zeroing A/B](reports/2026-12-17-s2-6-gate-evidence.md#payload-zeroing-ab).
+The [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.2 holds the original design background. The entries below take precedence where the two differ. Proof for D1: [batch publish disassembly report](reports/2026-12-15-s1-5-trypublishbatch-disasm.md). Proof for D3: [SeqLock reader disassembly report](reports/2026-12-16-s2-2-seqlock-reader-disasm.md). Measurements for D4: [payload zeroing A/B](reports/2026-12-17-s2-6-gate-evidence.md#payload-zeroing-ab). Measurements for D6: [S3.3 hot-path audit](reports/2026-12-25-s3-3-hot-path-audit-delta.md#measurement-data).
 
 ## Index
 
@@ -18,6 +18,7 @@ The [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1
 - D3 — SeqLock reader takes no full fence on x64
 - D4 — MpscRing zeroes consumed payloads
 - D5 — Unid.NewId is unique within one process only
+- D6 — Unid.NewId detects stalled call through shared epoch
 
 ## D1: SPSC batch publish has no full fence
 
@@ -38,3 +39,7 @@ The [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1
 ## D5: Unid.NewId is unique within one process only
 
 #2026-12-17 D5: W: 8 B hold 42-bit Unix ms and 22-bit counter, no bits left for process or host id; random 16-bit counter start is no cross-process guarantee D: `Unid.NewId` promises uniqueness inside one process only, and only while injected clock meets conditions in XML doc of `Unid.NewId` (`src/Prim/Identity/Unid.cs`) I: ids from two processes can collide, so merged data needs process key beside id; frozen clock repeats ids X: claiming cross-process uniqueness from random start R: consumer needs ids unique across processes
+
+## D6: Unid.NewId detects stalled call through shared epoch
+
+#2026-12-25 D6: W: 22-bit counter wraps, so call stalled between clock read and increment for one full wrap pairs old ms with reused counter value and repeats id D: `UnidGenerator.Next` reads shared epoch (`_counter >> 16`), then clock, then increments; counter in other epoch: discard value, raise epoch by CAS, start again in out-of-line loop I: order epoch, clock, counter is the guarantee; documented calls-per-ms limit (XML doc of `Unid.NewId`) sits below 4,194,304 to leave room for one epoch and discarded values; restarts have no bound; `_epoch` stays padded, written once per epoch; owner accepted +23 % p50 with `ManualClock` on `net10.0` (cloud VM); enforced by `tests/Prim.Tests/Identity/UnidTests.cs` X: reading `_counter` itself before clock, retry loop inside `Next` (`40f102c`, mean +18 % to +91 %) R: consumer needs more ids per ms than limit, or counter width changes

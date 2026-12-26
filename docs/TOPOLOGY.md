@@ -7,7 +7,7 @@ created: 2026-12-15
 
 # Prim — Topology
 
-Prim is the hot base of the Libs framework. It depends on the BCL only. Metrics references it; its planned consumers are Relay, KStream.Temporal, Journal, Reply, ServiceControl.Kit, Wave and Log2. Spec: [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.1 and § 5.2. Peers: [architecture decisions](architecture-decisions.md), [bench methodology](bench-methodology.md).
+Prim is the hot base of the Libs framework. It depends on the BCL only. Metrics references it; its planned consumers are Relay, Relay.Pipes, KStream.Temporal, Journal, Reply, ServiceControl.Kit, Wave and Log2. Spec: [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.1 and § 5.2. Peers: [architecture decisions](architecture-decisions.md), [bench methodology](bench-methodology.md).
 
 ## Assembly Roles
 
@@ -22,7 +22,7 @@ Package metadata: `Prim` version 0.2.1, `PackageLicenseExpression` MIT, targets 
 ## Dependency Direction Graph
 
 ```
-  consumers: Metrics; planned: Relay, KStream.Temporal, Journal, Reply, ServiceControl.Kit, Wave, Log2
+  consumers: Metrics; planned: Relay, Relay.Pipes, KStream.Temporal, Journal, Reply, ServiceControl.Kit, Wave, Log2
         │  PackageReference [x.y.z] from the local feed
         ▼
   ┌────────────────────────────┐
