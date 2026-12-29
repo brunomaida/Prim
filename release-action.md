@@ -60,8 +60,12 @@ The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hol
 ## Owner decisions, 2026-12-26
 
 - Version 0.2.1 and gate 4a: confirmed (rows above).
-- Ring parity against Relay, the only timing gate of the ring suites, last ran on the 0.2.0 code (S2.6). The publish and consume code has the same instructions (S3.4 audit, row 2). The release goes to master with the carried result; leaf S4.2 measures it on a quiet host before the feed push.
+- Ring parity against Relay, the only timing gate of the ring suites, last ran on the 0.2.0 code (S2.6). The publish and consume code has the same instructions (S3.4 audit, row 2). The release goes to master with the carried result; leaf S4.2 measures it on a quiet host before the feed push (changed on 2026-12-29, below).
 - The steps that need the owner's machine wait in roadmap phase S4.
+
+## Owner decision, 2026-12-29
+
+- Publish 0.2.1 to GitHub Packages now, before S4.2: the owner is away from the local machine. This is an exception to the ring parity gate for 0.2.1 only. S4.2 still runs before the merge of Relay S29; a ratio above 1.15 then needs a new Prim version, because 0.2.1 cannot be replaced.
 
 ## Commits in this Release
 
@@ -142,13 +146,14 @@ The `version-bump` rule proposes 0.3.0 (MINOR), because two folded fragments hol
 
 1. Done: merge into develop (`9bc4927`), approved by the owner on 2026-12-26. Do not run step 5.0 of `/release-1-checklist` again for 0.2.1: it would write a second `[0.2.1]` section.
 2. Done: `build.yml` green on `9bc4927` (https://github.com/brunomaida/Prim/actions/runs/51934653094), merge into master (`4a0240d`) and back-merge into develop, approved by the owner on 2026-12-26. This closes leaf S3.4.
-3. On the owner's machine: leaf S4.2 (ring parity on a quiet host) comes before the feed block of leaf S4.1, because a ratio above 1.15 blocks `pack` and a feed version cannot be replaced. Then the commands below.
+3. Done: tag `v0.2.1` and its GitHub Release (owner, 2026-12-29); `release.yml` green on the tag (run 52521891422).
+4. GitHub Packages publish (leaf S4.3), then on the owner's machine the local feed block (S4.1) and ring parity (S4.2), in any order. S4.2 comes before the merge of Relay S29.
 
 ## Commands for S4.1
 
 The commit to publish is `4a0240d79ef4877084954a7ba1d3ba0920d9fe5a` (`chore: release v0.2.1` on master). Run in Git Bash, block by block; a feed version cannot be replaced.
 
-Tag. The second command must print one line, ending in `chore: release v0.2.1`:
+Tag (done on 2026-12-29, do not run again). The second command must print one line, ending in `chore: release v0.2.1`:
 
 ```bash
 git -C C:/Development/Libs/Prim fetch origin
@@ -160,7 +165,7 @@ git -C C:/Development/Libs/Prim tag v0.2.1 4a0240d79ef4877084954a7ba1d3ba0920d9f
 git -C C:/Development/Libs/Prim push origin v0.2.1
 ```
 
-GitHub Release. `--verify-tag` stops the command when the tag is not on origin:
+GitHub Release (done on 2026-12-29, do not run again). `--verify-tag` stops the command when the tag is not on origin:
 
 ```bash
 cat > C:/Development/Libs/.scratch/prim-0-2-1-notes.md <<'EOF'
@@ -177,13 +182,15 @@ EOF
 gh release create v0.2.1 --verify-tag --title v0.2.1 --notes-file C:/Development/Libs/.scratch/prim-0-2-1-notes.md --repo brunomaida/Prim
 ```
 
-GitHub Packages (leaf S4.3, owner decision 2026-12-29). Needs the tag on origin. It runs before S4.2:
+GitHub Packages (leaf S4.3, owner decision 2026-12-29). Needs the tag on origin and `publish.yml` on `develop`. It runs before S4.2:
 
 ```bash
 gh workflow run publish.yml --repo brunomaida/Prim -f tag=v0.2.1 -f commit=4a0240d79ef4877084954a7ba1d3ba0920d9fe5a
 ```
 
-Local feed. It takes the package of that run, because a second pack can have another hash and break the consumers' lock files; the run keeps it for 90 days. Set `RUN` first. Save as a file and run it with `bash`, so a failed line stops the rest. The log is `publish-0.2.1.log` in the scratch folder:
+If the push landed but a later step failed, do not run it again: download the served file and compare it with the artifact of that run. If they differ, the local feed takes the served file.
+
+Local feed. It takes the package of that run, because a second pack can have another hash and break the consumers' lock files; the run keeps it for 90 days. Set `RUN` first; the script stops unless that run succeeded, because only then is the artifact proven equal to the served file. Save as a file and run it with `bash`, so a failed line stops the rest. The log is `publish-0.2.1.log` in the scratch folder:
 
 ```bash
 set -eo pipefail
@@ -193,6 +200,7 @@ test -d "$FEED/prim/0.2.0"
 if [ -e "$FEED/prim/$VER" ]; then echo "REFUSE: prim $VER already on the feed"; exit 1; fi
 git -C "$REPO" fetch origin --tags
 RUN=REPLACE_WITH_THE_ID_OF_THE_PUBLISH_RUN
+test "$(gh run view "$RUN" --repo brunomaida/Prim --json conclusion --jq .conclusion)" = success
 gh run download "$RUN" --repo brunomaida/Prim --name packages --dir "$SCR/out"
 (cd "$SCR/out" && sha512sum -c SHA512SUMS)
 unzip -p "$SCR/out/Prim.$VER.nupkg" Prim.nuspec > "$SCR/Prim.nuspec"
@@ -238,5 +246,5 @@ git -C C:/Development/Libs/Prim push origin --delete fix/261225-0-s3-3-ring-size
 
 ## Post-release
 
-- [ ] Verify the `release.yml` run on tag `v0.2.1`
+- [x] Verify the `release.yml` run on tag `v0.2.1` (run 52521891422)
 - [ ] Record the publish evidence and close leaf S4.1

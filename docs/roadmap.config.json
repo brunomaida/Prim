@@ -6,7 +6,7 @@
     { "id": "S1", "name": "Prim 0.1: clock, affinity, SPSC/MPSC rings, padding, native buffers", "members": ["S1.1", "S1.2", "S1.3", "S1.4", "S1.5", "S1.6", "S1.7"] },
     { "id": "S2", "name": "Prim 0.2: SeqLock, FixedString16/32, Unid, FixedPoint, CpuTopology", "members": ["S2.1", "S2.2", "S2.3", "S2.4", "S2.5", "S2.6", "S2.7", "S2.8"] },
     { "id": "S3", "name": "SpscRing size and Unid stall fixes (0.2.1), ADRs D3-D6", "members": ["S3.1", "S3.2", "S3.3", "S3.4", "S3.5", "S3.6"] },
-    { "id": "S4", "name": "Prim 0.2.1 steps on the owner's machine", "members": ["S4.1", "S4.2", "S4.3"] }
+    { "id": "S4", "name": "Prim 0.2.1 publication and owner-machine steps", "members": ["S4.1", "S4.2", "S4.3"] }
   ],
   "releases": {
     "0.1.0": { "ids": ["S0.1", "S1.1", "S1.2", "S1.3", "S1.4", "S1.5", "S1.6", "S1.7"] },

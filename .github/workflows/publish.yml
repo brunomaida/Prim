@@ -15,6 +15,9 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
     env:
       TAG: ${{ inputs.tag }}
       COMMIT: ${{ inputs.commit }}
@@ -28,6 +31,14 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$COMMIT"
           grep -qF "<Version>${TAG#v}</Version>" Directory.Build.props
+      - name: Refuse a version that is already published
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER="${TAG#v}"
+          CODE=$(curl -sSL -o /dev/null -w '%{http_code}' -u "brunomaida:$GH_TOKEN" "https://nuget.pkg.github.com/brunomaida/download/prim/$VER/prim.$VER.nupkg")
+          echo "HTTP $CODE"
+          test "$CODE" = 404
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
