@@ -1,5 +1,5 @@
 name: Build & Test
-# Non-gating until O1 (spec C2): the local commit gate is the merge gate. Prim is feed-free, so hosted restore works.
+# Non-gating (spec C2): the local commit gate is the merge gate. Prim is feed-free, so hosted restore works.
 on:
   push:
     branches: [develop, master]
