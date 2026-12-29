@@ -1,0 +1,64 @@
+name: Publish
+# Manual push of one tagged version to GitHub Packages (Libs O1). A version cannot be replaced: a second push fails with 409.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v0.2.1
+        required: true
+      commit:
+        description: Full SHA that the tag must point to
+        required: true
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+      COMMIT: ${{ inputs.commit }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check tag, commit and version
+        run: |
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          grep -qF "<Version>${TAG#v}</Version>" Directory.Build.props
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            9.x
+            10.x
+      - run: dotnet restore Prim.sln --locked-mode
+      - run: dotnet build Prim.sln -c Release --no-restore
+      - run: dotnet test Prim.sln -c Release --no-build --filter "Category!=Endurance&Category!=Stress&Category!=Perf"
+      - run: dotnet pack src/Prim/Prim.csproj -c Release --no-build -o ./artifacts
+      - name: Check package
+        run: |
+          VER="${TAG#v}"
+          test -f "artifacts/Prim.$VER.snupkg"
+          unzip -p "artifacts/Prim.$VER.nupkg" Prim.nuspec > Prim.nuspec
+          grep -F "commit=\"$COMMIT\"" Prim.nuspec
+          if grep -q '<dependency ' Prim.nuspec; then echo "REFUSE: package has dependencies"; exit 1; fi
+          (cd artifacts && sha512sum "Prim.$VER.nupkg" "Prim.$VER.snupkg" | tee SHA512SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Push
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: dotnet nuget push "artifacts/Prim.${TAG#v}.nupkg" --no-symbols --source "https://nuget.pkg.github.com/brunomaida/index.json" --api-key "$GH_TOKEN"
+      - name: Compare the served file with the artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER="${TAG#v}"
+          curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors -u "brunomaida:$GH_TOKEN" -o served.nupkg "https://nuget.pkg.github.com/brunomaida/download/prim/$VER/prim.$VER.nupkg"
+          cmp served.nupkg "artifacts/Prim.$VER.nupkg"

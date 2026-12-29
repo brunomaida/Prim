@@ -177,7 +177,13 @@ EOF
 gh release create v0.2.1 --verify-tag --title v0.2.1 --notes-file C:/Development/Libs/.scratch/prim-0-2-1-notes.md --repo brunomaida/Prim
 ```
 
-Local feed. Save as a file and run it with `bash`, so a failed line stops the rest. The log is `publish-0.2.1.log` in the scratch folder:
+GitHub Packages (leaf S4.3, owner decision 2026-12-29). Needs the tag on origin. It runs before S4.2:
+
+```bash
+gh workflow run publish.yml --repo brunomaida/Prim -f tag=v0.2.1 -f commit=4a0240d79ef4877084954a7ba1d3ba0920d9fe5a
+```
+
+Local feed. It takes the package of that run, because a second pack can have another hash and break the consumers' lock files; the run keeps it for 90 days. Set `RUN` first. Save as a file and run it with `bash`, so a failed line stops the rest. The log is `publish-0.2.1.log` in the scratch folder:
 
 ```bash
 set -eo pipefail
@@ -186,9 +192,9 @@ mkdir -p "$SCR"; exec > >(tee -a "$SCR/publish-$VER.log") 2>&1
 test -d "$FEED/prim/0.2.0"
 if [ -e "$FEED/prim/$VER" ]; then echo "REFUSE: prim $VER already on the feed"; exit 1; fi
 git -C "$REPO" fetch origin --tags
-git -C "$REPO" worktree add --detach "$SCR/tag" "v$VER"
-grep -q "<Version>$VER</Version>" "$SCR/tag/Directory.Build.props"
-dotnet pack "$SCR/tag/src/Prim/Prim.csproj" -c Release -p:ContinuousIntegrationBuild=true -o "$SCR/out"
+RUN=REPLACE_WITH_THE_ID_OF_THE_PUBLISH_RUN
+gh run download "$RUN" --repo brunomaida/Prim --name packages --dir "$SCR/out"
+(cd "$SCR/out" && sha512sum -c SHA512SUMS)
 unzip -p "$SCR/out/Prim.$VER.nupkg" Prim.nuspec > "$SCR/Prim.nuspec"
 grep "commit=\"$(git -C "$REPO" rev-parse "v$VER^{commit}")\"" "$SCR/Prim.nuspec"
 if grep -q '<dependency ' "$SCR/Prim.nuspec"; then echo "REFUSE: package has dependencies"; exit 1; fi
@@ -222,7 +228,6 @@ EOF
 dotnet restore "$SCR/pc/pc.csproj" --packages "$SCR/pkgs"
 dotnet build "$SCR/pc/pc.csproj" -c Release --no-restore
 grep '"source"' "$SCR/pkgs/prim/$VER/.nupkg.metadata"
-git -C "$REPO" worktree remove "$SCR/tag"
 ```
 
 Merged branch left on origin:
