@@ -6,7 +6,7 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2026-12-29",
+    "end": "2026-12-30",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
@@ -19,7 +19,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 33,
+    "progress": 40,
     "docs": [],
     "children": [
       {
@@ -312,16 +312,16 @@
         "type": "phase",
         "name": "Prim 0.2.1 steps on the owner's machine",
         "start": "2026-12-26",
-        "end": "2026-12-29",
-        "status": "todo",
-        "statusLabel": "Registered",
+        "end": "2026-12-30",
+        "status": "wip",
+        "statusLabel": "In Progress",
         "tags": [
           "analysis",
           "hot-path",
           "review",
           "scaffold"
         ],
-        "progress": 0,
+        "progress": 20,
         "docs": [],
         "children": [
           {
@@ -373,6 +373,26 @@
             "end_synthetic": false,
             "version": "Unreleased",
             "verBadge": null
+          },
+          {
+            "id": "S4.3",
+            "type": "spec",
+            "name": "GitHub Packages publish workflow",
+            "start": "2026-12-28",
+            "end": "2026-12-30",
+            "status": "wip",
+            "statusLabel": "In Progress",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 60,
+            "docs": [],
+            "reason": "owner decision 2026-12-29 (Libs O1): the owner is away from the local machine, so 0.2.1 goes to GitHub Packages first, before S4.2; the local feed later takes the same file",
+            "is_branch": false,
+            "start_synthetic": true,
+            "end_synthetic": true,
+            "version": "Unreleased",
+            "verBadge": null
           }
         ]
       },
@@ -381,7 +401,7 @@
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2026-12-29",
+        "end": "2026-12-30",
         "statusLabel": "Reference",
         "tags": [
           "bdn",
