@@ -18,7 +18,7 @@
       "review",
       "scaffold"
     ],
-    "progress": 22,
+    "progress": 26,
     "docs": [],
     "children": [
       {
@@ -37,7 +37,7 @@
           "review",
           "scaffold"
         ],
-        "progress": 44,
+        "progress": 52,
         "docs": [],
         "children": [
           {
@@ -96,18 +96,18 @@
             "name": "GitHub Packages publish workflow",
             "start": "2026-12-29",
             "end": "2026-12-31",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "scaffold"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
-                "name": "chore-261229-0-s4-3-github-packages-publish.md",
+                "name": "chore-261229-0-s4-3-github-packages-publish.md)",
                 "type": "report",
-                "path": "/changelog.d/archived/0.2.2/chore-261229-0-s4-3-github-packages-publish.md",
-                "title": "chore/261229-0-s4-3-github-packages-publish — 2026-12-29"
+                "path": "/[](../changelog.d/archived/0.2.2/chore-261229-0-s4-3-github-packages-publish.md)",
+                "title": "chore-261229-0-s4-3-github-packages-publish.md)"
               }
             ],
             "reason": "owner decision 2026-12-29 (Libs O1): the owner is away from the local machine, so 0.2.1 goes to GitHub Packages first, before S4.2; the local feed later takes the same file",
@@ -522,7 +522,7 @@
                 "title": "Implementation Report — s3-6-unid-stall-adr"
               }
             ],
-            "reason": "S3 phase review: the epoch re-read, the rejected first version (`40f102c`), the 4,000,000-call limit and the accepted +23 % `ManualClock` row had no ADR; the phase was named Prim 0.3 but shipped as 0.2.1; TOPOLOGY omitted the planned consumer Relay.Pipes (README.md still does, until the next release); closed with an exception to gate B4 that the owner accepted on 2026-12-26: the merged remote branch `fix/261225-0-s3-3-ring-size-unid-stall` still exists, S4.1 deletes it",
+            "reason": "S3 phase review: the epoch re-read, the rejected first version (`40f102c`), the 4,000,000-call limit and the accepted +23 % `ManualClock` row had no ADR; the phase was named Prim 0.3 but shipped as 0.2.1; TOPOLOGY omitted the planned consumer Relay.Pipes (README.md did until 0.2.2); closed with an exception to gate B4 that the owner accepted on 2026-12-26: the merged remote branch `fix/261225-0-s3-3-ring-size-unid-stall` still exists, S4.1 deletes it",
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
