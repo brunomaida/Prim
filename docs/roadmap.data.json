@@ -19,7 +19,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 43,
+    "progress": 47,
     "docs": [],
     "children": [
       {
@@ -317,19 +317,20 @@
         "statusLabel": "In Progress",
         "tags": [
           "analysis",
+          "bug",
           "hot-path",
           "review",
           "scaffold"
         ],
-        "progress": 30,
+        "progress": 40,
         "docs": [],
         "children": [
           {
             "id": "S4.1",
             "type": "spec",
             "name": "Prim 0.2.1 tag, GitHub Release and local feed publish",
-            "start": "2026-12-30",
-            "end": "2027-01-01",
+            "start": "2026-12-31",
+            "end": "2027-01-02",
             "status": "todo",
             "statusLabel": "Registered",
             "tags": [
@@ -347,7 +348,7 @@
           {
             "id": "S4.2",
             "type": "spec",
-            "name": "Ring parity of the 0.2.1 SpscRing on a quiet host",
+            "name": "Ring parity of the SpscRing on a quiet host",
             "start": "2026-12-26",
             "end": "2026-12-28",
             "status": "todo",
@@ -367,7 +368,7 @@
                 "title": "2026-12-26-s3-4-hot-path-audit-delta.md)"
               }
             ],
-            "reason": "the only timing gate of the ring suites last ran on the 560 B object of 0.2.0; run `SpscRingBench` on `net9.0`, then update the README performance lines at the next release",
+            "reason": "the only timing gate of the ring suites last ran on the 560 B object of 0.2.0; run `SpscRingBench` and `SpscSmallBatchBench` on `net9.0`, on the version that holds S4.4, then update the README performance lines at the next release",
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
@@ -405,19 +406,33 @@
             "id": "S4.4",
             "type": "spec",
             "name": "SpscRing small-batch copy cost",
-            "start": "2026-12-31",
-            "end": "2027-01-02",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "start": "2026-12-30",
+            "end": "2027-01-01",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
+              "bug",
               "scaffold"
             ],
-            "progress": 60,
-            "docs": [],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "fix-261230-0-s4-4-spsc-small-batch.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/fix-261230-0-s4-4-spsc-small-batch.md)",
+                "title": "fix-261230-0-s4-4-spsc-small-batch.md)"
+              },
+              {
+                "name": "2026-12-30-s4-4-spsc-small-batch.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-30-s4-4-spsc-small-batch.md",
+                "title": "Implementation Report — s4-4-spsc-small-batch"
+              }
+            ],
             "reason": "batches of 4 read about 1.4 times slower than Relay's ring in the Relay S29 A/B (cloud): the second span copy runs even when it is empty; owner OK 2026-12-30; blocks the Relay S29 merge",
             "is_branch": false,
-            "start_synthetic": true,
-            "end_synthetic": true,
+            "start_synthetic": false,
+            "end_synthetic": false,
             "version": "Unreleased",
             "verBadge": null
           }
