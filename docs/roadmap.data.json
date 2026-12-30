@@ -421,6 +421,12 @@
             "type": "report",
             "path": "/docs/reports/bench-history/bench-history.md",
             "title": "Benchmark History"
+          },
+          {
+            "name": "chore-261230-0-mit-license.md",
+            "type": "report",
+            "path": "/changelog.d/chore-261230-0-mit-license.md",
+            "title": "chore/261230-0-mit-license — 2026-12-30"
           }
         ],
         "children": []
