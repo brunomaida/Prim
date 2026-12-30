@@ -16,10 +16,234 @@
       "hot-path",
       "perf",
       "review",
+      "scaffold"
+    ],
+    "progress": 26,
+    "docs": [],
+    "children": [
+      {
+        "id": "S4",
+        "type": "phase",
+        "name": "Prim 0.2.1 publication and owner-machine steps",
+        "start": "2026-12-26",
+        "end": "2027-01-02",
+        "status": "wip",
+        "statusLabel": "In Progress",
+        "tags": [
+          "analysis",
+          "bug",
+          "hot-path",
+          "perf",
+          "review",
+          "scaffold"
+        ],
+        "progress": 52,
+        "docs": [],
+        "children": [
+          {
+            "id": "S4.1",
+            "type": "spec",
+            "name": "Prim 0.2.1 tag, GitHub Release and local feed publish",
+            "start": "2026-12-31",
+            "end": "2027-01-02",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [],
+            "reason": "split from S3.4 on 2026-12-26: tag and GitHub Release done by the owner on 2026-12-29; the feed needs the owner's machine; commands in `release-action.md`, Commands for S4.1; the local feed takes the package that S4.3 published, not a second pack (owner, 2026-12-29: S4.2 no longer runs before the publish, it runs before the Relay S29 merge); also deletes the merged branch `fix/261225-0-s3-3-ring-size-unid-stall` on origin (exception to gate B4 at the close of phase S3)",
+            "is_branch": false,
+            "start_synthetic": true,
+            "end_synthetic": true,
+            "version": "Unreleased",
+            "verBadge": null
+          },
+          {
+            "id": "S4.2",
+            "type": "spec",
+            "name": "Ring parity of the SpscRing on a quiet host",
+            "start": "2026-12-26",
+            "end": "2026-12-28",
+            "status": "todo",
+            "statusLabel": "Registered",
+            "tags": [
+              "analysis",
+              "hot-path",
+              "review",
+              "scaffold"
+            ],
+            "progress": 0,
+            "docs": [
+              {
+                "name": "2026-12-26-s3-4-hot-path-audit-delta.md)",
+                "type": "spec",
+                "path": "/[](reports/2026-12-26-s3-4-hot-path-audit-delta.md)",
+                "title": "2026-12-26-s3-4-hot-path-audit-delta.md)"
+              }
+            ],
+            "reason": "the only timing gate of the ring suites last ran on the 560 B object of 0.2.0; run `SpscRingBench` and `SpscSmallBatchBench` on `net9.0`, on the version that holds S4.4, then update the README performance lines at the next release",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.2",
+            "verBadge": "0.2.2"
+          },
+          {
+            "id": "S4.3",
+            "type": "spec",
+            "name": "GitHub Packages publish workflow",
+            "start": "2026-12-29",
+            "end": "2026-12-31",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "chore-261229-0-s4-3-github-packages-publish.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.2.2/chore-261229-0-s4-3-github-packages-publish.md)",
+                "title": "chore-261229-0-s4-3-github-packages-publish.md)"
+              }
+            ],
+            "reason": "owner decision 2026-12-29 (Libs O1): the owner is away from the local machine, so 0.2.1 goes to GitHub Packages first, before S4.2; the local feed later takes the same file",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.2",
+            "verBadge": "0.2.2"
+          },
+          {
+            "id": "S4.4",
+            "type": "spec",
+            "name": "SpscRing small-batch copy cost",
+            "start": "2026-12-30",
+            "end": "2027-01-01",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "bug",
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "fix-261230-0-s4-4-spsc-small-batch.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/archived/0.2.2/fix-261230-0-s4-4-spsc-small-batch.md)",
+                "title": "fix-261230-0-s4-4-spsc-small-batch.md)"
+              },
+              {
+                "name": "2026-12-30-s4-4-spsc-small-batch.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-30-s4-4-spsc-small-batch.md",
+                "title": "Implementation Report — s4-4-spsc-small-batch"
+              }
+            ],
+            "reason": "batches of 4 read about 1.4 times slower than Relay's ring in the Relay S29 A/B (cloud): the second span copy runs even when it is empty; owner OK 2026-12-30; blocks the Relay S29 merge",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.2",
+            "verBadge": "0.2.2"
+          },
+          {
+            "id": "S4.5",
+            "type": "spec",
+            "name": "Prim 0.2.2 release",
+            "start": "2026-12-30",
+            "end": "2027-01-01",
+            "status": "wip",
+            "statusLabel": "In Progress",
+            "tags": [
+              "hot-path",
+              "perf",
+              "review",
+              "scaffold"
+            ],
+            "progress": 60,
+            "docs": [
+              {
+                "name": "2026-12-30-s4-5-hot-path-audit-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-30-s4-5-hot-path-audit-delta.md",
+                "title": "Hot-Path Audit — Prim 0.2.2 (delta vs 0.2.1)"
+              },
+              {
+                "name": "2026-12-30-s4-5-resource-cost-map-delta.md",
+                "type": "report",
+                "path": "/docs/reports/2026-12-30-s4-5-resource-cost-map-delta.md",
+                "title": "Resource Cost Map — Prim 0.2.2 (delta vs 0.2.1)"
+              },
+              {
+                "name": "chore-261230-0-s4-5-release-0-2-2.md",
+                "type": "report",
+                "path": "/changelog.d/chore-261230-0-s4-5-release-0-2-2.md",
+                "title": "chore/261230-0-s4-5-release-0-2-2 — 2026-12-30"
+              }
+            ],
+            "reason": "the Relay S29 merge needs the S4.4 fix in a published version; owner OK 2026-12-30 for the merge to master, tag and GitHub Release; S4.2 measures ring parity after the release, before the Relay S29 merge",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.2",
+            "verBadge": "0.2.2"
+          }
+        ]
+      },
+      {
+        "id": "PRJ",
+        "type": "phase",
+        "name": "Project & Cross-cutting Docs",
+        "start": "2026-12-15",
+        "end": "2027-01-02",
+        "statusLabel": "Reference",
+        "tags": [
+          "bdn",
+          "scaffold"
+        ],
+        "progress": 0,
+        "docs": [
+          {
+            "name": "bench-history.md",
+            "type": "report",
+            "path": "/docs/reports/bench-history/bench-history.md",
+            "title": "Benchmark History"
+          },
+          {
+            "name": "chore-261230-0-mit-license.md",
+            "type": "report",
+            "path": "/changelog.d/archived/0.2.2/chore-261230-0-mit-license.md",
+            "title": "chore/261230-0-mit-license — 2026-12-30"
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "REL:0.2.2",
+    "type": "release",
+    "name": "0.2.2 · 2026-12-30",
+    "version": "0.2.2",
+    "released": true,
+    "start": "2026-12-18",
+    "end": "2026-12-28",
+    "status": "done",
+    "statusLabel": "Released",
+    "tags": [
+      "bug",
+      "hot-path",
+      "perf",
+      "review",
       "scaffold",
       "tests"
     ],
-    "progress": 47,
+    "progress": 100,
     "docs": [],
     "children": [
       {
@@ -212,13 +436,13 @@
               {
                 "name": "chore-261226-0-s3-4-release-0-2-1.md",
                 "type": "report",
-                "path": "/changelog.d/chore-261226-0-s3-4-release-0-2-1.md",
+                "path": "/changelog.d/archived/0.2.2/chore-261226-0-s3-4-release-0-2-1.md",
                 "title": "chore/261226-0-s3-4-release-0-2-1 — 2026-12-26"
               },
               {
                 "name": "docs-261226-0-s3-4-close-release.md",
                 "type": "report",
-                "path": "/changelog.d/docs-261226-0-s3-4-close-release.md",
+                "path": "/changelog.d/archived/0.2.2/docs-261226-0-s3-4-close-release.md",
                 "title": "docs/261226-0-s3-4-close-release — 2026-12-26"
               }
             ],
@@ -288,7 +512,7 @@
               {
                 "name": "docs-261226-0-s3-6-unid-stall-adr.md)",
                 "type": "report",
-                "path": "/[](../changelog.d/docs-261226-0-s3-6-unid-stall-adr.md)",
+                "path": "/[](../changelog.d/archived/0.2.2/docs-261226-0-s3-6-unid-stall-adr.md)",
                 "title": "docs-261226-0-s3-6-unid-stall-adr.md)"
               },
               {
@@ -298,173 +522,14 @@
                 "title": "Implementation Report — s3-6-unid-stall-adr"
               }
             ],
-            "reason": "S3 phase review: the epoch re-read, the rejected first version (`40f102c`), the 4,000,000-call limit and the accepted +23 % `ManualClock` row had no ADR; the phase was named Prim 0.3 but shipped as 0.2.1; TOPOLOGY omitted the planned consumer Relay.Pipes (README.md still does, until the next release); closed with an exception to gate B4 that the owner accepted on 2026-12-26: the merged remote branch `fix/261225-0-s3-3-ring-size-unid-stall` still exists, S4.1 deletes it",
+            "reason": "S3 phase review: the epoch re-read, the rejected first version (`40f102c`), the 4,000,000-call limit and the accepted +23 % `ManualClock` row had no ADR; the phase was named Prim 0.3 but shipped as 0.2.1; TOPOLOGY omitted the planned consumer Relay.Pipes (README.md did until 0.2.2); closed with an exception to gate B4 that the owner accepted on 2026-12-26: the merged remote branch `fix/261225-0-s3-3-ring-size-unid-stall` still exists, S4.1 deletes it",
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
-            "version": "Unreleased",
+            "version": "0.2.2",
             "verBadge": null
           }
         ]
-      },
-      {
-        "id": "S4",
-        "type": "phase",
-        "name": "Prim 0.2.1 publication and owner-machine steps",
-        "start": "2026-12-26",
-        "end": "2027-01-02",
-        "status": "wip",
-        "statusLabel": "In Progress",
-        "tags": [
-          "analysis",
-          "bug",
-          "hot-path",
-          "review",
-          "scaffold"
-        ],
-        "progress": 40,
-        "docs": [],
-        "children": [
-          {
-            "id": "S4.1",
-            "type": "spec",
-            "name": "Prim 0.2.1 tag, GitHub Release and local feed publish",
-            "start": "2026-12-31",
-            "end": "2027-01-02",
-            "status": "todo",
-            "statusLabel": "Registered",
-            "tags": [
-              "scaffold"
-            ],
-            "progress": 0,
-            "docs": [],
-            "reason": "split from S3.4 on 2026-12-26: tag and GitHub Release done by the owner on 2026-12-29; the feed needs the owner's machine; commands in `release-action.md`, Commands for S4.1; the local feed takes the package that S4.3 published, not a second pack (owner, 2026-12-29: S4.2 no longer runs before the publish, it runs before the Relay S29 merge); also deletes the merged branch `fix/261225-0-s3-3-ring-size-unid-stall` on origin (exception to gate B4 at the close of phase S3)",
-            "is_branch": false,
-            "start_synthetic": true,
-            "end_synthetic": true,
-            "version": "Unreleased",
-            "verBadge": null
-          },
-          {
-            "id": "S4.2",
-            "type": "spec",
-            "name": "Ring parity of the SpscRing on a quiet host",
-            "start": "2026-12-26",
-            "end": "2026-12-28",
-            "status": "todo",
-            "statusLabel": "Registered",
-            "tags": [
-              "analysis",
-              "hot-path",
-              "review",
-              "scaffold"
-            ],
-            "progress": 0,
-            "docs": [
-              {
-                "name": "2026-12-26-s3-4-hot-path-audit-delta.md)",
-                "type": "spec",
-                "path": "/[](reports/2026-12-26-s3-4-hot-path-audit-delta.md)",
-                "title": "2026-12-26-s3-4-hot-path-audit-delta.md)"
-              }
-            ],
-            "reason": "the only timing gate of the ring suites last ran on the 560 B object of 0.2.0; run `SpscRingBench` and `SpscSmallBatchBench` on `net9.0`, on the version that holds S4.4, then update the README performance lines at the next release",
-            "is_branch": false,
-            "start_synthetic": false,
-            "end_synthetic": false,
-            "version": "Unreleased",
-            "verBadge": null
-          },
-          {
-            "id": "S4.3",
-            "type": "spec",
-            "name": "GitHub Packages publish workflow",
-            "start": "2026-12-29",
-            "end": "2026-12-31",
-            "status": "wip",
-            "statusLabel": "In Progress",
-            "tags": [
-              "scaffold"
-            ],
-            "progress": 60,
-            "docs": [
-              {
-                "name": "chore-261229-0-s4-3-github-packages-publish.md",
-                "type": "report",
-                "path": "/changelog.d/chore-261229-0-s4-3-github-packages-publish.md",
-                "title": "chore/261229-0-s4-3-github-packages-publish — 2026-12-29"
-              }
-            ],
-            "reason": "owner decision 2026-12-29 (Libs O1): the owner is away from the local machine, so 0.2.1 goes to GitHub Packages first, before S4.2; the local feed later takes the same file",
-            "is_branch": false,
-            "start_synthetic": false,
-            "end_synthetic": false,
-            "version": "Unreleased",
-            "verBadge": null
-          },
-          {
-            "id": "S4.4",
-            "type": "spec",
-            "name": "SpscRing small-batch copy cost",
-            "start": "2026-12-30",
-            "end": "2027-01-01",
-            "status": "done",
-            "statusLabel": "Completed",
-            "tags": [
-              "bug",
-              "scaffold"
-            ],
-            "progress": 100,
-            "docs": [
-              {
-                "name": "fix-261230-0-s4-4-spsc-small-batch.md)",
-                "type": "report",
-                "path": "/[](../changelog.d/fix-261230-0-s4-4-spsc-small-batch.md)",
-                "title": "fix-261230-0-s4-4-spsc-small-batch.md)"
-              },
-              {
-                "name": "2026-12-30-s4-4-spsc-small-batch.md",
-                "type": "report",
-                "path": "/docs/superpowers/reports/2026-12-30-s4-4-spsc-small-batch.md",
-                "title": "Implementation Report — s4-4-spsc-small-batch"
-              }
-            ],
-            "reason": "batches of 4 read about 1.4 times slower than Relay's ring in the Relay S29 A/B (cloud): the second span copy runs even when it is empty; owner OK 2026-12-30; blocks the Relay S29 merge",
-            "is_branch": false,
-            "start_synthetic": false,
-            "end_synthetic": false,
-            "version": "Unreleased",
-            "verBadge": null
-          }
-        ]
-      },
-      {
-        "id": "PRJ",
-        "type": "phase",
-        "name": "Project & Cross-cutting Docs",
-        "start": "2026-12-15",
-        "end": "2027-01-02",
-        "statusLabel": "Reference",
-        "tags": [
-          "bdn",
-          "scaffold"
-        ],
-        "progress": 0,
-        "docs": [
-          {
-            "name": "bench-history.md",
-            "type": "report",
-            "path": "/docs/reports/bench-history/bench-history.md",
-            "title": "Benchmark History"
-          },
-          {
-            "name": "chore-261230-0-mit-license.md",
-            "type": "report",
-            "path": "/changelog.d/chore-261230-0-mit-license.md",
-            "title": "chore/261230-0-mit-license — 2026-12-30"
-          }
-        ],
-        "children": []
       }
     ]
   },

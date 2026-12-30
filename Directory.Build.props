@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <Deterministic>true</Deterministic>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>0.2.1</Version>
+    <Version>0.2.2</Version>
     <Authors>Bruno Maida</Authors>
     <Company>Bruno Maida</Company>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
