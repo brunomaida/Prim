@@ -6,7 +6,7 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2027-01-02",
+    "end": "2027-01-03",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
@@ -19,7 +19,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 47,
+    "progress": 48,
     "docs": [],
     "children": [
       {
@@ -312,7 +312,7 @@
         "type": "phase",
         "name": "Prim 0.2.1 publication and owner-machine steps",
         "start": "2026-12-26",
-        "end": "2027-01-02",
+        "end": "2027-01-03",
         "status": "wip",
         "statusLabel": "In Progress",
         "tags": [
@@ -322,7 +322,7 @@
           "review",
           "scaffold"
         ],
-        "progress": 40,
+        "progress": 44,
         "docs": [],
         "children": [
           {
@@ -435,6 +435,26 @@
             "end_synthetic": false,
             "version": "Unreleased",
             "verBadge": null
+          },
+          {
+            "id": "S4.5",
+            "type": "spec",
+            "name": "Prim 0.2.2 release",
+            "start": "2027-01-01",
+            "end": "2027-01-03",
+            "status": "wip",
+            "statusLabel": "In Progress",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 60,
+            "docs": [],
+            "reason": "the Relay S29 merge needs the S4.4 fix in a published version; owner OK 2026-12-30 for the merge to master, tag and GitHub Release; S4.2 measures ring parity after the release, before the Relay S29 merge",
+            "is_branch": false,
+            "start_synthetic": true,
+            "end_synthetic": true,
+            "version": "Unreleased",
+            "verBadge": null
           }
         ]
       },
@@ -443,7 +463,7 @@
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2027-01-02",
+        "end": "2027-01-03",
         "statusLabel": "Reference",
         "tags": [
           "bdn",
