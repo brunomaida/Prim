@@ -65,7 +65,7 @@
             "type": "spec",
             "name": "Ring parity of the SpscRing on a quiet host",
             "start": "2026-12-26",
-            "end": "2026-12-30",
+            "end": "2026-12-28",
             "status": "todo",
             "statusLabel": "Registered",
             "tags": [
@@ -83,10 +83,10 @@
                 "title": "2026-12-26-s3-4-hot-path-audit-delta.md)"
               },
               {
-                "name": "docs-261230-0-s4-2-postpone-ring-parity.md",
+                "name": "docs-261230-0-postpone-ring-parity.md",
                 "type": "report",
-                "path": "/changelog.d/docs-261230-0-s4-2-postpone-ring-parity.md",
-                "title": "docs/261230-0-s4-2-postpone-ring-parity — 2026-12-30"
+                "path": "/changelog.d/docs-261230-0-postpone-ring-parity.md",
+                "title": "docs/261230-0-postpone-ring-parity — 2026-12-30"
               }
             ],
             "reason": "the only timing gate of the ring suites last ran on the 560 B object of 0.2.0; postponed by the owner on 2026-12-30: it no longer gates the Relay S29 merge and runs with Relay S31; run `SpscRingBench` and `SpscSmallBatchBench` on `net9.0`, on 0.2.2 (it holds S4.4), then update the README performance lines at the next release",
