@@ -94,12 +94,12 @@ Quiet-host ring parity (S4.2) has not run on this code. The owner approved the r
 5e-bis is WARN, accepted (advisory). Every other gate is PASS or N/A. Nothing blocks.
 
 1. Merge into develop, then into master (`chore: release v0.2.2`), tag `v0.2.2`, GitHub Release, back-merge.
-2. `publish.yml` with the tag and the master commit: the owner starts it in the browser.
+2. `publish.yml`: the owner starts it in the browser with `tag` = `v0.2.2` and `commit` = the full 40-character SHA that the tag points to. If the push landed but a later step failed, do not run it again: download the served file and compare it with the artifact of that run. If they differ, the local feed takes the served file.
 3. S4.1 (local feed) and S4.2 (ring parity) on the owner's machine.
 
 ## Local feed (S4.1)
 
-For each version, take the package of its `publish.yml` run, never a second pack. Set `VER` and `RUN` first. The log is `publish-<version>.log` in the scratch folder:
+For each version, take the package of its `publish.yml` run, never a second pack. The run keeps it for 90 days. Set `VER` and `RUN` first; the publish run of 0.2.1 is `52524466121`. Save the block as a file and run it with `bash`, so a failed line stops the rest. The log is `publish-<version>.log` in the scratch folder:
 
 ```bash
 set -eo pipefail

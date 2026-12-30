@@ -23,7 +23,7 @@ Range `v0.2.1..8aaaa8d`. Only the two batch methods changed. All other nodes kee
 ## 2. Measured round trip, Prim mean
 | items | `net9.0` before | `net9.0` after | `net10.0` after |
 |---|---|---|---|
-| 4 | 16.21 ns | 8.85 ns | 12.77 ns |
+| 4 | 16.21 ns | 8.85 ns (8.85 to 12.52 ns over three runs) | 12.77 ns |
 | 8 | 22.32 ns | 17.42 ns | 21.62 ns |
 | 9 | 23.60 ns | 24.44 ns | 22.32 ns |
 | 16 | 35.09 ns | 32.05 ns | 31.27 ns |
