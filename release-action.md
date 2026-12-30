@@ -55,7 +55,7 @@
 
 ## Open gate
 
-Quiet-host ring parity (S4.2) has not run on this code. The owner approved the release on 2026-12-30 with S4.2 still open. S4.2 runs on 0.2.2 before the Relay S29 merge; a ratio above 1.15 then needs a new version, because a published one cannot be replaced.
+Quiet-host ring parity (S4.2) has not run on this code. The owner approved the release on 2026-12-30 with S4.2 still open. On the same day the owner postponed S4.2, so Relay S29 merged without it; it runs on 0.2.2 together with Relay S31. A ratio above 1.15 then needs a new version, because a published one cannot be replaced.
 
 ## Commits in this Release
 
