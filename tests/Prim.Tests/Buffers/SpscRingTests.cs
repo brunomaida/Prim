@@ -122,6 +122,65 @@ public sealed unsafe class SpscRingTests
             dest[i].Should().Be(i + 1);
     }
 
+    // Up to 8 items are copied with a loop, larger batches with one or two spans.
+    [Theory]
+    [InlineData(1), InlineData(7), InlineData(8), InlineData(9), InlineData(16), InlineData(32)]
+    public void SpscRing_Batch_EveryStartOffset_PreservesOrderAndNeighbours(int size)
+    {
+        const int Capacity = 32;
+        var batch = new long[size];
+        var dest = new long[Capacity + 1];
+        for (int offset = 0; offset < Capacity; offset++)
+        {
+            using var ring = new SpscRing<long>(Capacity);
+            for (int i = 0; i < offset; i++)
+            {
+                ring.TryPublish(0).Should().BeTrue();
+                ring.TryConsume(out _).Should().BeTrue();
+            }
+            for (int i = 0; i < size; i++) batch[i] = i + 1;
+            Array.Fill(dest, -1);
+
+            ring.TryPublishBatch(batch).Should().Be(size);
+            int written = 0;
+            for (int i = 0; i < Capacity; i++)
+                if (ring.BasePtrForTests[i] != 0) written++;
+            written.Should().Be(size, "offset {0}: only the batch slots are written", offset);
+
+            ring.TryConsumeBatch(dest).Should().Be(size);
+            dest.AsSpan(0, size).SequenceEqual(batch).Should().BeTrue("offset {0}", offset);
+            dest[size].Should().Be(-1, "offset {0}: nothing past the batch", offset);
+            ring.Count.Should().Be(0);
+        }
+    }
+
+    // Both counts are above 8 items, so the span path is the one limited by free space and by the destination.
+    [Fact]
+    public void SpscRing_LargeBatch_EveryStartOffset_LimitedByFreeSpaceAndByDest()
+    {
+        const int Capacity = 32;
+        var batch = new long[16];
+        var dest = new long[Capacity];
+        for (int offset = 0; offset < Capacity; offset++)
+        {
+            using var ring = new SpscRing<long>(Capacity);
+            for (int i = 0; i < offset; i++)
+            {
+                ring.TryPublish(0).Should().BeTrue();
+                ring.TryConsume(out _).Should().BeTrue();
+            }
+            for (int i = 0; i < 20; i++)
+                ring.TryPublish(i).Should().BeTrue();
+            for (int i = 0; i < batch.Length; i++) batch[i] = 20 + i;
+
+            ring.TryPublishBatch(batch).Should().Be(12, "offset {0}: only 12 slots are free", offset);
+            ring.TryConsumeBatch(dest.AsSpan(0, 12)).Should().Be(12, "offset {0}: dest holds 12", offset);
+            ring.TryConsumeBatch(dest.AsSpan(12)).Should().Be(20, "offset {0}: the rest", offset);
+            for (int i = 0; i < Capacity; i++)
+                dest[i].Should().Be(i, "offset {0}, item {1}", offset, i);
+        }
+    }
+
     [Fact]
     public void SpscRing_Batch_ExactlyAtEnd_NoSecondSegment()
     {

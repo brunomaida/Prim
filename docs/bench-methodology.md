@@ -7,9 +7,9 @@ created: 2026-12-15
 
 # Prim — Benchmark Methodology
 
-Gate method for these suites: `HfClockBench` (S1.3), the ring suites `SpscRingBench`, `MpscRingBench` plus the R7 disasm probes (S1.5), `SeqLockBench` and `FixedStringBench` (S2.2), and the clock [Endurance test](#clock-endurance) (S2.6, xUnit, not BenchmarkDotNet). Record only, no budget: `UnidBench` and `FixedPointBench` (S2.3), `MpscRingContendedBench` (S2.5), `SpinWaiterBench` (S2.6). Budgets and the drift gate are set in the [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.5 and mirrored in `CLAUDE.md`. Results: [bench history](reports/bench-history/bench-history.md).
+Gate method for these suites: `HfClockBench` (S1.3), the ring suites `SpscRingBench`, `SpscSmallBatchBench` (S4.4), `MpscRingBench` plus the R7 disasm probes (S1.5), `SeqLockBench` and `FixedStringBench` (S2.2), and the clock [Endurance test](#clock-endurance) (S2.6, xUnit, not BenchmarkDotNet). Record only, no budget: `UnidBench` and `FixedPointBench` (S2.3), `MpscRingContendedBench` (S2.5), `SpinWaiterBench` (S2.6). Budgets and the drift gate are set in the [framework design](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md) § 5.5 and mirrored in `CLAUDE.md`. Results: [bench history](reports/bench-history/bench-history.md).
 
-Since 2026-12-17 the ring suites `SpscRingBench` and `MpscRingBench` are not in the drift gate: their only gate is the in-run Prim/Relay ratio, checked by hand. Sub-2 ns rows moved more than 15 % between runs of identical hot code, frozen Relay rows included. The spec § 5.5 records this exception.
+Since 2026-12-17 the ring suites `SpscRingBench` and `MpscRingBench`, and `SpscSmallBatchBench` since 2026-12-30, are not in the drift gate: their only gate is the in-run Prim/Relay ratio, checked by hand. Sub-2 ns rows moved more than 15 % between runs of identical hot code, frozen Relay rows included. The spec § 5.5 records this exception.
 
 ## Setup
 | Parameter | Value |
@@ -50,7 +50,7 @@ Since 2026-12-17 the ring suites `SpscRingBench` and `MpscRingBench` are not in 
 |---|---|
 | Baseline | frozen copy of Relay `v1.2.0` in `benchmarks/Prim.Benchmarks/Baselines/` (`RelaySpscRingBuffer`, `RelayMpscRingBuffer`); edits only namespace, type names and `NativeBuffer.*` to `NativeMemory.*` |
 | Comparison | in-run: each category holds a Relay method (`Baseline = true`) and a Prim method with the same body, so ratio = Prim mean / Relay mean from one process, one JIT state |
-| Job | `DefaultJob`, `[MemoryDiagnoser]`, one run per TFM; payload `Entry64`, `Capacity` 64 / 1024 / 65536 (L1 / L2 / L3 spill) |
+| Job | `DefaultJob`, `[MemoryDiagnoser]`, one run per TFM; payload `Entry64`, `Capacity` 64 / 1024 / 65536 (L1 / L2 / L3 spill); `SpscSmallBatchBench` 1024 only |
 | Sub-ns ops | `TryConsume_Empty`, `TryPublish_Full`, `SpscRing` `RoundTrip` and `MpscRing` `RoundTrip_NoContention` loop x1024 with `OperationsPerInvoke` on both sides |
 | Gate | `net9.0` only: ratio ≤ 1.05 PASS, ≤ 1.15 WARN, above FAIL (same 5 / 15 % tiers). This is the only timing gate of the ring suites, checked by hand. `net10.0` is recorded, never compared with `net9.0` |
 | Record only | Prim-only rows without a Relay baseline (`MpscRing` `RoundTrip_Batch32`: Relay v1.2.0 has no MPSC batch publish). `MpscRingContendedBench` (2 and 4 producers, one consumer, ns per item, 400 000 items per invocation) |
@@ -114,7 +114,7 @@ Scope: x64 only. ARM64 is not disassembled and relies on the `Volatile.Write` re
 ## Machine block
 `bench-history-cli.py gate --repo .` reads the block below. It checks drift and new allocations only, both on gated ids only. A new allocation is a row that was at 0 B/op in the previous run and is above 0 in the latest. It does not evaluate the clock budget or the ring parity ratio; read those from the run reports.
 
-Before `pack`, check allocations on the ungated Prim rows by hand in each run report: `UnidBench`, `FixedPointBench`, `FixedStringBench` `Length32` and `Equals16`, `SeqLockBench.WriteRound`, `SpscRingBench` `Prim_*`, `MpscRingBench` `Prim_*` and `PrimOnly_*`, `MpscRingContendedBench` and `SpinWaiterBench`.
+Before `pack`, check allocations on the ungated Prim rows by hand in each run report: `UnidBench`, `FixedPointBench`, `FixedStringBench` `Length32` and `Equals16`, `SeqLockBench.WriteRound`, `SpscRingBench` and `SpscSmallBatchBench` `Prim_*`, `MpscRingBench` `Prim_*` and `PrimOnly_*`, `MpscRingContendedBench` and `SpinWaiterBench`.
 
 | Knob | Value | Meaning |
 |---|---|---|
@@ -128,7 +128,7 @@ Before `pack`, check allocations on the ungated Prim rows by hand in each run re
 | `HfClockBench` `NowTicks`, `UtcNanos` | `StopwatchGetTimestamp` (control) |
 | `SeqLockBench.PrimRead` | `PlainRead`, `WaveRead`, `WriteRound` |
 | `FixedStringBench.Length16` | `Length32`, `Equals16`, `UnidBench`, `FixedPointBench`, `SpinWaiterBench` |
-| none | Ring suites, every row: `SpscRingBench`, `MpscRingBench` (`Prim_*`, `Relay_*`, `PrimOnly_*`), `MpscRingContendedBench`, `PrimMpscRoundTripDisasm`, `PrimSpscBatchDisasm`, `RelaySpscBatchDisasm` |
+| none | Ring suites, every row: `SpscRingBench`, `SpscSmallBatchBench`, `MpscRingBench` (`Prim_*`, `Relay_*`, `PrimOnly_*`), `MpscRingContendedBench`, `PrimMpscRoundTripDisasm`, `PrimSpscBatchDisasm`, `RelaySpscBatchDisasm` |
 | none | `PrimSeqLockReadDisasm`, `WaveSeqLockReadDisasm` |
 
 - A new budgeted row outside the ring suites is not gated until its id is added to `gateBenchIds`.

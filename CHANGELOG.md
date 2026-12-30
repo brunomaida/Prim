@@ -4,6 +4,27 @@ All notable changes to Prim are documented here. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-30
+
+### Added
+
+- `publish.yml`: a manual workflow that checks a tag against a commit, tests, packs and pushes that version to GitHub Packages, then compares the served file with the packed one. ([chore-261229-0-s4-3-github-packages-publish](changelog.d/archived/0.2.2/chore-261229-0-s4-3-github-packages-publish.md))
+- `LICENSE`: MIT, the license the package metadata already declares. The repository becomes public. ([chore-261230-0-mit-license](changelog.d/archived/0.2.2/chore-261230-0-mit-license.md))
+- `SpscSmallBatchBench`: publish plus drain of 1, 4, 8, 9 and 16 items against the frozen Relay ring. ([fix-261230-0-s4-4-spsc-small-batch](changelog.d/archived/0.2.2/fix-261230-0-s4-4-spsc-small-batch.md))
+
+### Changed
+
+- Release gates of Prim `0.2.1` recorded in `release-action.md`, with the commands for the steps that need the owner's machine; roadmap phase S4 holds those steps (S3.4). ([chore-261226-0-s3-4-release-0-2-1](changelog.d/archived/0.2.2/chore-261226-0-s3-4-release-0-2-1.md))
+- The local feed takes the package that `publish.yml` built, not a second pack (`release-action.md`). ([chore-261229-0-s4-3-github-packages-publish](changelog.d/archived/0.2.2/chore-261229-0-s4-3-github-packages-publish.md))
+- Leaf S3.4 is closed; `release-action.md` names the master commit that S4.1 tags and publishes. New leaf S3.6: ADR D6 and the close of phase S3. ([docs-261226-0-s3-4-close-release](changelog.d/archived/0.2.2/docs-261226-0-s3-4-close-release.md))
+- ADR D6: `Unid.NewId` detects a stalled call through a shared epoch. It records the rejected first version and the accepted `ManualClock` cost. ([docs-261226-0-s3-6-unid-stall-adr](changelog.d/archived/0.2.2/docs-261226-0-s3-6-unid-stall-adr.md))
+- Phase S3 is closed, with an owner-accepted exception: one merged remote branch waits for S4.1. ([docs-261226-0-s3-6-unid-stall-adr](changelog.d/archived/0.2.2/docs-261226-0-s3-6-unid-stall-adr.md))
+- `docs/TOPOLOGY.md` names the planned consumer Relay.Pipes; roadmap phase S3 is named after its content. ([docs-261226-0-s3-6-unid-stall-adr](changelog.d/archived/0.2.2/docs-261226-0-s3-6-unid-stall-adr.md))
+
+### Fixed
+
+- `SpscRing<T>.TryPublishBatch` and `TryConsumeBatch`: small batches were slower than on Relay's ring. The second span copy, for the part after the end of the ring, ran even when it was empty. It is now skipped, and batches of up to 8 items are copied with a loop. No public API or behaviour change. ([fix-261230-0-s4-4-spsc-small-batch](changelog.d/archived/0.2.2/fix-261230-0-s4-4-spsc-small-batch.md))
+
 ## [0.2.1] - 2026-12-26
 
 ### Added

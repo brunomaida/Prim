@@ -1,5 +1,5 @@
 name: Release
-# Pack only. No push to any feed or mirror until O1 (spec C2); the owner packs and pushes to the local feed by hand.
+# Pack only. publish.yml pushes to GitHub Packages (Libs O1); the owner copies that file to the local feed by hand.
 on:
   push:
     tags: ['v*']

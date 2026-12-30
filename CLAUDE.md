@@ -67,7 +67,7 @@ Commit gate, both TFMs: `dotnet test Prim.sln -c Release --filter "Category!=End
 
 ## Git Workflow (override)
 - Setup branch is `chore/<yyMMdd>-0-s0-1-repo-scaffold` (spec § 5.7), not `setup/<yyMMdd>-project-setup`.
-- Hosted workflows are non-gating until O1 (C2). The local commit gate is the merge gate. `release.yml` packs only, no push.
+- Hosted workflows are non-gating (C2). The local commit gate is the merge gate. `release.yml` packs only; `publish.yml` (manual) pushes one tag to GitHub Packages (Libs O1), and the local feed takes that same `.nupkg`, never a second pack.
 - Branch protection is off (403 on private repos without Pro). Hooks and convention gate.
 - Consumers pin Prim by exact `[x.y.z]` from the local feed; versions are immutable.
 
