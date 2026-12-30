@@ -17,8 +17,8 @@ Range `v0.2.1..8aaaa8d`. Only the two batch methods changed. All other nodes kee
 ## 1. Changed entries
 | entry | file:line | change | bytes/call |
 |---|---|---|---|
-| `SpscRing.TryConsumeBatch` | Buffers/SpscRing.cs:112 | up to 8 items: loop, 14 instructions per item on `net9.0`; above 8: one copy call, two only across the ring end (was always two) | 0 |
-| `SpscRing.TryPublishBatch` | Buffers/SpscRing.cs:179 | same | 0 |
+| `SpscRing.TryConsumeBatch` | Buffers/SpscRing.cs:114 | up to 8 items: loop, 14 instructions per item on `net9.0`; above 8: one copy call, two only across the ring end (was always two) | 0 |
+| `SpscRing.TryPublishBatch` | Buffers/SpscRing.cs:181 | same | 0 |
 
 ## 2. Measured round trip, Prim mean
 | items | `net9.0` before | `net9.0` after | `net10.0` after |
