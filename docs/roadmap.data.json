@@ -53,7 +53,7 @@
             ],
             "progress": 0,
             "docs": [],
-            "reason": "split from S3.4 on 2026-12-26: tag and GitHub Release done by the owner on 2026-12-29; the feed needs the owner's machine; commands in `release-action.md`, Commands for S4.1; the local feed takes the package that S4.3 published, not a second pack (owner, 2026-12-29: S4.2 no longer runs before the publish, it runs before the Relay S29 merge); also deletes the merged branch `fix/261225-0-s3-3-ring-size-unid-stall` on origin (exception to gate B4 at the close of phase S3)",
+            "reason": "split from S3.4 on 2026-12-26: tag and GitHub Release done by the owner on 2026-12-29; the feed needs the owner's machine; commands in `release-action.md`, Commands for S4.1; the local feed takes the package that S4.3 published, not a second pack (owner, 2026-12-29: S4.2 no longer runs before the publish); also deletes the merged branch `fix/261225-0-s3-3-ring-size-unid-stall` on origin (exception to gate B4 at the close of phase S3)",
             "is_branch": false,
             "start_synthetic": true,
             "end_synthetic": true,
@@ -81,9 +81,15 @@
                 "type": "spec",
                 "path": "/[](reports/2026-12-26-s3-4-hot-path-audit-delta.md)",
                 "title": "2026-12-26-s3-4-hot-path-audit-delta.md)"
+              },
+              {
+                "name": "docs-261230-0-postpone-ring-parity.md",
+                "type": "report",
+                "path": "/changelog.d/docs-261230-0-postpone-ring-parity.md",
+                "title": "docs/261230-0-postpone-ring-parity — 2026-12-30"
               }
             ],
-            "reason": "the only timing gate of the ring suites last ran on the 560 B object of 0.2.0; run `SpscRingBench` and `SpscSmallBatchBench` on `net9.0`, on the version that holds S4.4, then update the README performance lines at the next release",
+            "reason": "the only timing gate of the ring suites last ran on the 560 B object of 0.2.0; postponed by the owner on 2026-12-30: it no longer gates the Relay S29 merge and runs with Relay S31; run `SpscRingBench` and `SpscSmallBatchBench` on `net9.0`, on 0.2.2 (it holds S4.4), then update the README performance lines at the next release",
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
@@ -198,7 +204,7 @@
                 "title": "chore/261230-0-s4-5-release-0-2-2 — 2026-12-30"
               }
             ],
-            "reason": "the Relay S29 merge needs the S4.4 fix in a published version; owner OK 2026-12-30 for the merge to master, tag and GitHub Release; S4.2 measures ring parity after the release, before the Relay S29 merge",
+            "reason": "the Relay S29 merge needs the S4.4 fix in a published version; owner OK 2026-12-30 for the merge to master, tag and GitHub Release; S4.2 measures ring parity after the release",
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
