@@ -18,7 +18,7 @@
       "review",
       "scaffold"
     ],
-    "progress": 26,
+    "progress": 30,
     "docs": [],
     "children": [
       {
@@ -37,7 +37,7 @@
           "review",
           "scaffold"
         ],
-        "progress": 52,
+        "progress": 60,
         "docs": [],
         "children": [
           {
@@ -157,16 +157,22 @@
             "name": "Prim 0.2.2 release",
             "start": "2026-12-30",
             "end": "2027-01-01",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "hot-path",
               "perf",
               "review",
               "scaffold"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
+              {
+                "name": "docs-261230-0-s4-5-close-release.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/docs-261230-0-s4-5-close-release.md)",
+                "title": "docs-261230-0-s4-5-close-release.md)"
+              },
               {
                 "name": "2026-12-30-s4-5-hot-path-audit-delta.md",
                 "type": "report",
@@ -178,6 +184,12 @@
                 "type": "report",
                 "path": "/docs/reports/2026-12-30-s4-5-resource-cost-map-delta.md",
                 "title": "Resource Cost Map — Prim 0.2.2 (delta vs 0.2.1)"
+              },
+              {
+                "name": "2026-12-30-s4-5-close-release.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2026-12-30-s4-5-close-release.md",
+                "title": "Implementation Report — s4-5-close-release"
               },
               {
                 "name": "chore-261230-0-s4-5-release-0-2-2.md",
