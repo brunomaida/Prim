@@ -14,6 +14,8 @@ namespace Prim.Buffers;
 /// <typeparam name="T">Unmanaged element type.</typeparam>
 public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
 {
+    private const int LoopCopyMax = 8;   // up to this many items, a loop beats the span copy call
+
     private T*  _basePtr;                // null after Dispose: a use after Dispose faults at a null-page address
     private int _mask;                   // 0 after Dispose: every slot index maps to null + 0
 
@@ -121,12 +123,20 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
         long available = _cachedTail.Value - head;
         int  n         = (int)Math.Min(available, dest.Length);
 
-        T*  basePtr = _basePtr;
-        int idx     = (int)(head & _mask);
-        int first   = Math.Min(n, Capacity - idx);
+        T* basePtr = _basePtr;
         if (basePtr == null) ThrowDisposed();
-        new ReadOnlySpan<T>(basePtr + idx, first).CopyTo(dest);
-        new ReadOnlySpan<T>(basePtr, n - first).CopyTo(dest.Slice(first));
+        if (n <= LoopCopyMax)
+        {
+            for (int i = 0; i < n; i++)
+                dest[i] = basePtr[(head + i) & _mask];
+        }
+        else
+        {
+            int idx   = (int)(head & _mask);
+            int first = Math.Min(n, Capacity - idx);
+            new ReadOnlySpan<T>(basePtr + idx, first).CopyTo(dest);
+            if (first < n) new ReadOnlySpan<T>(basePtr, n - first).CopyTo(dest.Slice(first));
+        }
 
         Volatile.Write(ref _head.Value, head + n);
         return n;
@@ -182,12 +192,20 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
         long free = _cachedHead.Value - wrap;
         int  n    = (int)Math.Min(free, items.Length);
 
-        T*  basePtr = _basePtr;
-        int idx     = (int)(tail & _mask);
-        int first   = Math.Min(n, Capacity - idx);
+        T* basePtr = _basePtr;
         if (basePtr == null) ThrowDisposed();
-        items.Slice(0, first).CopyTo(new Span<T>(basePtr + idx, first));
-        items.Slice(first, n - first).CopyTo(new Span<T>(basePtr, n - first));
+        if (n <= LoopCopyMax)
+        {
+            for (int i = 0; i < n; i++)
+                basePtr[(tail + i) & _mask] = items[i];
+        }
+        else
+        {
+            int idx   = (int)(tail & _mask);
+            int first = Math.Min(n, Capacity - idx);
+            items.Slice(0, first).CopyTo(new Span<T>(basePtr + idx, first));
+            if (first < n) items.Slice(first, n - first).CopyTo(new Span<T>(basePtr, n - first));
+        }
 
         Volatile.Write(ref _tail.Value, tail + n);
         return n;
