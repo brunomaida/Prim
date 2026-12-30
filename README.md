@@ -10,7 +10,7 @@ created: 2026-12-15
 
 Hot-path primitives for the Libs framework: clock, CPU affinity and topology, SPSC/MPSC rings, padding, native buffers, sequence lock, fixed strings, process-local ids and fixed-point math.
 
-![.NET](https://img.shields.io/badge/.NET-9.0%20%7C%2010.0-512BD4) ![Version](https://img.shields.io/badge/version-0.2.1-blue)
+![.NET](https://img.shields.io/badge/.NET-9.0%20%7C%2010.0-512BD4) ![Version](https://img.shields.io/badge/version-0.2.2-blue)
 <!-- /auto:header -->
 
 <!-- auto:overview -->
@@ -30,7 +30,7 @@ Prim sits at the bottom of the dependency graph: consumers reference it as a pac
 
 ```
   consumers: Metrics; planned: Relay, KStream.Temporal, Journal, Reply, ServiceControl.Kit, Wave, Log2
-        │  PackageReference [x.y.z] from the local feed
+        │  PackageReference [x.y.z] from the feed
         ▼
   ┌────────────────────────────┐
   │  src/Prim   (net9.0;net10.0)│   hot base, BCL only
@@ -98,7 +98,7 @@ dotnet build Prim.sln -c Release
 dotnet test Prim.sln -c Release --filter "Category!=Endurance&Category!=Stress&Category!=Perf"
 ```
 
-Consumers pin Prim by exact version from the local feed (`[0.2.1]`), and versions are immutable. There is no application to run: Prim is a library.
+Consumers pin Prim by exact version from GitHub Packages or the local feed (`[0.2.2]`), and versions are immutable. There is no application to run: Prim is a library.
 
 ```csharp
 using Prim.Buffers;
@@ -128,7 +128,7 @@ ring.TryConsume(out long stamp);
 <!-- auto:performance -->
 ## Performance
 
-Benchmarks run with BenchmarkDotNet on both TFMs, one run per TFM, and are never compared across TFMs. Gate results, from `docs/reports/2026-12-17-s2-6-gate-evidence.md` (x64, one host, 0.2.0 code). 0.2.1 changes `SpscRing<T>` (8 B smaller object, same publish and consume code) and `Unid.NewId`; the ring rows were not measured again:
+Benchmarks run with BenchmarkDotNet on both TFMs, one run per TFM, and are never compared across TFMs. Gate results, from `docs/reports/2026-12-17-s2-6-gate-evidence.md` (x64, one host, 0.2.0 code). 0.2.1 changes `SpscRing<T>` (8 B smaller object, same publish and consume code) and `Unid.NewId`. 0.2.2 changes the batch copy of `SpscRing<T>`: on a shared cloud VM, so indicative only, publishing and draining 4 items on `net9.0` went from 1.37 to 0.67 times the Relay time. The ring rows below were not measured again:
 
 | Gate | `net9.0` | `net10.0` |
 |---|---|---|
@@ -165,9 +165,9 @@ Conceitos: as linhas de benchmark com diagnóstico de memória têm 0 B/op (`ToS
 - `FixedPoint`: intermediário de 128 bits; um resultado fora de `long` é truncado sem erro. Só produto não negativo abaixo de 2^63 com divisor positivo usa o caminho rápido de 64 bits; o resto vai por `Int128`, mais lento.
 - `CpuTopology.LogicalCount`: processadores lógicos ativos no sistema, não os disponíveis ao processo.
 
-Para começar: `dotnet build Prim.sln -c Release`, depois o commit gate com `dotnet test Prim.sln -c Release --filter "Category!=Endurance&Category!=Stress&Category!=Perf"`. Os consumidores fixam a versão exata (`[0.2.1]`) a partir do feed local.
+Para começar: `dotnet build Prim.sln -c Release`, depois o commit gate com `dotnet test Prim.sln -c Release --filter "Category!=Endurance&Category!=Stress&Category!=Perf"`. Os consumidores fixam a versão exata (`[0.2.2]`) a partir do GitHub Packages ou do feed local.
 
-Desempenho (S2.6, código da 0.2.0; os anéis não foram medidos de novo na 0.2.1): paridade com o Relay `v1.2.0` em `net9.0` com 20 linhas PASS e 1 apenas WARN (`SpscRing<T>` `RoundTrip`, capacidade 64, razão 1,275); `net10.0` é apenas registrado. Leitura do `SeqLock`: 0,440 / 0,453 ns (`net9.0` / `net10.0`). `FixedString16.Length`: no máximo 1,601 / 1,789 ns. `HfClock.UtcNanos` − `NowTicks`: PASS em `net9.0` (+1,656 ns) e PASS-with-noise em `net10.0`. Escopo verificado: as provas R7 (disassembly) e os testes de estresse rodaram só em x64, ARM64 não foi desassemblado e 32-bit não foi testado.
+Desempenho (S2.6, código da 0.2.0; os anéis não foram medidos de novo na 0.2.1 nem na 0.2.2): paridade com o Relay `v1.2.0` em `net9.0` com 20 linhas PASS e 1 apenas WARN (`SpscRing<T>` `RoundTrip`, capacidade 64, razão 1,275); `net10.0` é apenas registrado. Leitura do `SeqLock`: 0,440 / 0,453 ns (`net9.0` / `net10.0`). `FixedString16.Length`: no máximo 1,601 / 1,789 ns. `HfClock.UtcNanos` − `NowTicks`: PASS em `net9.0` (+1,656 ns) e PASS-with-noise em `net10.0`. Escopo verificado: as provas R7 (disassembly) e os testes de estresse rodaram só em x64, ARM64 não foi desassemblado e 32-bit não foi testado.
 <!-- /auto:resumo-ptbr -->
 
 <!-- doc-links:auto -->
