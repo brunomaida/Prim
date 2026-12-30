@@ -50,7 +50,7 @@ Since 2026-12-17 the ring suites `SpscRingBench` and `MpscRingBench`, and `SpscS
 |---|---|
 | Baseline | frozen copy of Relay `v1.2.0` in `benchmarks/Prim.Benchmarks/Baselines/` (`RelaySpscRingBuffer`, `RelayMpscRingBuffer`); edits only namespace, type names and `NativeBuffer.*` to `NativeMemory.*` |
 | Comparison | in-run: each category holds a Relay method (`Baseline = true`) and a Prim method with the same body, so ratio = Prim mean / Relay mean from one process, one JIT state |
-| Job | `DefaultJob`, `[MemoryDiagnoser]`, one run per TFM; payload `Entry64`, `Capacity` 64 / 1024 / 65536 (L1 / L2 / L3 spill) |
+| Job | `DefaultJob`, `[MemoryDiagnoser]`, one run per TFM; payload `Entry64`, `Capacity` 64 / 1024 / 65536 (L1 / L2 / L3 spill); `SpscSmallBatchBench` 1024 only |
 | Sub-ns ops | `TryConsume_Empty`, `TryPublish_Full`, `SpscRing` `RoundTrip` and `MpscRing` `RoundTrip_NoContention` loop x1024 with `OperationsPerInvoke` on both sides |
 | Gate | `net9.0` only: ratio ≤ 1.05 PASS, ≤ 1.15 WARN, above FAIL (same 5 / 15 % tiers). This is the only timing gate of the ring suites, checked by hand. `net10.0` is recorded, never compared with `net9.0` |
 | Record only | Prim-only rows without a Relay baseline (`MpscRing` `RoundTrip_Batch32`: Relay v1.2.0 has no MPSC batch publish). `MpscRingContendedBench` (2 and 4 producers, one consumer, ns per item, 400 000 items per invocation) |
@@ -114,7 +114,7 @@ Scope: x64 only. ARM64 is not disassembled and relies on the `Volatile.Write` re
 ## Machine block
 `bench-history-cli.py gate --repo .` reads the block below. It checks drift and new allocations only, both on gated ids only. A new allocation is a row that was at 0 B/op in the previous run and is above 0 in the latest. It does not evaluate the clock budget or the ring parity ratio; read those from the run reports.
 
-Before `pack`, check allocations on the ungated Prim rows by hand in each run report: `UnidBench`, `FixedPointBench`, `FixedStringBench` `Length32` and `Equals16`, `SeqLockBench.WriteRound`, `SpscRingBench` `Prim_*`, `MpscRingBench` `Prim_*` and `PrimOnly_*`, `MpscRingContendedBench` and `SpinWaiterBench`.
+Before `pack`, check allocations on the ungated Prim rows by hand in each run report: `UnidBench`, `FixedPointBench`, `FixedStringBench` `Length32` and `Equals16`, `SeqLockBench.WriteRound`, `SpscRingBench` and `SpscSmallBatchBench` `Prim_*`, `MpscRingBench` `Prim_*` and `PrimOnly_*`, `MpscRingContendedBench` and `SpinWaiterBench`.
 
 | Knob | Value | Meaning |
 |---|---|---|

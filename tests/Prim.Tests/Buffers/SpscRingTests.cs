@@ -154,6 +154,33 @@ public sealed unsafe class SpscRingTests
         }
     }
 
+    // Both counts are above 8 items, so the span path is the one limited by free space and by the destination.
+    [Fact]
+    public void SpscRing_LargeBatch_EveryStartOffset_LimitedByFreeSpaceAndByDest()
+    {
+        const int Capacity = 32;
+        var batch = new long[16];
+        var dest = new long[Capacity];
+        for (int offset = 0; offset < Capacity; offset++)
+        {
+            using var ring = new SpscRing<long>(Capacity);
+            for (int i = 0; i < offset; i++)
+            {
+                ring.TryPublish(0).Should().BeTrue();
+                ring.TryConsume(out _).Should().BeTrue();
+            }
+            for (int i = 0; i < 20; i++)
+                ring.TryPublish(i).Should().BeTrue();
+            for (int i = 0; i < batch.Length; i++) batch[i] = 20 + i;
+
+            ring.TryPublishBatch(batch).Should().Be(12, "offset {0}: only 12 slots are free", offset);
+            ring.TryConsumeBatch(dest.AsSpan(0, 12)).Should().Be(12, "offset {0}: dest holds 12", offset);
+            ring.TryConsumeBatch(dest.AsSpan(12)).Should().Be(20, "offset {0}: the rest", offset);
+            for (int i = 0; i < Capacity; i++)
+                dest[i].Should().Be(i, "offset {0}, item {1}", offset, i);
+        }
+    }
+
     [Fact]
     public void SpscRing_Batch_ExactlyAtEnd_NoSecondSegment()
     {

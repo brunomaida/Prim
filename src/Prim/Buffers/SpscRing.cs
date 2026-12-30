@@ -14,7 +14,7 @@ namespace Prim.Buffers;
 /// <typeparam name="T">Unmanaged element type.</typeparam>
 public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
 {
-    private const int LoopCopyMax = 8;   // up to this many items, a loop beats the span copy call
+    private const int LoopCopyMax = 8;   // measured with 64 B items: the loop wins on net9.0, ties with spans on net10.0
 
     private T*  _basePtr;                // null after Dispose: a use after Dispose faults at a null-page address
     private int _mask;                   // 0 after Dispose: every slot index maps to null + 0
@@ -127,8 +127,9 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
         if (basePtr == null) ThrowDisposed();
         if (n <= LoopCopyMax)
         {
+            int mask = _mask;   // a local: the JIT reloads the field after every store
             for (int i = 0; i < n; i++)
-                dest[i] = basePtr[(head + i) & _mask];
+                dest[i] = basePtr[(head + i) & mask];
         }
         else
         {
@@ -196,8 +197,9 @@ public sealed unsafe class SpscRing<T> : IDisposable where T : unmanaged
         if (basePtr == null) ThrowDisposed();
         if (n <= LoopCopyMax)
         {
+            int mask = _mask;   // a local: the JIT reloads the field after every store
             for (int i = 0; i < n; i++)
-                basePtr[(tail + i) & _mask] = items[i];
+                basePtr[(tail + i) & mask] = items[i];
         }
         else
         {
