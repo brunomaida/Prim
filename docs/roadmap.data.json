@@ -6,7 +6,7 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2027-01-01",
+    "end": "2027-01-02",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
@@ -19,7 +19,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 40,
+    "progress": 43,
     "docs": [],
     "children": [
       {
@@ -312,7 +312,7 @@
         "type": "phase",
         "name": "Prim 0.2.1 publication and owner-machine steps",
         "start": "2026-12-26",
-        "end": "2027-01-01",
+        "end": "2027-01-02",
         "status": "wip",
         "statusLabel": "In Progress",
         "tags": [
@@ -321,7 +321,7 @@
           "review",
           "scaffold"
         ],
-        "progress": 20,
+        "progress": 30,
         "docs": [],
         "children": [
           {
@@ -400,6 +400,26 @@
             "end_synthetic": false,
             "version": "Unreleased",
             "verBadge": null
+          },
+          {
+            "id": "S4.4",
+            "type": "spec",
+            "name": "SpscRing small-batch copy cost",
+            "start": "2026-12-31",
+            "end": "2027-01-02",
+            "status": "wip",
+            "statusLabel": "In Progress",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 60,
+            "docs": [],
+            "reason": "batches of 4 read about 1.4 times slower than Relay's ring in the Relay S29 A/B (cloud): the second span copy runs even when it is empty; owner OK 2026-12-30; blocks the Relay S29 merge",
+            "is_branch": false,
+            "start_synthetic": true,
+            "end_synthetic": true,
+            "version": "Unreleased",
+            "verBadge": null
           }
         ]
       },
@@ -408,7 +428,7 @@
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2027-01-01",
+        "end": "2027-01-02",
         "statusLabel": "Reference",
         "tags": [
           "bdn",
