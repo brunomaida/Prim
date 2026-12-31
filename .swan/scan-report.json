@@ -1,0 +1,588 @@
+{
+  "repo": "prim",
+  "counts": {
+    "deps.json": 2,
+    "edges.jsonl": 454,
+    "nodes.jsonl": 811,
+    "ports.found.json": 287
+  },
+  "areas": [
+    {
+      "path": "benchmarks/Prim.Benchmarks/Prim.Benchmarks.csproj",
+      "mode": "semantic",
+      "generatedTrees": 0
+    },
+    {
+      "path": "src/Prim/Prim.csproj",
+      "mode": "semantic",
+      "generatedTrees": 1
+    },
+    {
+      "path": "tests/Prim.Tests/Prim.Tests.csproj",
+      "mode": "semantic",
+      "generatedTrees": 0
+    }
+  ],
+  "solutions": [
+    "Prim.sln"
+  ],
+  "diagnostics": [],
+  "changedNodes": [],
+  "changedRoutes": [],
+  "externalCalls": [
+    {
+      "id": "prim.benchmarkdotnet.benchmarkdotnet.running.benchmarkswitcher.fromassembly",
+      "calls": 1
+    },
+    {
+      "id": "prim.benchmarkdotnet.benchmarkdotnet.running.benchmarkswitcher.run",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-2ec45e",
+      "calls": 6
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-322594",
+      "calls": 57
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-323d96",
+      "calls": 6
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-49e83e",
+      "calls": 3
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-635c7a",
+      "calls": 2
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-aa2337",
+      "calls": 20
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-aa4581",
+      "calls": 5
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-c08aea",
+      "calls": 15
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-cd0e65",
+      "calls": 13
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-d51138",
+      "calls": 11
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-e944a2",
+      "calls": 68
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.assertionextensions.should-fc4775",
+      "calls": 60
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.collections.genericcollectionassertions.allbeequivalentto-e646bb",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.collections.genericcollectionassertions.beempty",
+      "calls": 9
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.collections.genericcollectionassertions.contain-e568b1",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.collections.genericcollectionassertions.contain-ec6695",
+      "calls": 2
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.collections.genericcollectionassertions.containsingle-27f994",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.collections.genericcollectionassertions.havecount-274eef",
+      "calls": 2
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.collections.genericcollectionassertions.notcontain-32247f",
+      "calls": 3
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.collections.genericcollectionassertions.notcontain-f672eb",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.collections.genericcollectionassertions.onlycontain",
+      "calls": 5
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.collections.stringcollectionassertions.equal-1bca86",
+      "calls": 2
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.enumassertionsextensions.should-f429d0",
+      "calls": 5
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.exceptionassertionsextensions.withparametername-58a7b3",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.fluentactions.invoking-aa6f8b",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numeric.comparabletypeassertions.be",
+      "calls": 5
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numeric.numericassertions.be-96399d",
+      "calls": 102
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numeric.numericassertions.begreaterthan",
+      "calls": 3
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numeric.numericassertions.begreaterthanorequalto",
+      "calls": 7
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numeric.numericassertions.beinrange",
+      "calls": 2
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numeric.numericassertions.belessthan",
+      "calls": 2
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numeric.numericassertions.belessthanorequalto",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numeric.numericassertions.bepositive",
+      "calls": 3
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numeric.numericassertions.notbe-fed243",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numericassertionsextensions.beapproximately-0c606b",
+      "calls": 2
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.numericassertionsextensions.becloseto-c00e22",
+      "calls": 3
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.primitives.booleanassertions.befalse",
+      "calls": 19
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.primitives.booleanassertions.betrue",
+      "calls": 48
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.primitives.enumassertions.be-16a919",
+      "calls": 5
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.primitives.objectassertions.be-235f8c",
+      "calls": 4
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.primitives.referencetypeassertions.benull",
+      "calls": 3
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.primitives.referencetypeassertions.notbenull",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.primitives.stringassertions.be",
+      "calls": 16
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.primitives.stringassertions.notbenullorempty",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.primitives.stringassertions.notendwith",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.primitives.stringassertions.notstartwith",
+      "calls": 1
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.specialized.delegateassertions.notthrow-054e0c",
+      "calls": 2
+    },
+    {
+      "id": "prim.fluentassertions.fluentassertions.specialized.delegateassertions.throw",
+      "calls": 19
+    },
+    {
+      "id": "prim.xunit.abstractions.xunit.abstractions.itestoutputhelper.writeline-831818",
+      "calls": 1
+    }
+  ],
+  "ambiguous": [],
+  "duplicate": [
+    "scan.in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies.out.system.diagnostics.process.start.99923e20, scan.in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies.out.system.io.directory.createdirectory.99923e20, scan.in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies.out.system.io.directory.delete.99923e20, scan.in.system.environment.getenvironmentvariable.out.system.diagnostics.process.start.99923e20, scan.in.system.io.directory.getfiles.out.system.diagnostics.process.start.99923e20",
+    "scan.in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj.out.system.io.directory.createdirectory.9ab353e1, scan.in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj.out.system.io.directory.delete.9ab353e1, scan.in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj.out.system.io.file.writealltext.9ab353e1"
+  ],
+  "retired": [],
+  "unresolved": [],
+  "partial": [],
+  "authoredEdgeMatches": [],
+  "equivalentMatches": [],
+  "portGaps": [
+    "found-undeclared in.autogeneratedprogram.main.system.string-array",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringbench.globalcleanup",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringbench.globalsetup",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringbench.prim_roundtrip_nocontention",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringbench.prim_tryconsume_empty",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringbench.prim_trypublish_full",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringbench.primonly_roundtrip_batch32",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringbench.relay_roundtrip_nocontention",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringbench.relay_tryconsume_empty",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringbench.relay_trypublish_full",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringcontendedbench.drain",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringcontendedbench.globalcleanup",
+    "found-undeclared in.prim.benchmarks.buffers.mpscringcontendedbench.globalsetup",
+    "found-undeclared in.prim.benchmarks.buffers.primmpscroundtripdisasm.globalcleanup",
+    "found-undeclared in.prim.benchmarks.buffers.primmpscroundtripdisasm.globalsetup",
+    "found-undeclared in.prim.benchmarks.buffers.primmpscroundtripdisasm.publishconsume",
+    "found-undeclared in.prim.benchmarks.buffers.primspscbatchdisasm.globalcleanup",
+    "found-undeclared in.prim.benchmarks.buffers.primspscbatchdisasm.globalsetup",
+    "found-undeclared in.prim.benchmarks.buffers.primspscbatchdisasm.publishbatch32",
+    "found-undeclared in.prim.benchmarks.buffers.relayspscbatchdisasm.globalcleanup",
+    "found-undeclared in.prim.benchmarks.buffers.relayspscbatchdisasm.globalsetup",
+    "found-undeclared in.prim.benchmarks.buffers.relayspscbatchdisasm.publishbatch32",
+    "found-undeclared in.prim.benchmarks.buffers.spscringbench.globalcleanup",
+    "found-undeclared in.prim.benchmarks.buffers.spscringbench.globalsetup",
+    "found-undeclared in.prim.benchmarks.buffers.spscringbench.prim_roundtrip",
+    "found-undeclared in.prim.benchmarks.buffers.spscringbench.prim_roundtrip_batch32",
+    "found-undeclared in.prim.benchmarks.buffers.spscringbench.prim_tryconsume_empty",
+    "found-undeclared in.prim.benchmarks.buffers.spscringbench.prim_trypublish_full",
+    "found-undeclared in.prim.benchmarks.buffers.spscringbench.relay_roundtrip",
+    "found-undeclared in.prim.benchmarks.buffers.spscringbench.relay_roundtrip_batch32",
+    "found-undeclared in.prim.benchmarks.buffers.spscringbench.relay_tryconsume_empty",
+    "found-undeclared in.prim.benchmarks.buffers.spscringbench.relay_trypublish_full",
+    "found-undeclared in.prim.benchmarks.buffers.spscsmallbatchbench.globalcleanup",
+    "found-undeclared in.prim.benchmarks.buffers.spscsmallbatchbench.globalsetup",
+    "found-undeclared in.prim.benchmarks.buffers.spscsmallbatchbench.prim_roundtrip",
+    "found-undeclared in.prim.benchmarks.buffers.spscsmallbatchbench.relay_roundtrip",
+    "found-undeclared in.prim.benchmarks.identity.unidbench.newid_manualclock",
+    "found-undeclared in.prim.benchmarks.identity.unidbench.newid_systemclock",
+    "found-undeclared in.prim.benchmarks.identity.unidbench.setup",
+    "found-undeclared in.prim.benchmarks.numerics.fixedpointbench.divide_fastpath",
+    "found-undeclared in.prim.benchmarks.numerics.fixedpointbench.divide_int128path",
+    "found-undeclared in.prim.benchmarks.numerics.fixedpointbench.multiply_fastpath",
+    "found-undeclared in.prim.benchmarks.numerics.fixedpointbench.multiply_int128path",
+    "found-undeclared in.prim.benchmarks.sync.primseqlockreaddisasm.globalsetup",
+    "found-undeclared in.prim.benchmarks.sync.primseqlockreaddisasm.read",
+    "found-undeclared in.prim.benchmarks.sync.seqlockbench.globalsetup",
+    "found-undeclared in.prim.benchmarks.sync.seqlockbench.plainread",
+    "found-undeclared in.prim.benchmarks.sync.seqlockbench.primread",
+    "found-undeclared in.prim.benchmarks.sync.seqlockbench.waveread",
+    "found-undeclared in.prim.benchmarks.sync.seqlockbench.writeround",
+    "found-undeclared in.prim.benchmarks.sync.waveseqlockreaddisasm.globalsetup",
+    "found-undeclared in.prim.benchmarks.sync.waveseqlockreaddisasm.read",
+    "found-undeclared in.prim.benchmarks.text.fixedstringbench.equals16",
+    "found-undeclared in.prim.benchmarks.text.fixedstringbench.globalsetup",
+    "found-undeclared in.prim.benchmarks.text.fixedstringbench.length16",
+    "found-undeclared in.prim.benchmarks.text.fixedstringbench.length32",
+    "found-undeclared in.prim.benchmarks.threading.spinwaiterbench.busyspin_wait",
+    "found-undeclared in.prim.benchmarks.threading.spinwaiterbench.spinthenyield_wait",
+    "found-undeclared in.prim.benchmarks.time.hfclockbench.nowticks",
+    "found-undeclared in.prim.benchmarks.time.hfclockbench.stopwatchgettimestamp",
+    "found-undeclared in.prim.benchmarks.time.hfclockbench.utcnanos",
+    "found-undeclared in.prim.buffers.mpscring-1.dispose",
+    "found-undeclared in.prim.buffers.mpscring-1.prefaultandlock",
+    "found-undeclared in.prim.buffers.mpscring-1.reset",
+    "found-undeclared in.prim.buffers.mpscring-1.tryconsume.-0-",
+    "found-undeclared in.prim.buffers.mpscring-1.tryconsumebatch.system.span--0-",
+    "found-undeclared in.prim.buffers.mpscring-1.trypublish.-0-",
+    "found-undeclared in.prim.buffers.mpscring-1.trypublishbatch.system.readonlyspan--0-",
+    "found-undeclared in.prim.buffers.nativebuffer.alloczeroedaligned.system.uintptr.system.uintptr",
+    "found-undeclared in.prim.buffers.nativebuffer.freealigned.system.void-.system.uintptr",
+    "found-undeclared in.prim.buffers.spscring-1.committail.system.int64",
+    "found-undeclared in.prim.buffers.spscring-1.dispose",
+    "found-undeclared in.prim.buffers.spscring-1.prefaultandlock",
+    "found-undeclared in.prim.buffers.spscring-1.reset",
+    "found-undeclared in.prim.buffers.spscring-1.tryconsume.-0-",
+    "found-undeclared in.prim.buffers.spscring-1.tryconsumebatch.system.span--0-",
+    "found-undeclared in.prim.buffers.spscring-1.trypublish.-0-",
+    "found-undeclared in.prim.buffers.spscring-1.trypublishbatch.system.readonlyspan--0-",
+    "found-undeclared in.prim.buffers.spscring-1.tryreservetail.system.int64-",
+    "found-undeclared in.prim.buffers.spscring-1.writeslot.system.int64.-0-",
+    "found-undeclared in.prim.identity.unid.compareto.prim.identity.unid",
+    "found-undeclared in.prim.identity.unid.equals.prim.identity.unid",
+    "found-undeclared in.prim.identity.unid.fromguidhash.system.guid",
+    "found-undeclared in.prim.identity.unid.newid.prim.time.iclock",
+    "found-undeclared in.prim.identity.unid.parse.system.readonlyspan-system.char-",
+    "found-undeclared in.prim.identity.unid.tostring.system.string.system.iformatprovider",
+    "found-undeclared in.prim.identity.unid.tryparse.system.readonlyspan-system.char-.prim.identity.unid-",
+    "found-undeclared in.prim.numerics.fixedpoint.divide.system.int64.system.int64.system.int64",
+    "found-undeclared in.prim.numerics.fixedpoint.fromdouble.system.double.system.int64",
+    "found-undeclared in.prim.numerics.fixedpoint.fromdoublebypower.system.double.system.byte",
+    "found-undeclared in.prim.numerics.fixedpoint.multiply.system.int64.system.int64.system.int64",
+    "found-undeclared in.prim.numerics.fixedpoint.scaleof.system.byte",
+    "found-undeclared in.prim.numerics.fixedpoint.todouble.system.int64.system.int64",
+    "found-undeclared in.prim.numerics.fixedpoint.todoublebypower.system.int64.system.byte",
+    "found-undeclared in.prim.sync.seqlock.beginread",
+    "found-undeclared in.prim.sync.seqlock.beginwrite",
+    "found-undeclared in.prim.sync.seqlock.endwrite",
+    "found-undeclared in.prim.sync.seqlock.tryendread.system.int64",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a10_publicapisnapshot_isenforcedatbuild",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a11_packageid_assemblyname_rootnamespace_dirname_areequal",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a2_referencedassemblies_arebclonly",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a3_datetimenowortoday_neverinreposource_withpositivecontrol",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a3_datetimeutcnow_onlyinutcanchor_withpositivecontrol",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a3_tryconfigure_neverinlibrarysource",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a4_nativememory_onlyinnativebuffer_withpositivecontrol",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a5_primtypes_havenofinalizers",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a6_referencedassemblies_excludesystemlinq",
+    "found-undeclared in.prim.tests.architecture.architecturetests.a7_names_avoidbclinstrumentsandreservedaffixes",
+    "found-undeclared in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj",
+    "found-undeclared in.prim.tests.buffers.layouttests.a8_fixedstring16_is32bytes",
+    "found-undeclared in.prim.tests.buffers.layouttests.a8_fixedstring32_is64bytes",
+    "found-undeclared in.prim.tests.buffers.layouttests.a8_paddedlong_is128bytes_valueat64",
+    "found-undeclared in.prim.tests.buffers.layouttests.a8_seqlock_is128bytes",
+    "found-undeclared in.prim.tests.buffers.layouttests.a8_unid_is8bytes",
+    "found-undeclared in.prim.tests.buffers.layouttests.spscring_objectsize_matchesrelayring",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_bytering_flagssitatstride68",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_capacitynotpoweroftwo_throws.system.int32",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_disposetwice_doesnotthrow",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_footprint_iscapacitytimesstride",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_prefaultandlock_ringstillusable",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_publishconsume_preservesfifo",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_reset_clearsflagsandemptiesring",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_slotoffsets_flagatzero_valueat64",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_tryconsume_slotreuse_deliverscorrectvalues",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_tryconsume_whenempty_returnsfalse",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_tryconsume_zeroesslotforreuse",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_tryconsumebatch_acrosswrap_zeroeswrappedslots",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_tryconsumebatch_emptydest_returnszero",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_tryconsumebatch_shortdest_drainspartially",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_tryconsumebatch_stopsatunflaggedslot_leavesitspayload",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_tryconsumebatch_zeroesconsumedslotsonly",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_trypublish_whenfull_returnsfalse",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_trypublishafterdispose_throwsnullreferenceexception",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_trypublishbatch_acrosswrap_preservesorder",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_trypublishbatch_emptyspan_returnszero",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_trypublishbatch_fastpathonemptyring_publishesall",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_trypublishbatch_largerthancapacity_claimscapacity",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_trypublishbatch_nearlyfull_claimsonlyfreeslots",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_trypublishbatch_whenfull_returnszero",
+    "found-undeclared in.prim.tests.buffers.mpscringtests.mpscring_useafterdisposeoflargering_throwsnullreferenceexception",
+    "found-undeclared in.prim.tests.buffers.nativebuffertests.nativebuffer_alloczeroedaligned_afterdirtyfree_returnszeroedblock",
+    "found-undeclared in.prim.tests.buffers.nativebuffertests.nativebuffer_alloczeroedaligned_badalignment_throws.system.int32",
+    "found-undeclared in.prim.tests.buffers.nativebuffertests.nativebuffer_alloczeroedaligned_boundaryalignment_returnsalignedblock.system.int32",
+    "found-undeclared in.prim.tests.buffers.nativebuffertests.nativebuffer_alloczeroedaligned_returns64alignedzeroedblock",
+    "found-undeclared in.prim.tests.buffers.nativebuffertests.nativebuffer_alloczeroedaligned_zerobytes_throws",
+    "found-undeclared in.prim.tests.buffers.nativebuffertests.nativebuffer_freealignednull_leavesbytesoutstandingunchanged",
+    "found-undeclared in.prim.tests.buffers.ringconstrainttests.a9_ringt_isunmanaged.system.type",
+    "found-undeclared in.prim.tests.buffers.ringstresstests.mpscring_fourproducers_preserveperproducerorder",
+    "found-undeclared in.prim.tests.buffers.ringstresstests.spscring_trypublishbatch_twothreads_preservesorderandpayload",
+    "found-undeclared in.prim.tests.buffers.spscringtests.nativebuffer_bytesoutstanding_zeroafterdispose",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_batch_everystartoffset_preservesorderandneighbours.system.int32",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_batch_exactlyatend_nosecondsegment",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_batchafterdisposeoflargering_throwsnullreferenceexception",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_capacitynotpoweroftwo_throws.system.int32",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_disposetwice_doesnotthrow",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_footprint_iscapacitytimessizeoft",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_largebatch_everystartoffset_limitedbyfreespaceandbydest",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_prefaultandlock_ringstillusable",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_publishconsume_preservesfifo",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_reservewritecommit_publishesoneitem",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_reset_emptiesring",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_tryconsume_whenempty_returnsfalse",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_tryconsumebatch_acrosswrap_preservesorder",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_tryconsumebatch_emptydest_returnszero",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_tryconsumebatch_shortdest_drainspartially",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_trypublish_whenfull_returnsfalse",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_trypublishafterdispose_throwsnullreferenceexception",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_trypublishbatch_acrosswrap_preservesorder",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_trypublishbatch_emptyspan_returnszero",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_trypublishbatch_nearlyfull_publishesonlyfreeslots",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_trypublishbatch_whenfull_returnszero",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_tryreservetail_whenfull_returnsfalse",
+    "found-undeclared in.prim.tests.buffers.spscringtests.spscring_useafterdisposeoflargering_throwsnullreferenceexception",
+    "found-undeclared in.prim.tests.identity.unidjsontests.unid_json_invalidstring_throwsjsonexception.system.string",
+    "found-undeclared in.prim.tests.identity.unidjsontests.unid_json_matcheswavegolden_onread.system.string.system.int64",
+    "found-undeclared in.prim.tests.identity.unidjsontests.unid_json_matcheswavegolden_onwrite.system.int64.system.string",
+    "found-undeclared in.prim.tests.identity.unidjsontests.unid_json_nonstringtoken_throwsjsonexception.system.string",
+    "found-undeclared in.prim.tests.identity.unidtests.newid_callstalledforonecounterwrap_doesnotrepeatid",
+    "found-undeclared in.prim.tests.identity.unidtests.newid_epochcrossedoneveryclockread_restartswithoutstackgrowth",
+    "found-undeclared in.prim.tests.identity.unidtests.newid_fourthreadsadvancingclock_noduplicates",
+    "found-undeclared in.prim.tests.identity.unidtests.unid_compareto_isunsigned",
+    "found-undeclared in.prim.tests.identity.unidtests.unid_newid_nullclock_throws",
+    "found-undeclared in.prim.tests.identity.unidtests.unid_parsetostring_roundtrips.system.string",
+    "found-undeclared in.prim.tests.identity.unidtests.unid_tryparse_badinput_returnsfalse.system.string",
+    "found-undeclared in.prim.tests.identity.unidtests.unidgenerator_usesinjectedclock",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fixedpoint_int128path_matcheswaveharness.system.boolean.system.int64.system.int64.system.int64.system.int64",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fixedpoint_matcheswavegoldens_divide.system.int64.system.int64.system.int64.system.int64",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fixedpoint_matcheswavegoldens_fromdouble.system.double.system.int64.system.int64",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fixedpoint_matcheswavegoldens_fromdouble_decimalpower.system.double.system.byte.system.int64",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fixedpoint_matcheswavegoldens_multiply.system.int64.system.int64.system.int64.system.int64",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fixedpoint_matcheswavegoldens_scaleconstants",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fixedpoint_matcheswavegoldens_scaleof.system.byte.system.int64",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fixedpoint_matcheswavegoldens_scaleof_outofrange",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fixedpoint_matcheswavegoldens_todouble.system.int64.system.int64.system.double",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fixedpoint_matcheswavegoldens_todouble_decimalpower.system.int64.system.byte.system.double",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.fromdouble_intliteral_bindstoscaleoverload",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.rounding_oddornegativedivisor_roundshalfawayfromzero.system.boolean.system.int64.system.int64.system.int64.system.int64",
+    "found-undeclared in.prim.tests.numerics.fixedpointtests.todouble_intliteral_bindstoscaleoverload",
+    "found-undeclared in.prim.tests.sync.seqlockstresstests.seqlock_harness_detectsbrokenlock",
+    "found-undeclared in.prim.tests.sync.seqlockstresstests.seqlock_onewriterfourreaders_nevervalidateatorncopy",
+    "found-undeclared in.prim.tests.sync.seqlocktests.seqlock_beginread_nowriter_returnseven",
+    "found-undeclared in.prim.tests.sync.seqlocktests.seqlock_beginwrite_makessequenceodd_endwriteeven",
+    "found-undeclared in.prim.tests.sync.seqlocktests.seqlock_hasnostaticfields",
+    "found-undeclared in.prim.tests.sync.seqlocktests.seqlock_tryendread_nowritebetween_returnstrue",
+    "found-undeclared in.prim.tests.sync.seqlocktests.seqlock_tryendread_writebetween_returnsfalse",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring16_asspan_inreceiver_aliasesinstance",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring16_equals_comparesallchars_tailmustbezero",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring16_equals_samecontent_true_differentcontent_false",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring16_length_empty_iszero",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring16_length_full_iscapacity",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring16_tostring_returnssignificantchars",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring16_write_embeddednul_equalsdifferswhilelengthstringhashmatch",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring16_write_longer_truncatesatcapacity",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring16_write_shorter_returnslengthandclearstail",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring32_asspan_inreceiver_aliasesinstance",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring32_equals_comparesallchars_tailmustbezero",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring32_equals_samecontent_true_differentcontent_false",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring32_length_empty_iszero",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring32_length_full_iscapacity",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring32_tostring_returnssignificantchars",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring32_write_embeddednul_equalsdifferswhilelengthstringhashmatch",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring32_write_longer_truncatesatcapacity",
+    "found-undeclared in.prim.tests.text.fixedstringtests.fixedstring32_write_shorter_returnslengthandclearstail",
+    "found-undeclared in.prim.tests.threading.cputopologytests.cputopology_logicalcount_isatleastprocessorcount",
+    "found-undeclared in.prim.tests.threading.cputopologytests.cputopology_querynative_onwindowsandlinux_returnspositive",
+    "found-undeclared in.prim.tests.threading.spinwaitertests.spinwaiter_default_waitsasbusyspin",
+    "found-undeclared in.prim.tests.threading.spinwaitertests.spinwaiter_hasnostaticfields",
+    "found-undeclared in.prim.tests.threading.spinwaitertests.spinwaiter_isvaluetype",
+    "found-undeclared in.prim.tests.threading.spinwaitertests.spinwaiter_spinthenyield_1024waits_complete",
+    "found-undeclared in.prim.tests.threading.spinwaitertests.spinwaiter_undefinedpolicy_throws",
+    "found-undeclared in.prim.tests.threading.spinwaitertests.spinwaiter_wait_allocatesnothing.prim.threading.spinpolicy",
+    "found-undeclared in.prim.tests.threading.threadaffinitytests.threadaffinity_cpu64_returnsunsupported",
+    "found-undeclared in.prim.tests.threading.threadaffinitytests.threadaffinity_cpuoutsideprocessaffinity_returnsinvalidcpu",
+    "found-undeclared in.prim.tests.threading.threadaffinitytests.threadaffinity_firstallowedcpu_returnsok",
+    "found-undeclared in.prim.tests.threading.threadaffinitytests.threadaffinity_negativecpu_returnsinvalidcpu",
+    "found-undeclared in.prim.tests.threading.threadaffinitytests.threadaffinity_trypin_neverthrows.system.int32",
+    "found-undeclared in.prim.tests.time.hfclockendurancetests.hfclock_utcnanos_neverdecreases_longrun",
+    "found-undeclared in.prim.tests.time.hfclocktickstests.hfclock_frequency_equalsstopwatchfrequency",
+    "found-undeclared in.prim.tests.time.hfclocktickstests.hfclock_nowticks_liesbetweenstopwatchreads",
+    "found-undeclared in.prim.tests.time.hfclocktickstests.hfclock_tickstonanos_convertsperfrequency.system.int64.system.int64.system.int64",
+    "found-undeclared in.prim.tests.time.hfclocktickstests.hfclock_tickstonanos_publicmatchesinternalathostfrequency",
+    "found-undeclared in.prim.tests.time.hfclockutctests.hfclock_nanostoticks_convertsperfrequency.system.int64.system.int64.system.int64",
+    "found-undeclared in.prim.tests.time.hfclockutctests.hfclock_tryconfigure_afterfirstutcread_returnsfalse",
+    "found-undeclared in.prim.tests.time.hfclockutctests.hfclock_tryconfigure_invalidpolicy_throws.prim.time.resyncmode.system.int32",
+    "found-undeclared in.prim.tests.time.hfclockutctests.hfclock_utcnanos_matchessystemutcwithin5ms",
+    "found-undeclared in.prim.tests.time.hfclockutctests.hfclock_utcnanos_neverdecreases",
+    "found-undeclared in.prim.tests.time.hfclockutctests.systemclock_readsthehfclockanchor",
+    "found-undeclared in.prim.tests.time.manualclocktests.manualclock_advance_movesnowticksandutcnanostogether",
+    "found-undeclared in.prim.tests.time.manualclocktests.manualclock_advance_negative_throws",
+    "found-undeclared in.prim.tests.time.manualclocktests.manualclock_advance_overflow_throwsandneverwraps",
+    "found-undeclared in.prim.tests.time.manualclocktests.manualclock_setutcnanos_backwards_throws",
+    "found-undeclared in.prim.tests.time.manualclocktests.manualclock_setutcnanos_forward_sets",
+    "found-undeclared in.prim.tests.time.policygatetests.policygate_seal_withoutconfigure_returnsdefault",
+    "found-undeclared in.prim.tests.time.policygatetests.policygate_tryconfigure_afterseal_returnsfalseandkeepspolicy",
+    "found-undeclared in.prim.tests.time.policygatetests.policygate_tryconfigure_beforeseal_returnstrueandsealreturnsit",
+    "found-undeclared in.prim.tests.time.utcanchortests.utcanchor_marginticks_isonemicrosecondathostfrequency",
+    "found-undeclared in.prim.tests.time.utcanchortests.utcanchor_project_beforeorigin_holdsflat",
+    "found-undeclared in.prim.tests.time.utcanchortests.utcanchor_reanchor_aheadsample_istaken",
+    "found-undeclared in.prim.tests.time.utcanchortests.utcanchor_reanchor_behindbeyondcap_holdsonlythecap",
+    "found-undeclared in.prim.tests.time.utcanchortests.utcanchor_reanchor_behindsample_holdsthenconverges",
+    "found-undeclared in.prim.tests.time.utcanchortests.utcanchor_reanchor_exactsamplewithmargin_keepsthesameline",
+    "found-undeclared in.prim.tests.time.utcanchortests.utcanchor_reanchor_newreadsfromtpubminusmargin_neverbelowoldreadstotpubplusmargin.system.boolean.system.double.system.int64.system.int64",
+    "found-undeclared in.prim.tests.time.utcanchortests.utcanchor_reanchor_sampleduringhold_nevergoesbelowtheheldvalue",
+    "found-undeclared in.prim.tests.time.utcanchortests.utcanchor_selectmingap_pickssmallestbracketmidpoint",
+    "found-undeclared in.prim.tests.time.utcanchortests.utcanchor_selectmingap_tiekeepsfirstsample",
+    "found-undeclared in.prim.text.fixedstring16.asspan",
+    "found-undeclared in.prim.text.fixedstring16.equals.prim.text.fixedstring16",
+    "found-undeclared in.prim.text.fixedstring16.write.system.readonlyspan-system.char-",
+    "found-undeclared in.prim.text.fixedstring32.asspan",
+    "found-undeclared in.prim.text.fixedstring32.equals.prim.text.fixedstring32",
+    "found-undeclared in.prim.text.fixedstring32.write.system.readonlyspan-system.char-",
+    "found-undeclared in.prim.threading.spinwaiter.reset",
+    "found-undeclared in.prim.threading.spinwaiter.wait",
+    "found-undeclared in.prim.threading.threadaffinity.trypin.system.int32",
+    "found-undeclared in.prim.time.hfclock.tickstonanos.system.int64",
+    "found-undeclared in.prim.time.hfclock.tryconfigure.prim.time.resyncpolicy-",
+    "found-undeclared in.prim.time.manualclock.advance.system.int64",
+    "found-undeclared in.prim.time.manualclock.setutcnanos.system.int64",
+    "found-undeclared in.system.environment.getenvironmentvariable",
+    "found-undeclared in.system.io.directory.enumeratefiles",
+    "found-undeclared in.system.io.directory.getfiles",
+    "found-undeclared in.system.io.file.readalltext",
+    "found-undeclared out.system.diagnostics.process.start",
+    "found-undeclared out.system.io.directory.createdirectory",
+    "found-undeclared out.system.io.directory.delete",
+    "found-undeclared out.system.io.file.writealltext"
+  ],
+  "portMatches": [],
+  "portLinks": [],
+  "portLinksRefused": [],
+  "keptMigratedOnIdCollision": [],
+  "symbolLost": [],
+  "unmapped": [],
+  "relinksNotApplied": [],
+  "notes": [
+    "the working tree is not checked for uncommitted changes"
+  ],
+  "coverage": {
+    "entries": 283,
+    "exits": 4,
+    "reachable": 10,
+    "covered": 10,
+    "coveredByEndpointsOnly": 0,
+    "uncovered": [],
+    "uncoveredOnNoSimplePath": [],
+    "endpointsOnly": []
+  },
+  "routeCounts": {
+    "active": 8,
+    "ambiguous": 0,
+    "new": 0,
+    "retired": 0,
+    "rewritten": 0,
+    "total": 8,
+    "unchanged": 8,
+    "unresolved": 0
+  },
+  "retireGuardTripped": false,
+  "newlyRetired": 0,
+  "readerRules": {
+    "C1": 0,
+    "C2": 0,
+    "C3": 0,
+    "G1": 0,
+    "G2": 0,
+    "G4": 0,
+    "N1": 0,
+    "N2": 0,
+    "P1o": 0,
+    "Pc": 0,
+    "self-edge-dropped": 0
+  },
+  "productionEntryRoutes": [],
+  "matcherRules": {
+    "LT": 0,
+    "M": 0,
+    "Po": 0
+  }
+}

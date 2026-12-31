@@ -1,0 +1,62 @@
+{
+  "swan": 2,
+  "id": "prim",
+  "name": "prim",
+  "areas": [
+    {
+      "path": "benchmarks/Prim.Benchmarks/Prim.Benchmarks.csproj",
+      "lang": "csharp",
+      "solutions": [
+        {
+          "id": "Prim.sln",
+          "name": "Prim",
+          "projects": [
+            "benchmarks/Prim.Benchmarks/Prim.Benchmarks.csproj",
+            "src/Prim/Prim.csproj",
+            "tests/Prim.Tests/Prim.Tests.csproj"
+          ]
+        }
+      ],
+      "reader": "roslyn",
+      "mode": "semantic"
+    },
+    {
+      "path": "src/Prim/Prim.csproj",
+      "lang": "csharp",
+      "solutions": [
+        {
+          "id": "Prim.sln",
+          "name": "Prim",
+          "projects": [
+            "benchmarks/Prim.Benchmarks/Prim.Benchmarks.csproj",
+            "src/Prim/Prim.csproj",
+            "tests/Prim.Tests/Prim.Tests.csproj"
+          ]
+        }
+      ],
+      "reader": "roslyn",
+      "mode": "semantic"
+    },
+    {
+      "path": "tests/Prim.Tests/Prim.Tests.csproj",
+      "lang": "csharp",
+      "solutions": [
+        {
+          "id": "Prim.sln",
+          "name": "Prim",
+          "projects": [
+            "benchmarks/Prim.Benchmarks/Prim.Benchmarks.csproj",
+            "src/Prim/Prim.csproj",
+            "tests/Prim.Tests/Prim.Tests.csproj"
+          ]
+        }
+      ],
+      "reader": "roslyn",
+      "mode": "semantic"
+    }
+  ],
+  "lastSync": {
+    "commit": "6609d2594bceeabece35b09c0e460bd58b2bc6dd",
+    "date": "2026-12-31T21:00:53Z"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "from": "prim.prim.benchmarks",
+    "to": "prim.prim",
+    "kind": "project"
+  },
+  {
+    "from": "prim.prim.tests",
+    "to": "prim.prim",
+    "kind": "project"
+  }
+]
