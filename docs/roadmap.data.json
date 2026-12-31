@@ -559,8 +559,8 @@
     "released": true,
     "start": "2026-12-15",
     "end": "2026-12-18",
-    "status": "done",
-    "statusLabel": "Released",
+    "status": "wip",
+    "statusLabel": "In Progress",
     "tags": [
       "analysis",
       "bug",
@@ -571,7 +571,7 @@
       "scaffold",
       "tests"
     ],
-    "progress": 100,
+    "progress": 80,
     "docs": [],
     "children": [
       {
@@ -978,6 +978,49 @@
               }
             ],
             "reason": "Libs S1.8 gate needs Prim 0.2 on the feed",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "0.2.0",
+            "verBadge": null
+          }
+        ]
+      },
+      {
+        "id": "S5",
+        "type": "phase",
+        "name": "Ecosystem wiring",
+        "start": "2026-12-15",
+        "end": "2026-12-17",
+        "status": "wip",
+        "statusLabel": "In Progress",
+        "tags": [
+          "scaffold"
+        ],
+        "progress": 60,
+        "docs": [],
+        "children": [
+          {
+            "id": "S5.1",
+            "type": "spec",
+            "name": "Wiring refresh: SWAN scan and Metron inventory",
+            "start": "2026-12-15",
+            "end": "2026-12-17",
+            "status": "wip",
+            "statusLabel": "In Progress",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 60,
+            "docs": [
+              {
+                "name": "2026-12-15-libs-framework-v1-design.md)",
+                "type": "spec",
+                "path": "/[](../../docs/superpowers/specs/2026-12-15-libs-framework-v1-design.md)",
+                "title": "2026-12-15-libs-framework-v1-design.md)"
+              }
+            ],
+            "reason": "the repo has no accepted scan of its current `develop` (Libs spec § 5.8 W5): `.swan/` by the SWAN S10.17 recipe and gate (GA), and the `metron inventory` counts",
             "is_branch": false,
             "start_synthetic": false,
             "end_synthetic": false,
