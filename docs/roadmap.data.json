@@ -6,7 +6,7 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2027-01-02",
+    "end": "2027-01-04",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
@@ -18,7 +18,7 @@
       "review",
       "scaffold"
     ],
-    "progress": 53,
+    "progress": 47,
     "docs": [],
     "children": [
       {
@@ -218,13 +218,13 @@
         "type": "phase",
         "name": "Ecosystem wiring",
         "start": "2026-12-15",
-        "end": "2027-01-01",
-        "status": "done",
-        "statusLabel": "Completed",
+        "end": "2027-01-04",
+        "status": "wip",
+        "statusLabel": "In Progress",
         "tags": [
           "scaffold"
         ],
-        "progress": 100,
+        "progress": 80,
         "docs": [],
         "children": [
           {
@@ -265,6 +265,26 @@
             "end_synthetic": false,
             "version": "Unreleased",
             "verBadge": null
+          },
+          {
+            "id": "S5.2",
+            "type": "spec",
+            "name": "Validation routine: record of the accepted SWAN scan",
+            "start": "2027-01-02",
+            "end": "2027-01-04",
+            "status": "wip",
+            "statusLabel": "In Progress",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 60,
+            "docs": [],
+            "reason": "`.claude/config/anatomy-validation.json` holds the GA acceptance of the S5.1 scan, so that the gate of claude-config S5.16 judges the next macro close, release and library update. No code and no new scan",
+            "is_branch": false,
+            "start_synthetic": true,
+            "end_synthetic": true,
+            "version": "Unreleased",
+            "verBadge": null
           }
         ]
       },
@@ -273,7 +293,7 @@
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2027-01-02",
+        "end": "2027-01-04",
         "statusLabel": "Reference",
         "tags": [
           "bdn",
