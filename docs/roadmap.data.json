@@ -18,7 +18,7 @@
       "review",
       "scaffold"
     ],
-    "progress": 40,
+    "progress": 53,
     "docs": [],
     "children": [
       {
@@ -218,13 +218,13 @@
         "type": "phase",
         "name": "Ecosystem wiring",
         "start": "2026-12-15",
-        "end": "2026-12-31",
-        "status": "wip",
-        "statusLabel": "In Progress",
+        "end": "2027-01-01",
+        "status": "done",
+        "statusLabel": "Completed",
         "tags": [
           "scaffold"
         ],
-        "progress": 60,
+        "progress": 100,
         "docs": [],
         "children": [
           {
@@ -232,13 +232,13 @@
             "type": "spec",
             "name": "Wiring refresh: SWAN scan and Metron inventory",
             "start": "2026-12-15",
-            "end": "2026-12-31",
-            "status": "wip",
-            "statusLabel": "In Progress",
+            "end": "2027-01-01",
+            "status": "done",
+            "statusLabel": "Completed",
             "tags": [
               "scaffold"
             ],
-            "progress": 60,
+            "progress": 100,
             "docs": [
               {
                 "name": "2026-12-15-libs-framework-v1-design.md)",
@@ -247,10 +247,16 @@
                 "title": "2026-12-15-libs-framework-v1-design.md)"
               },
               {
-                "name": "chore-261231-0-s5-1-wiring-refresh.md",
+                "name": "chore-261231-0-s5-1-wiring-refresh.md)",
                 "type": "report",
-                "path": "/changelog.d/chore-261231-0-s5-1-wiring-refresh.md",
-                "title": "chore/261231-0-s5-1-wiring-refresh — 2026-12-31"
+                "path": "/[](../changelog.d/chore-261231-0-s5-1-wiring-refresh.md)",
+                "title": "chore-261231-0-s5-1-wiring-refresh.md)"
+              },
+              {
+                "name": "2027-01-01-s5-1-wiring-refresh.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2027-01-01-s5-1-wiring-refresh.md",
+                "title": "Implementation Report — s5-1-wiring-refresh"
               }
             ],
             "reason": "the repo has no accepted scan of its current `develop` (Libs spec § 5.8 W5): `.swan/` by the SWAN S10.17 recipe and gate (GA), and the `metron inventory` counts",
