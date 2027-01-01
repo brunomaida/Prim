@@ -1,0 +1,138 @@
+[
+  {
+    "id": "scan.in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies.out.system.diagnostics.process.start.99923e20",
+    "kind": "route",
+    "hops": [
+      "prim.prim.tests.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies"
+    ],
+    "entry": "in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies",
+    "exit": "out.system.diagnostics.process.start",
+    "status": "active",
+    "origin": "scan",
+    "props": {
+      "lvl": "L4",
+      "n": "in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies → out.system.diagnostics.process.start"
+    },
+    "hash": "eb467d690715df8aadac1542fdcd3baf535f04f3f553f72e820035b939d6f91b",
+    "rank": 1
+  },
+  {
+    "id": "scan.in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies.out.system.io.directory.createdirectory.99923e20",
+    "kind": "route",
+    "hops": [
+      "prim.prim.tests.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies"
+    ],
+    "entry": "in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies",
+    "exit": "out.system.io.directory.createdirectory",
+    "status": "active",
+    "origin": "scan",
+    "props": {
+      "lvl": "L4",
+      "n": "in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies → out.system.io.directory.createdirectory"
+    },
+    "hash": "eb467d690715df8aadac1542fdcd3baf535f04f3f553f72e820035b939d6f91b",
+    "rank": 2
+  },
+  {
+    "id": "scan.in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies.out.system.io.directory.delete.99923e20",
+    "kind": "route",
+    "hops": [
+      "prim.prim.tests.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies"
+    ],
+    "entry": "in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies",
+    "exit": "out.system.io.directory.delete",
+    "status": "active",
+    "origin": "scan",
+    "props": {
+      "lvl": "L4",
+      "n": "in.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies → out.system.io.directory.delete"
+    },
+    "hash": "eb467d690715df8aadac1542fdcd3baf535f04f3f553f72e820035b939d6f91b",
+    "rank": 3
+  },
+  {
+    "id": "scan.in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj.out.system.io.directory.createdirectory.9ab353e1",
+    "kind": "route",
+    "hops": [
+      "prim.prim.tests.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj"
+    ],
+    "entry": "in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj",
+    "exit": "out.system.io.directory.createdirectory",
+    "status": "active",
+    "origin": "scan",
+    "props": {
+      "lvl": "L4",
+      "n": "in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj → out.system.io.directory.createdirectory"
+    },
+    "hash": "e56118ba4a841fd3909ced25e3b2b704b692d8fbf49aa738ac0a1db244f5f310",
+    "rank": 4
+  },
+  {
+    "id": "scan.in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj.out.system.io.directory.delete.9ab353e1",
+    "kind": "route",
+    "hops": [
+      "prim.prim.tests.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj"
+    ],
+    "entry": "in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj",
+    "exit": "out.system.io.directory.delete",
+    "status": "active",
+    "origin": "scan",
+    "props": {
+      "lvl": "L4",
+      "n": "in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj → out.system.io.directory.delete"
+    },
+    "hash": "e56118ba4a841fd3909ced25e3b2b704b692d8fbf49aa738ac0a1db244f5f310",
+    "rank": 5
+  },
+  {
+    "id": "scan.in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj.out.system.io.file.writealltext.9ab353e1",
+    "kind": "route",
+    "hops": [
+      "prim.prim.tests.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj"
+    ],
+    "entry": "in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj",
+    "exit": "out.system.io.file.writealltext",
+    "status": "active",
+    "origin": "scan",
+    "props": {
+      "lvl": "L4",
+      "n": "in.prim.tests.architecture.architecturetests.fileswithviolations_temptree_honoursexemptionsandbinobj → out.system.io.file.writealltext"
+    },
+    "hash": "e56118ba4a841fd3909ced25e3b2b704b692d8fbf49aa738ac0a1db244f5f310",
+    "rank": 6
+  },
+  {
+    "id": "scan.in.system.environment.getenvironmentvariable.out.system.diagnostics.process.start.99923e20",
+    "kind": "route",
+    "hops": [
+      "prim.prim.tests.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies"
+    ],
+    "entry": "in.system.environment.getenvironmentvariable",
+    "exit": "out.system.diagnostics.process.start",
+    "status": "active",
+    "origin": "scan",
+    "props": {
+      "lvl": "L4",
+      "n": "in.system.environment.getenvironmentvariable → out.system.diagnostics.process.start"
+    },
+    "hash": "eb467d690715df8aadac1542fdcd3baf535f04f3f553f72e820035b939d6f91b",
+    "rank": 7
+  },
+  {
+    "id": "scan.in.system.io.directory.getfiles.out.system.diagnostics.process.start.99923e20",
+    "kind": "route",
+    "hops": [
+      "prim.prim.tests.prim.tests.architecture.architecturetests.a2_packednuspec_hasnodependencies"
+    ],
+    "entry": "in.system.io.directory.getfiles",
+    "exit": "out.system.diagnostics.process.start",
+    "status": "active",
+    "origin": "scan",
+    "props": {
+      "lvl": "L4",
+      "n": "in.system.io.directory.getfiles → out.system.diagnostics.process.start"
+    },
+    "hash": "eb467d690715df8aadac1542fdcd3baf535f04f3f553f72e820035b939d6f91b",
+    "rank": 8
+  }
+]
