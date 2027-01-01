@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "accepted": {
+    "swanTree": "0161bd10984f4549112d2d686cc7adf724e629cd",
+    "swan": "892ed6a95bf382bf45ca37dbba07d9d7b12eaf25",
+    "date": "2026-12-31",
+    "os": "linux",
+    "siblings": {},
+    "ga": {
+      "restore": "pass",
+      "steadyRound": 3,
+      "gap": 311,
+      "warn": 0,
+      "firstRound": {
+        "active": 8,
+        "ambiguous": 0,
+        "new": 8,
+        "retired": 0,
+        "unresolved": 0,
+        "total": 8
+      }
+    },
+    "exceptions": []
+  },
+  "approved": [],
+  "waivers": [],
+  "coverage": [],
+  "validations": [
+    {
+      "moment": "first acceptance",
+      "judged": false,
+      "swanTree": "0161bd10984f4549112d2d686cc7adf724e629cd",
+      "date": "2026-12-31",
+      "os": "linux"
+    }
+  ]
+}

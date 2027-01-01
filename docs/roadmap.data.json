@@ -6,7 +6,7 @@
     "version": "Unreleased",
     "released": false,
     "start": "2026-12-15",
-    "end": "2027-01-02",
+    "end": "2027-01-03",
     "status": "wip",
     "statusLabel": "In Progress",
     "tags": [
@@ -218,7 +218,7 @@
         "type": "phase",
         "name": "Ecosystem wiring",
         "start": "2026-12-15",
-        "end": "2027-01-01",
+        "end": "2027-01-03",
         "status": "done",
         "statusLabel": "Completed",
         "tags": [
@@ -265,6 +265,39 @@
             "end_synthetic": false,
             "version": "Unreleased",
             "verBadge": null
+          },
+          {
+            "id": "S5.2",
+            "type": "spec",
+            "name": "Validation routine: record of the accepted SWAN scan",
+            "start": "2027-01-01",
+            "end": "2027-01-03",
+            "status": "done",
+            "statusLabel": "Completed",
+            "tags": [
+              "scaffold"
+            ],
+            "progress": 100,
+            "docs": [
+              {
+                "name": "chore-270101-0-s5-2-anatomy-acceptance.md)",
+                "type": "report",
+                "path": "/[](../changelog.d/chore-270101-0-s5-2-anatomy-acceptance.md)",
+                "title": "chore-270101-0-s5-2-anatomy-acceptance.md)"
+              },
+              {
+                "name": "2027-01-01-s5-2-anatomy-acceptance.md",
+                "type": "report",
+                "path": "/docs/superpowers/reports/2027-01-01-s5-2-anatomy-acceptance.md",
+                "title": "Implementation Report — s5-2-anatomy-acceptance"
+              }
+            ],
+            "reason": "`.claude/config/anatomy-validation.json` holds the GA acceptance of the S5.1 scan, so that the gate of claude-config S5.16 judges the next macro close and release; a package change only warns until the NuGet config has a packageSourceMapping. No code and no new scan",
+            "is_branch": false,
+            "start_synthetic": false,
+            "end_synthetic": false,
+            "version": "Unreleased",
+            "verBadge": null
           }
         ]
       },
@@ -273,7 +306,7 @@
         "type": "phase",
         "name": "Project & Cross-cutting Docs",
         "start": "2026-12-15",
-        "end": "2027-01-02",
+        "end": "2027-01-03",
         "statusLabel": "Reference",
         "tags": [
           "bdn",
